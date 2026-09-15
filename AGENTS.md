@@ -1,0 +1,44 @@
+# aims-website
+
+Canonical entry document for this project.
+`CLAUDE.md` delegates here, so read this first.
+
+## Shared Memory Workspace
+
+Use `../../wiki/index.md` as shared long-term memory when relevant; follow only relevant links and its write workflow for durable facts, decisions, and relationships. This project's files remain authoritative for current project state.
+
+## What this is
+
+The public-facing website for the AIMS Lab (Artificial Intelligence and Multiphysics Simulations) at the University of Michigan, served at `aims-umich.com`.
+It presents the lab's research, members, news, gallery, and teaching, with an authenticated admin area for editing content.
+
+- Remote: `git@github.com:jere67/aims-website.git` (branch `main`).
+- Stack: Next.js 15 (App Router), TypeScript, Tailwind CSS, Supabase (auth, Postgres, storage).
+
+## Layout
+
+- `app/` - App Router routes: `research/` (`computing`, `controls`, `reactors`, `software-datasets`), `members/[slug]`, `news/[slug]`, `gallery/` (with `ui/`), `culture/`, `teaching/`, and `auth/` (`callback`, `auth-code-error`).
+- `components/` - React components, including `admin/`, `research/`, and `ui/` subfolders.
+- `data/` - typed content sources: `members.ts`, `news.ts`, `research.ts`, `software-datasets.ts`.
+- `lib/` - `supabase/` (`client.ts`, `server.ts`, `middleware.ts`, `actions.ts`, `actions/`), `getImages.ts`, `seo.ts`, `utils.ts`.
+- `middleware.ts` - Supabase session refresh at the edge.
+
+## Setup and run
+
+1. `npm install`.
+2. Create `.env.local` with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
+3. `npm run dev` for the local dev server; `npm run build` then `npm run start` for a production build; `npm run lint` to lint.
+
+## Conventions and gotchas
+
+- Prefer server components; keep client components small and marked with `"use client"`.
+- Supabase access goes through the helpers in `lib/supabase/` (server client for server code, browser client for client code); session handling runs in `middleware.ts`.
+- Site content lives in `data/*.ts`, not hardcoded in components.
+- The service-role key is server-only. Never import it into client components or expose it to the browser.
+- If `package.json` or `package-lock.json` is missing from the working tree, restore them with `git checkout -- package.json package-lock.json` before installing. They are tracked in git.
+
+## Inherited guidelines
+
+Jeremy's global guidelines apply: no em dash (use a plain dash), never auto-add an agent as commit co-author, reproduce bugs end-to-end before fixing, and fix lint or test issues you notice along the way.
+Be obsessed with pixel-perfect UI: if something looks off, even if unrelated to the current task, get it fixed along the way.
+Prefer quality, simplicity, and long-term maintainability over minimizing development cost.
