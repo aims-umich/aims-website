@@ -1,6 +1,11 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import {
+  MEDIA_CACHE_SECONDS,
+  optimizeImage,
+  replaceExtension,
+} from "@/lib/images/optimize";
 
 export async function uploadImage(formData: FormData): Promise<string | null> {
   const supabase = await createClient();
@@ -20,9 +25,9 @@ export async function uploadImage(formData: FormData): Promise<string | null> {
   if (!admin) throw new Error("Unauthorized");
 
   const file = formData.get("file") as File;
-  const path = formData.get("path") as string;
+  const requestedPath = formData.get("path") as string;
 
-  if (!file || !path) {
+  if (!file || !requestedPath) {
     throw new Error("File and path are required");
   }
 
@@ -47,12 +52,20 @@ export async function uploadImage(formData: FormData): Promise<string | null> {
     }
   }
 
+  // Photos straight from a camera are several MB each, and every visitor
+  // downloads them, so store a web-sized copy instead.
+  const optimized = await optimizeImage(buffer);
+  const path = optimized
+    ? replaceExtension(requestedPath, optimized.extension)
+    : requestedPath;
+
   // Upload to storage
-  const { data, error } = await supabase.storage
+  const { error } = await supabase.storage
     .from("media")
-    .upload(path, buffer, {
+    .upload(path, optimized?.data ?? buffer, {
       upsert: true,
-      contentType: contentType,
+      contentType: optimized?.contentType ?? contentType,
+      cacheControl: MEDIA_CACHE_SECONDS,
     });
 
   if (error) {
