@@ -12,7 +12,7 @@ Use `../../wiki/index.md` as shared long-term memory when relevant; follow only 
 The public-facing website for the AIMS Lab (Artificial Intelligence and Multiphysics Simulations) at the University of Michigan, served at `aims-umich.com`.
 It presents the lab's research, members, news, gallery, and teaching, with an authenticated admin area for editing content.
 
-- Remote: `git@github.com:jere67/aims-website.git` (branch `main`).
+- Remote: `git@github.com:aims-umich/aims-website.git` (branch `main`).
 - Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript 6, Tailwind CSS 4, Supabase (auth, Postgres, storage).
 - Node 20.9 or newer is required.
 
