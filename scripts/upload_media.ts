@@ -45,7 +45,7 @@ async function migrateImages() {
   const { data: members } = await supabase.from('members').select('*')
   if (members) {
     for (const member of members) {
-      let updates: any = {}
+      const updates: any = {}
       if (member.image_url && member.image_url.startsWith('/')) {
         const localPath = path.join('public', member.image_url)
         if (fs.existsSync(localPath)) {

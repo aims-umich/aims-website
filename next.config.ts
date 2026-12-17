@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: __dirname,
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -14,10 +17,12 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverActions: {
-      bodySizeLimit: '20mb',
+      bodySizeLimit: "20mb",
     },
+    // Uploads pass through proxy.ts, which otherwise truncates bodies at 10MB.
+    proxyClientMaxBodySize: "20mb",
   },
 };
 
-export default nextConfig
+export default nextConfig;
 
