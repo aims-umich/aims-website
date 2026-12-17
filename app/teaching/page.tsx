@@ -87,7 +87,7 @@ export default function TeachingPage() {
     <div className="min-h-screen bg-white">
       <section className="relative bg-blue-michigan py-32 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#00274C_1px,transparent_1px),linear-gradient(to_bottom,#00274C_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#00274C_1px,transparent_1px),linear-gradient(to_bottom,#00274C_1px,transparent_1px)] bg-size-[4rem_4rem]"></div>
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -109,7 +109,7 @@ export default function TeachingPage() {
             </motion.p>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-white to-transparent"></div>
       </section>
 
       <section className="py-16">

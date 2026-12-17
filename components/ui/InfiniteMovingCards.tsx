@@ -79,7 +79,7 @@ export const InfiniteMovingCards = ({
     <div
       ref={containerRef}
       className={cn(
-        "scroller relative z-20 max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]",
+        "scroller relative z-20 max-w-7xl overflow-hidden mask-[linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]",
         className
       )}
     >
@@ -94,7 +94,7 @@ export const InfiniteMovingCards = ({
         {SPONSOR_IMAGES.map((imagePath, index) => (
           <li 
             key={index} 
-            className="relative flex-shrink-0 flex items-center justify-center h-32" // Added fixed height and centering
+            className="relative shrink-0 flex items-center justify-center h-32" // Added fixed height and centering
           >
             <Image
               src={imagePath}

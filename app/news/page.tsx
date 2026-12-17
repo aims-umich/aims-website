@@ -172,7 +172,7 @@ export default function NewsPage() {
               <input
                 type="text"
                 placeholder="Search news..."
-                className="pl-10 pr-4 py-2 w-full md:w-64 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-michigan"
+                className="bg-white pl-10 pr-4 py-2 w-full md:w-64 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-michigan"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -309,7 +309,7 @@ function NewsCard({ item, index }: { item: any; index: number }) {
     >
       <Link href={`/news/${item.slug}`}>
         <div
-          className="group h-full flex flex-col bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
+          className="group h-full flex flex-col bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-300"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -325,10 +325,10 @@ function NewsCard({ item, index }: { item: any; index: number }) {
                 Featured
               </div>
             )}
-            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-black/60 to-transparent"></div>
           </div>
 
-          <div className="p-6 flex-grow flex flex-col">
+          <div className="p-6 grow flex flex-col">
             <div className="flex items-center text-gray-500 text-sm mb-3">
               <Calendar className="h-4 w-4 mr-2" />
               {item.date}
@@ -338,7 +338,7 @@ function NewsCard({ item, index }: { item: any; index: number }) {
               {item.title}
             </h3>
 
-            <p className="text-gray-600 mb-4 line-clamp-3 flex-grow">
+            <p className="text-gray-600 mb-4 line-clamp-3 grow">
               {item.excerpt}
             </p>
 

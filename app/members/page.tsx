@@ -230,7 +230,7 @@ export default function TeamShowcase() {
               <input
                 type="text"
                 placeholder="Search members..."
-                className="bg-white border border-gray-200 rounded-lg px-4 py-2 text-blue-michigan w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-michigan"
+                className="bg-white border border-gray-200 rounded-lg px-4 py-2 text-blue-michigan w-full md:w-64 focus:outline-hidden focus:ring-2 focus:ring-blue-michigan"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -450,7 +450,7 @@ function MemberCard({
       >
         <div className="bg-white rounded-xl overflow-hidden border border-gray-200 transition-all duration-300 hover:border-blue-michigan/50 hover:shadow-lg cursor-pointer">
           <div className="relative aspect-square overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/30 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/30 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <Image
               src={member.image_url || member.imageUrl}
               alt={member.name}
@@ -527,7 +527,7 @@ function MemberCard({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm h-full w-full z-[60] flex items-center justify-center"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs h-full w-full z-60 flex items-center justify-center"
             onClick={handleModalClose}
           >
             <motion.div

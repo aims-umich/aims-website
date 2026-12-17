@@ -107,7 +107,7 @@ export default function MemberPageClient({
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
+          <div className="absolute inset-0 bg-linear-to-b from-black/40 via-black/20 to-white" />
         </div>
         <AdminWrapper
           onEdit={handleEdit}

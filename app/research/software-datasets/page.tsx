@@ -73,7 +73,7 @@ export default function SoftwareAndDatasetsPage() {
     <div className="min-h-screen bg-white">
       <section className="relative bg-blue-michigan py-32 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#00274C_1px,transparent_1px),linear-gradient(to_bottom,#00274C_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#00274C_1px,transparent_1px),linear-gradient(to_bottom,#00274C_1px,transparent_1px)] bg-size-[4rem_4rem]"></div>
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -111,7 +111,7 @@ export default function SoftwareAndDatasetsPage() {
             </motion.div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-white to-transparent"></div>
       </section>
 
       <section className="py-12 bg-white">
@@ -163,7 +163,7 @@ export default function SoftwareAndDatasetsPage() {
               <input
                 type="text"
                 placeholder="Search resources..."
-                className="pl-10 pr-4 py-2 w-full md:w-64 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-michigan"
+                className="pl-10 pr-4 py-2 w-full md:w-64 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-michigan"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -207,7 +207,7 @@ export default function SoftwareAndDatasetsPage() {
                           fill
                           className="object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/70 to-transparent md:bg-gradient-to-r md:from-blue-michigan/70 md:to-transparent"></div>
+                        <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/70 to-transparent md:bg-linear-to-r md:from-blue-michigan/70 md:to-transparent"></div>
                         <div className="absolute bottom-4 left-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:left-4">
                           <div className="bg-white p-3 rounded-full shadow-lg h-16 w-16 flex items-center justify-center">
                             <Image
@@ -316,7 +316,7 @@ export default function SoftwareAndDatasetsPage() {
                           fill
                           className="object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/70 to-transparent md:bg-gradient-to-r md:from-blue-michigan/70 md:to-transparent"></div>
+                        <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/70 to-transparent md:bg-linear-to-r md:from-blue-michigan/70 md:to-transparent"></div>
                       </div>
                     </div>
 
@@ -411,7 +411,7 @@ export default function SoftwareAndDatasetsPage() {
                           fill
                           className="object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/70 to-transparent md:bg-gradient-to-r md:from-blue-michigan/70 md:to-transparent"></div>
+                        <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/70 to-transparent md:bg-linear-to-r md:from-blue-michigan/70 md:to-transparent"></div>
                       </div>
                     </div>
 
@@ -542,7 +542,7 @@ export default function SoftwareAndDatasetsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
             onClick={closeModal}
           >
             <motion.div
@@ -559,7 +559,7 @@ export default function SoftwareAndDatasetsPage() {
                   fill
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/80 to-transparent"></div>
+                <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/80 to-transparent"></div>
 
                 {"logoUrl" in selectedItem && (
                   <div className="absolute top-4 left-4">

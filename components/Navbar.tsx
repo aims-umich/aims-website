@@ -55,7 +55,7 @@ export default function Navbar() {
   return (
     <header
       className={`bg-white fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "shadow-md py-2" : "backdrop-blur-sm py-4"
+        isScrolled ? "shadow-md py-2" : "backdrop-blur-xs py-4"
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
@@ -107,7 +107,7 @@ export default function Navbar() {
 
             {isResearchDropdownOpen && (
               <div
-                className="absolute left-0 mt-1 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-50"
+                className="absolute left-0 mt-1 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-hidden z-50"
                 onMouseLeave={() => setIsResearchDropdownOpen(false)}
                 role="menu"
                 aria-orientation="vertical"

@@ -81,7 +81,7 @@ export default function NewsArticlePage() {
     <div className="min-h-screen bg-white">
       <section className="relative bg-blue-michigan py-32 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#00274C_1px,transparent_1px),linear-gradient(to_bottom,#00274C_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#00274C_1px,transparent_1px),linear-gradient(to_bottom,#00274C_1px,transparent_1px)] bg-size-[4rem_4rem]"></div>
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto">
@@ -118,7 +118,7 @@ export default function NewsArticlePage() {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-white to-transparent"></div>
       </section>
 
       <section className="py-16 bg-white">
@@ -199,7 +199,7 @@ export default function NewsArticlePage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {relatedArticles.map((item) => (
                   <Link key={item.id} href={`/news/${item.slug}`} className="group">
-                    <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 h-full flex flex-col">
+                    <div className="bg-white rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-300 h-full flex flex-col">
                       <div className="relative h-40 overflow-hidden">
                         <Image
                           src={item.imageUrl}
@@ -209,7 +209,7 @@ export default function NewsArticlePage() {
                         />
                       </div>
 
-                      <div className="p-4 flex-grow flex flex-col">
+                      <div className="p-4 grow flex flex-col">
                         <div className="flex items-center text-gray-500 text-sm mb-2">
                           <Calendar className="h-3 w-3 mr-1" />
                           {item.date}

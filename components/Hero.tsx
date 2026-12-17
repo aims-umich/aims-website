@@ -96,7 +96,7 @@ const Hero = () => {
 
       <div className="h-screen w-full dark:bg-black-100 bg-[#fdfdfd] absolute top-0 left-0 flex items-center justify-center">
         <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100
-         bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]">
+         bg-white mask-[radial-gradient(ellipse_at_center,transparent_20%,black)]">
 
         </div>
       </div>
@@ -104,7 +104,7 @@ const Hero = () => {
       <div className="flex justify-center relative my-20 z-10">
         <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
           
-          {!line0Delay && <div className="h-[1.75rem]"></div>}
+          {!line0Delay && <div className="h-7"></div>}
           {line0Delay && <TextGenerateEffect
             words="Welcome to the AIMS Lab!"
             className="uppercase tracking-widest text-lg text-center text-blue-michigan max-w-100"
@@ -116,7 +116,7 @@ const Hero = () => {
           />} */}
 
           {!logoDelay && (
-            <div className="w-96 h-96 md:w-[40rem] md:h-64 my-6" />
+            <div className="w-96 h-96 md:w-160 md:h-64 my-6" />
           )}
           {logoDelay && (
             <video
@@ -124,7 +124,7 @@ const Hero = () => {
               playsInline={true}
               autoPlay={true}
               muted={true}
-              className="w-96 md:w-[40rem] md:h-64 object-contain my-6"
+              className="w-96 md:w-160 md:h-64 object-contain my-6"
             />
           )}
 

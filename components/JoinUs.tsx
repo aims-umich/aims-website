@@ -10,7 +10,7 @@ const JoinUs = () => {
   return (
     <div className="w-full -mt-16 mb-8">
       <div className="h-full w-full dark:bg-black-100 bg-white absolute left-0 right-0">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
+        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white mask-[radial-gradient(ellipse_at_center,transparent_20%,black)]" />
       </div>
 
       <div className="py-12 relative z-10">
@@ -29,7 +29,7 @@ const JoinUs = () => {
         </div>
 
         {/* <div className="px-4 md:px-6 max-w-7xl mx-auto">
-          <div className="max-w-lg w-full mx-auto rounded-2xl p-6 md:p-10 shadow-2xl bg-gradient-to-br from-white to-gray-100 dark:from-gray-900 dark:to-black transition-all duration-500 ease-in-out transform hover:scale-105">
+          <div className="max-w-lg w-full mx-auto rounded-2xl p-6 md:p-10 shadow-2xl bg-linear-to-br from-white to-gray-100 dark:from-gray-900 dark:to-black transition-all duration-500 ease-in-out transform hover:scale-105">
             <h3 className="font-bold text-2xl text-blue-michigan dark:text-neutral-200 mb-4 animate-pulse">
               Get in Touch
             </h3>
@@ -85,11 +85,11 @@ const JoinUs = () => {
 
               <button
                 type="submit"
-                className="relative group/btn w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg h-12 font-semibold shadow-lg hover:shadow-xl transition-all duration-500 ease-in-out transform hover:-translate-y-1 animate-slide-up delay-400"
+                className="relative group/btn w-full bg-linear-to-r from-blue-500 to-indigo-600 text-white rounded-lg h-12 font-semibold shadow-lg hover:shadow-xl transition-all duration-500 ease-in-out transform hover:-translate-y-1 animate-slide-up delay-400"
               >
                 Send
-                <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
-                <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
+                <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-linear-to-r from-transparent via-cyan-500 to-transparent" />
+                <span className="group-hover/btn:opacity-100 blur-xs block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-linear-to-r from-transparent via-indigo-500 to-transparent" />
               </button>
 
               <div className="mt-8 text-center text-sm text-neutral-600 dark:text-neutral-300 animate-fade-in delay-500">

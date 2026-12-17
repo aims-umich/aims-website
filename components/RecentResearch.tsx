@@ -113,17 +113,17 @@ export default function RecentResearch() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                       <div className="flex items-start gap-2">
-                        <Users className="text-blue-michigan/70 mt-1 flex-shrink-0" size={18} />
+                        <Users className="text-blue-michigan/70 mt-1 shrink-0" size={18} />
                         <p className="text-blue-michigan/80">{Array.isArray(paper.authors) ? paper.authors.join(", ") : (paper.authors || "AIMS Lab")}</p>
                       </div>
 
                       <div className="flex items-start gap-2">
-                        <BookOpen className="text-blue-michigan/70 mt-1 flex-shrink-0" size={18} />
+                        <BookOpen className="text-blue-michigan/70 mt-1 shrink-0" size={18} />
                         <p className="text-blue-michigan/80">{paper.journal}</p>
                       </div>
 
                       <div className="flex items-start gap-2 md:col-span-2">
-                        <FileText className="text-blue-michigan/70 mt-1 flex-shrink-0" size={18} />
+                        <FileText className="text-blue-michigan/70 mt-1 shrink-0" size={18} />
                         <p className="text-blue-michigan/80">DOI: {paper.doi}</p>
                       </div>
                     </div>

@@ -545,7 +545,7 @@ function MemberNode({
 
       <Link href={`/members/${member.id}`} className="relative z-10 flex flex-col items-center bg-transparent mt-8 group w-48">
         <div className={`relative ${isLeader ? "w-48 h-48" : "w-40 h-40"} rounded-full overflow-hidden border-8 border-white dark:border-zinc-800 group-hover:border-yellow-maize transition-colors duration-200 shadow-md`}>
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-michigan to-blue-michigan/80 opacity-50" />
+          <div className="absolute inset-0 rounded-full bg-linear-to-r from-blue-michigan to-blue-michigan/80 opacity-50" />
           <Image
             src={member.imageUrl || "/people/default.jpg"}
             alt={member.name}
@@ -558,7 +558,7 @@ function MemberNode({
           <h3 className="font-semibold text-lg text-blue-michigan dark:text-white group-hover:text-yellow-maize transition-colors duration-200">{member.name}</h3>
           <p className="text-md text-blue-michigan/70 dark:text-zinc-400">{member.role}</p>
            {member.keywords && (
-            <p className="text-sm text-blue-michigan/60 dark:text-zinc-500 mt-1 leading-tight whitespace-normal break-words">
+            <p className="text-sm text-blue-michigan/60 dark:text-zinc-500 mt-1 leading-tight whitespace-normal wrap-break-word">
               {member.keywords.join(', ')}
             </p>
           )}
@@ -623,7 +623,7 @@ export default function OrgTree() {
   return (
     <div className="w-full -mt-16 mb-32">
       <div className="h-full w-full dark:bg-black-100 bg-white absolute left-0 right-0">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
+        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white mask-[radial-gradient(ellipse_at_center,transparent_20%,black)]" />
       </div>
 
       <div className="py-12 relative z-10">
@@ -637,7 +637,7 @@ export default function OrgTree() {
           {isLargeScreen && (
             <button
               onClick={() => setViewMode(vm => vm === "tree" ? "accordion" : "tree")}
-              className="mb-8 px-4 py-2 bg-blue-michigan text-yellow-maize font-bold rounded-lg hover:bg-blue-michigan/80 transition shadow"
+              className="mb-8 px-4 py-2 bg-blue-michigan text-yellow-maize font-bold rounded-lg hover:bg-blue-michigan/80 transition shadow-sm"
             >
               View By {viewMode === "tree" ? "Status" : "Group"}
             </button>

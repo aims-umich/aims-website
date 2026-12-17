@@ -28,7 +28,7 @@ export const ParallaxScroll = ({
   const secondPart = images.slice(half);
 
   return (
-    <div className={cn("h-[40rem] w-full overflow-y-auto", className)} ref={gridRef}>
+    <div className={cn("h-160 w-full overflow-y-auto", className)} ref={gridRef}>
       <div className="grid grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto py-40 px-10 gap-2">
         {/* First Column */}
         <div className="flex flex-col gap-2">
@@ -40,7 +40,7 @@ export const ParallaxScroll = ({
               onMouseLeave={() => setHovered(null)}
               className={cn(
                 "relative rounded-lg overflow-hidden transition-all duration-300 ease-out",
-                hovered !== null && hovered !== idx && "blur-sm scale-[0.98]"
+                hovered !== null && hovered !== idx && "blur-xs scale-[0.98]"
               )}
             >
               <Image
@@ -56,7 +56,7 @@ export const ParallaxScroll = ({
                   hovered === idx ? "opacity-100" : "opacity-0"
                 )}
               >
-                <div className="text-xl md:text-2xl font-medium bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200">
+                <div className="text-xl md:text-2xl font-medium bg-clip-text text-transparent bg-linear-to-b from-neutral-50 to-neutral-200">
                   {el.title}
                 </div>
               </div>
@@ -74,7 +74,7 @@ export const ParallaxScroll = ({
               onMouseLeave={() => setHovered(null)}
               className={cn(
                 "relative rounded-lg overflow-hidden transition-all duration-300 ease-out",
-                hovered !== null && hovered !== idx + half && "blur-sm scale-[0.98]"
+                hovered !== null && hovered !== idx + half && "blur-xs scale-[0.98]"
               )}
             >
               <Image
@@ -90,7 +90,7 @@ export const ParallaxScroll = ({
                   hovered === idx + half ? "opacity-100" : "opacity-0"
                 )}
               >
-                <div className="text-xl md:text-2xl font-medium bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200">
+                <div className="text-xl md:text-2xl font-medium bg-clip-text text-transparent bg-linear-to-b from-neutral-50 to-neutral-200">
                   {el.title}
                 </div>
               </div>

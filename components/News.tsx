@@ -88,7 +88,7 @@ export default function News() {
   return (
     <div className="w-full -mt-16 mb-12">
       <div className="h-full w-full dark:bg-black-100 bg-white absolute left-0 right-0">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
+        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white mask-[radial-gradient(ellipse_at_center,transparent_20%,black)]" />
       </div>
 
       <div className="py-20 relative z-10">
@@ -229,7 +229,7 @@ function NewsCard({
   return (
     <Link href={`/news/${item.slug}`} className="block h-full">
       <div
-        className="group relative w-full h-full rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200"
+        className="group relative w-full h-full rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 border border-gray-200"
         onMouseEnter={onHover}
         onMouseLeave={onLeave}
       >
@@ -240,7 +240,7 @@ function NewsCard({
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/90 via-blue-michigan/40 to-transparent z-0"></div>
+          <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/90 via-blue-michigan/40 to-transparent z-0"></div>
         </div>
 
         <div className="absolute inset-0 z-10 flex flex-col justify-between p-6">

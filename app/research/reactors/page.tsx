@@ -75,7 +75,7 @@ export default function ReactorsPage() {
   return (
     <div className="w-full pt-16">
       <div className="h-full w-full dark:bg-black-100 bg-white absolute left-0 right-0">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
+        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white mask-[radial-gradient(ellipse_at_center,transparent_20%,black)]" />
       </div>
 
       <div className="py-12 relative z-10">
@@ -108,7 +108,7 @@ export default function ReactorsPage() {
                 >
                   <div className="relative w-full h-full">
                     <Image src={topic.imageUrl} alt={topic.title} width={1920} height={1080} className="object-cover" />
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8">
+                    <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/80 to-transparent p-8">
                       <h3 className="text-2xl font-bold text-yellow-maize mb-2">{topic.title}</h3>
                       <p className="text-white text-lg">{topic.description}</p>
                     </div>

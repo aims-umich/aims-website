@@ -144,7 +144,7 @@ function ResearchFocusCard({ item, index }: { item: (typeof items)[0]; index: nu
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/80 to-transparent opacity-70"></div>
+            <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/80 to-transparent opacity-70"></div>
 
             <div className="absolute top-4 left-4 bg-white/90 p-2 rounded-full shadow-md">
               <div className="text-blue-michigan">{item.icon}</div>

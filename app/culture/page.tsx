@@ -184,7 +184,7 @@ export default function CulturePage() {
                 `}
               >
                 <div
-                  className={`p-2 rounded-full flex-shrink-0 ${activeTab === value.id ? "bg-blue-michigan text-yellow-maize" : "bg-gray-100 text-blue-michigan"}`}
+                  className={`p-2 rounded-full shrink-0 ${activeTab === value.id ? "bg-blue-michigan text-yellow-maize" : "bg-gray-100 text-blue-michigan"}`}
                 >
                   {value.icon}
                 </div>
@@ -237,7 +237,7 @@ export default function CulturePage() {
                     {value.quote && (
                       <div className="bg-blue-michigan/5 border-l-4 border-yellow-maize p-6 rounded-r-lg mb-12">
                         <div className="flex items-start">
-                          <QuoteIcon className="text-yellow-maize h-8 w-8 mr-4 mt-1 flex-shrink-0" />
+                          <QuoteIcon className="text-yellow-maize h-8 w-8 mr-4 mt-1 shrink-0" />
                           <div>
                             <p className="text-blue-michigan text-lg italic mb-4">{value.quote.text}</p>
                             <p className="text-blue-michigan font-medium">— {value.quote.author}</p>
@@ -261,7 +261,7 @@ export default function CulturePage() {
                               className="w-full bg-gray-50 rounded-2xl p-4 sm:p-8 shadow-md border border-gray-100"
                             >
                               <div className="flex flex-col sm:flex-row gap-6 items-center">
-                                <div className="relative h-24 w-24 rounded-full overflow-hidden border-4 border-white shadow-md flex-shrink-0">
+                                <div className="relative h-24 w-24 rounded-full overflow-hidden border-4 border-white shadow-md shrink-0">
                                   <Image
                                     src={testimonial.imageUrl}
                                     alt={testimonial.author}

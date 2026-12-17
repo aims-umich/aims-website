@@ -262,11 +262,11 @@ export default function CoreValues() {
                 <button
                   key={value.id}
                   onClick={() => handleValueClick(value.id)}
-                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ease-in-out shadow-sm flex items-center gap-2
+                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ease-in-out shadow-xs flex items-center gap-2
                             ${
                               activeValue === value.id
                                 ? "bg-blue-michigan text-yellow-maize scale-105 shadow-md"
-                                : "bg-gray-100 text-blue-michigan hover:bg-gray-200 hover:shadow"
+                                : "bg-gray-100 text-blue-michigan hover:bg-gray-200 hover:shadow-sm"
                             }`}
                 >
                   <value.icon size={16} />

@@ -83,7 +83,7 @@ const textVariants: Variants = {
 const aspectRatioClasses = {
   video: "aspect-video",
   square: "aspect-square",
-  wide: "aspect-[2/1]",
+  wide: "aspect-2/1",
 }
 
 export function LoadingCarousel({
@@ -237,7 +237,7 @@ export function LoadingCarousel({
                         priority
                       />
                       {backgroundGradient && (
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
                       )}
 
                       {backgroundTips ? (
@@ -323,7 +323,7 @@ export function LoadingCarousel({
                       href={displayTips[current]?.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base lg:text-2xl xl:font-semibold tracking-tight font-medium break-words"
+                      className="text-base lg:text-2xl xl:font-semibold tracking-tight font-medium wrap-break-word"
                     >
                       {animateText ? (
                         <TextScramble
@@ -338,7 +338,7 @@ export function LoadingCarousel({
                       )}
                     </a>
                   ) : (
-                    <span className="text-base lg:text-2xl xl:font-semibold tracking-tight font-medium break-words">
+                    <span className="text-base lg:text-2xl xl:font-semibold tracking-tight font-medium wrap-break-word">
                       {animateText ? (
                         <TextScramble
                           key={displayTips[current]?.text}

@@ -75,7 +75,7 @@ export default function Department() {
                 </div>
 
                 <div className="absolute inset-0 bg-blue-michigan/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-2xl">
-                  <div className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-md">
+                  <div className="bg-white/90 backdrop-blur-xs px-4 py-2 rounded-full shadow-md">
                     <span className="text-blue-michigan font-medium">
                       Visit Department
                     </span>

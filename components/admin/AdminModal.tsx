@@ -134,8 +134,8 @@ export default function AdminModal({
         size="md"
         backdrop="blur"
         classNames={{
-          wrapper: "z-[100]",
-          backdrop: "z-[90]"
+          wrapper: "z-100",
+          backdrop: "z-90"
         }}
       >
         <ModalContent>

@@ -44,7 +44,7 @@ export default function Teachings() {
               fill
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-blue-michigan/80 to-transparent"></div>
+            <div className="absolute inset-0 bg-linear-to-t from-blue-michigan/80 to-transparent"></div>
             <div className="absolute bottom-6 left-6 right-6">
               <span className="bg-yellow-maize text-blue-michigan text-sm font-bold px-3 py-1 rounded-full">
                 Hands-on Learning
@@ -106,7 +106,7 @@ export default function Teachings() {
 
 function CourseHighlight({ icon, title, subtitle }: { icon: React.ReactNode; title: string; subtitle: string }) {
   return (
-    <div className="flex items-center p-4 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+    <div className="flex items-center p-4 bg-white/80 backdrop-blur-xs border border-gray-200 rounded-xl shadow-xs hover:shadow-md transition-shadow">
       <div className="p-2 bg-blue-michigan/10 rounded-full mr-3">
         <div className="text-blue-michigan">{icon}</div>
       </div>
