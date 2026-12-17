@@ -157,15 +157,14 @@ export default function RecentResearch() {
           </motion.div>
 
           <div className="flex justify-center mt-8">
-            <Link href="/research" legacyBehavior passHref>
-              <Button
-                className="px-12 py-0 text-xl font-semibold text-yellow-maize bg-blue-michigan rounded-full hover:bg-blue-michigan/90 transition-colors duration-300 shadow-lg hover:shadow-xl"
-                size="lg"
-                as="a"
-              >
-                View Research Directory
-              </Button>
-            </Link>
+            <Button
+              as={Link}
+              href="/research"
+              className="px-12 py-0 text-xl font-semibold text-yellow-maize bg-blue-michigan rounded-full hover:bg-blue-michigan/90 transition-colors duration-300 shadow-lg hover:shadow-xl"
+              size="lg"
+            >
+              View Research Directory
+            </Button>
           </div>
         </div>
       )}

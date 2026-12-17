@@ -666,15 +666,14 @@ export default function OrgTree() {
         </div>
 
         <div className="flex justify-center mt-8">
-          <Link href="/members" legacyBehavior passHref>
-            <Button
-              as="a"
-              className="px-12 py-0 text-xl font-semibold text-yellow-maize bg-blue-michigan rounded-full hover:bg-blue-michigan/90 transition-colors duration-300 shadow-lg hover:shadow-xl"
-              size="lg"
-            >
-              Member Directory
-            </Button>
-          </Link>
+          <Button
+            as={Link}
+            href="/members"
+            className="px-12 py-0 text-xl font-semibold text-yellow-maize bg-blue-michigan rounded-full hover:bg-blue-michigan/90 transition-colors duration-300 shadow-lg hover:shadow-xl"
+            size="lg"
+          >
+            Member Directory
+          </Button>
         </div>
       </div>
     </div>
