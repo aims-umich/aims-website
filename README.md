@@ -20,7 +20,7 @@
 The repository for the official website for the Artificial Intelligence and Multiphysics Simulations (AIMS) Lab. 
 
 ## ⭐ Features
-- ⚡️ Next.js 15 with App Router
+- ⚡️ Next.js 16 with App Router
 - 🛜 Server and Client Side Rendering
 - 🎨 Tailwind CSS - for modern styling
 - 🃏 Aceternity UI - accessible UI components
@@ -44,7 +44,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 `npm install`
 
-2. Start the Vite development server:
+2. Start the development server:
 
 `npm run dev`
 

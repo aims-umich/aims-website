@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // AGENTS.md is maintained by hand; stop `next dev` from writing to it.
+  agentRules: false,
   turbopack: {
     root: __dirname,
   },
@@ -16,6 +18,7 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
+    agentUpgrade: false,
     serverActions: {
       bodySizeLimit: "20mb",
     },

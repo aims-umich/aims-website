@@ -13,15 +13,18 @@ The public-facing website for the AIMS Lab (Artificial Intelligence and Multiphy
 It presents the lab's research, members, news, gallery, and teaching, with an authenticated admin area for editing content.
 
 - Remote: `git@github.com:jere67/aims-website.git` (branch `main`).
-- Stack: Next.js 15 (App Router), TypeScript, Tailwind CSS, Supabase (auth, Postgres, storage).
+- Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript 6, Tailwind CSS 4, Supabase (auth, Postgres, storage).
+- Node 20.9 or newer is required.
 
 ## Layout
 
 - `app/` - App Router routes: `research/` (`computing`, `controls`, `reactors`, `software-datasets`), `members/[slug]`, `news/[slug]`, `gallery/` (with `ui/`), `culture/`, `teaching/`, and `auth/` (`callback`, `auth-code-error`).
 - `components/` - React components, including `admin/`, `research/`, and `ui/` subfolders.
 - `data/` - typed content sources: `members.ts`, `news.ts`, `research.ts`, `software-datasets.ts`.
-- `lib/` - `supabase/` (`client.ts`, `server.ts`, `middleware.ts`, `actions.ts`, `actions/`), `getImages.ts`, `seo.ts`, `utils.ts`.
-- `middleware.ts` - Supabase session refresh at the edge.
+- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `getImages.ts`, `seo.ts`, `utils.ts`.
+- `proxy.ts` - Supabase session refresh on each request (Next 16's name for `middleware.ts`).
+- `app/globals.css` - Tailwind 4 theme and config; there is no `tailwind.config.ts`.
+- `app/hero.mjs` - registers the HeroUI 2 theme with Tailwind.
 
 ## Setup and run
 
@@ -32,9 +35,11 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 ## Conventions and gotchas
 
 - Prefer server components; keep client components small and marked with `"use client"`.
-- Supabase access goes through the helpers in `lib/supabase/` (server client for server code, browser client for client code); session handling runs in `middleware.ts`.
+- Supabase access goes through the helpers in `lib/supabase/` (server client for server code, browser client for client code); session handling runs in `proxy.ts`.
 - Site content lives in `data/*.ts`, not hardcoded in components.
 - The service-role key is server-only. Never import it into client components or expose it to the browser.
+- Next.js docs for the installed version are in `node_modules/next/dist/docs/`; check them before using an API from memory.
+- Held back on purpose: `eslint` 9 and `typescript` 6 (limits of `eslint-config-next`), `@types/node` 24 (match the deployed Node version), and `@heroui/react` 2 (version 3 is a rewrite; decide during the UI redesign).
 - If `package.json` or `package-lock.json` is missing from the working tree, restore them with `git checkout -- package.json package-lock.json` before installing. They are tracked in git.
 
 ## Inherited guidelines
