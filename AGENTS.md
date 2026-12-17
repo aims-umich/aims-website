@@ -37,8 +37,9 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 - Prefer server components; keep client components small and marked with `"use client"`.
 - Supabase access goes through the helpers in `lib/supabase/` (server client for server code, browser client for client code); session handling runs in `proxy.ts`.
 - Stored images are always linked as `/media/<path>`, never by their Supabase URL, because the Free plan allows only 5 GB of cached egress a month and stops the whole site when it is exceeded.
-  `app/media/[...path]/route.ts` serves them from the Vercel CDN in production and from `~/.cache/aims-website/media` locally, so test runs cost no egress after the first load.
-  ESLint rejects `getPublicUrl`; use `toMediaUrl` from `lib/images/media.ts`.
+  `app/media/[...path]/route.ts` serves them from the Vercel CDN in production and from `~/.cache/aims-website/media` locally, so image loads in test runs cost no egress after the first one.
+  Database reads still reach Supabase, but a page load is only tens of KB.
+  ESLint rejects `getPublicUrl`, and `npm run build` runs ESLint first, so a deployment fails on it; use `toMediaUrl` from `lib/images/media.ts`.
 - Uploads go through `optimizeImage` (`lib/images/optimize.ts`).
   Paths are cached for a year, so never overwrite a stored image; give a changed image a new path.
 - If images reach the bucket or database another way, run `npx tsx scripts/optimize_media.ts` (dry run), then again with `--apply`.

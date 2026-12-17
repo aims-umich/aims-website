@@ -30,8 +30,8 @@ export async function GET(
 
   let data = onVercel ? null : await readMediaFromDisk(mediaPath);
   if (!data) {
-    // On Vercel, "force-cache" keeps images under 2 MB across deployments,
-    // which clear the CDN cache.
+    // A deployment clears the CDN cache. "force-cache" saves most images from being
+    // downloaded again after it; entries over 2 MB encoded (about 1.5 MB) are not kept.
     const upstream = await fetch(supabaseMediaUrl(mediaPath), {
       cache: onVercel ? "force-cache" : "no-store",
     });
