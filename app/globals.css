@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 
 /* HeroUI 2: generate the classes its components use. */
-@plugin "./hero.ts";
+@plugin "./hero.mjs";
 @source "../node_modules/@heroui/theme/dist/**/*.{js,mjs}";
 
 @custom-variant dark (&:is(.dark *));
