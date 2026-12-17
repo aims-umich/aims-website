@@ -187,10 +187,10 @@ export default function ResearchForm({
               },
             }}
           >
-            <SelectItem key="publication" value="publication">
+            <SelectItem key="publication">
               Publication
             </SelectItem>
-            <SelectItem key="project" value="project">
+            <SelectItem key="project">
               Project
             </SelectItem>
           </Select>
@@ -236,13 +236,13 @@ export default function ResearchForm({
               },
             }}
           >
-            <SelectItem key="reactors" value="reactors">
+            <SelectItem key="reactors">
               Reactors
             </SelectItem>
-            <SelectItem key="controls" value="controls">
+            <SelectItem key="controls">
               Controls
             </SelectItem>
-            <SelectItem key="computing" value="computing">
+            <SelectItem key="computing">
               Computing
             </SelectItem>
           </Select>
@@ -363,10 +363,10 @@ export default function ResearchForm({
             },
           }}
         >
-          <SelectItem key="Completed" value="Completed">
+          <SelectItem key="Completed">
             Completed
           </SelectItem>
-          <SelectItem key="Ongoing" value="Ongoing">
+          <SelectItem key="Ongoing">
             Ongoing
           </SelectItem>
         </Select>

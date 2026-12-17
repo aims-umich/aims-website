@@ -237,20 +237,19 @@ export default function MemberForm({
           >
             <SelectItem
               key="Principal Investigator"
-              value="Principal Investigator"
             >
               Principal Investigator
             </SelectItem>
-            <SelectItem key="Postdoc" value="Postdoc">
+            <SelectItem key="Postdoc">
               Postdoc
             </SelectItem>
-            <SelectItem key="Graduate" value="Graduate">
+            <SelectItem key="Graduate">
               Graduate
             </SelectItem>
-            <SelectItem key="Undergraduate" value="Undergraduate">
+            <SelectItem key="Undergraduate">
               Undergraduate
             </SelectItem>
-            <SelectItem key="Alumni" value="Alumni">
+            <SelectItem key="Alumni">
               Alumni
             </SelectItem>
           </Select>

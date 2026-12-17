@@ -140,7 +140,7 @@ export default function TeamShowcase() {
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -150,7 +150,7 @@ export default function TeamShowcase() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { y: 20, opacity: 0 },
     visible: {
       y: 0,

@@ -387,16 +387,16 @@ export default function NewsForm({
               },
             }}
           >
-            <SelectItem key="general" value="general">
+            <SelectItem key="general">
               General
             </SelectItem>
-            <SelectItem key="reactors" value="reactors">
+            <SelectItem key="reactors">
               Reactors
             </SelectItem>
-            <SelectItem key="controls" value="controls">
+            <SelectItem key="controls">
               Controls
             </SelectItem>
-            <SelectItem key="computing" value="computing">
+            <SelectItem key="computing">
               Computing
             </SelectItem>
           </Select>
