@@ -39,11 +39,14 @@ export default function WorldMap({ dots = [], lineColor = "#0ea5e9" }: MapProps)
 
   const projectPoint = useMemo(
     () => (lat: number, lng: number) => {
-      const x = (lng + 180) * (800 / 360)
-      const y = (90 - lat) * (400 / 180)
-      return { x, y }
+      // Use the map's own projection so markers line up with its dots,
+      // scaled to the overlay's 800-unit wide viewBox. getPin only returns
+      // undefined with the avoidOuterPins option, which is not used here.
+      const pin = map.getPin({ lat, lng })!
+      const scale = 800 / map.image.width
+      return { x: pin.x * scale, y: pin.y * scale }
     },
-    [],
+    [map],
   )
 
   const createCurvedPath = useMemo(
