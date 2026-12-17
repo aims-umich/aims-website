@@ -36,6 +36,11 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 
 - Prefer server components; keep client components small and marked with `"use client"`.
 - Supabase access goes through the helpers in `lib/supabase/` (server client for server code, browser client for client code); session handling runs in `proxy.ts`.
+- Local dev reads the production Supabase project, so every image a local page loads counts against the monthly egress quota (5 GB cached on the Free plan).
+  In automated browser tests, block requests to `*.supabase.co/storage/**` unless the test is about images, and reuse one browser context so its cache works.
+- Images uploaded through the admin forms are resized to 1920px WebP and cached for a year (`lib/images/optimize.ts`).
+  Never overwrite a stored image in place; give a changed image a new path.
+  After adding images to the bucket any other way, run `npx tsx scripts/optimize_media.ts` (dry run), then again with `--apply`.
 - Site content lives in `data/*.ts`, not hardcoded in components.
 - The service-role key is server-only. Never import it into client components or expose it to the browser.
 - Next.js docs for the installed version are in `node_modules/next/dist/docs/`; check them before using an API from memory.
