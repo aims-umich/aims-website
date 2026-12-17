@@ -7,12 +7,12 @@
 </h1>
 
 <p align="center">
-  <img alt="" src="https://img.shields.io/github/languages/top/jere67/aims-website?style=for-the-badge&labelColor=000">
+  <img alt="" src="https://img.shields.io/github/languages/top/aims-umich/aims-website?style=for-the-badge&labelColor=000">
   <a aria-label="Framework" href="https://nextjs.org">
     <img alt="" src="https://img.shields.io/badge/Next.js-000000.svg?style=for-the-badge&logo=Next.js&labelColor=000">
   </a>
-  <a aria-label="License" href="https://github.com/jere67/aims-website/blob/main/LICENSE">
-    <img alt="" src="https://img.shields.io/github/license/jere67/aims-website?style=for-the-badge&labelColor=000">
+  <a aria-label="License" href="https://github.com/aims-umich/aims-website/blob/main/LICENSE">
+    <img alt="" src="https://img.shields.io/github/license/aims-umich/aims-website?style=for-the-badge&labelColor=000">
   </a>
 </p>
 
