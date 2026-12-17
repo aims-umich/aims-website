@@ -25,9 +25,17 @@ TabsList.displayName = TabsPrimitive.List.displayName
 const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, ...props }, ref) => (
+>(({ className, onMouseDown, ...props }, ref) => (
   <TabsPrimitive.Trigger
     ref={ref}
+    onMouseDown={(event) => {
+      onMouseDown?.(event)
+      // Radix focuses the trigger from script, which browsers treat as keyboard
+      // focus. Focus it first without the ring; keyboard focus still shows it.
+      if (event.button === 0 && !event.ctrlKey) {
+        event.currentTarget.focus({ focusVisible: false })
+      }
+    }}
     className={cn(
       "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
       className

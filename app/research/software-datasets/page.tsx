@@ -164,7 +164,7 @@ export default function SoftwareAndDatasetsPage() {
               <input
                 type="text"
                 placeholder="Search resources..."
-                className="pl-10 pr-4 py-2 w-full md:w-64 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-michigan"
+                className="bg-white pl-10 pr-4 py-2 w-full md:w-64 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-michigan"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
