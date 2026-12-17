@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 "use client"
 
 import type React from "react"
@@ -6,7 +6,8 @@ import type React from "react"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
-import { Github, FileText, Download, Code, Database, Search, Filter, Book } from "lucide-react"
+import { FileText, Download, Code, Database, Search, Filter, Book } from "lucide-react"
+import { FaGithub } from "react-icons/fa6"
 import { softwareItems, datasetItems, pyMAISEItems } from "@/data/software-datasets"
 
 type Category = "all" | "reactors" | "controls" | "computing"
@@ -105,7 +106,7 @@ export default function SoftwareAndDatasetsPage() {
                 rel="noopener noreferrer"
                 className="bg-yellow-maize text-blue-michigan px-6 py-3 rounded-lg font-medium flex items-center gap-2 hover:bg-yellow-400 transition-colors"
               >
-                <Github size={20} />
+                <FaGithub size={20} />
                 Visit Our GitHub
               </a>
             </motion.div>
@@ -246,7 +247,7 @@ export default function SoftwareAndDatasetsPage() {
                           rel="noopener noreferrer"
                           className="bg-blue-michigan text-yellow-maize px-4 py-2 rounded-lg font-medium flex items-center gap-2 hover:bg-blue-michigan/90 transition-colors"
                         >
-                          <Github size={18} />
+                          <FaGithub size={18} />
                           GitHub
                         </a>
 
@@ -646,7 +647,7 @@ export default function SoftwareAndDatasetsPage() {
                       rel="noopener noreferrer"
                       className="bg-blue-michigan text-yellow-maize px-5 py-2.5 rounded-lg font-medium flex items-center gap-2 hover:bg-blue-michigan/90 transition-colors"
                     >
-                      <Github size={18} />
+                      <FaGithub size={18} />
                       View on GitHub
                     </a>
                   )}

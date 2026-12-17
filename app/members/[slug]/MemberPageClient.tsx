@@ -7,7 +7,6 @@ import { useEffect } from "react";
 import {
   ArrowLeft,
   Mail,
-  Linkedin,
   ExternalLink,
   GraduationCap,
   Lightbulb,
@@ -16,6 +15,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import { FaLinkedin } from "react-icons/fa6";
 import { login, logout, getAdminStatus } from "@/lib/supabase/actions";
 import { upsertMember, deleteMember } from "@/lib/supabase/actions/members";
 import AdminWrapper from "@/components/admin/AdminWrapper";
@@ -195,7 +195,7 @@ export default function MemberPageClient({
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-blue-michigan text-yellow-maize hover:bg-blue-michigan/90 transition"
                   >
-                    <Linkedin className="w-5 h-5" />
+                    <FaLinkedin className="w-5 h-5" />
                   </a>
                 )}
                 {member.website && (

@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useState, useId, useRef, useEffect } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
-  Linkedin,
   Mail,
   ChevronDown,
   GraduationCap,
@@ -14,6 +13,7 @@ import {
   X,
   Plus,
 } from "lucide-react";
+import { FaLinkedin } from "react-icons/fa6";
 import {
   getMembers,
   upsertMember,
@@ -503,7 +503,7 @@ function MemberCard({
             <div className="flex justify-between items-center mt-4">
               <div className="flex gap-2">
                 <button className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-blue-michigan transition">
-                  <Linkedin size={16} />
+                  <FaLinkedin size={16} />
                 </button>
                 <button className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-blue-michigan transition">
                   <Mail size={16} />
@@ -669,7 +669,7 @@ function MemberListItem({
             </div>
             <div className="flex gap-2">
               <button className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-blue-michigan transition">
-                <Linkedin size={16} />
+                <FaLinkedin size={16} />
               </button>
               <button className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-blue-michigan transition">
                 <Mail size={16} />
