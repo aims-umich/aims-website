@@ -1,18 +1,21 @@
 /**
- * Replaces the full-size photos in the "media" bucket with web-sized WebP copies.
+ * Moves images that rows still link by their Supabase URL to /media/ links, and replaces
+ * large ones with web-sized copies (see lib/images/optimize.ts).
  *
  *   npx tsx scripts/optimize_media.ts           dry run: reads only, reports the savings
- *   npx tsx scripts/optimize_media.ts --apply   uploads the copies and updates the database URLs
+ *   npx tsx scripts/optimize_media.ts --apply   uploads the copies and updates the database
  *
- * Originals stay in the bucket, and --apply writes every URL change to a JSON file first,
- * so the change can be undone. Running it again skips images that are already done.
+ * Originals stay in the bucket, and the old value of every changed row is written to
+ * .media-migration/ first, so the change can be undone. Images already linked as /media/
+ * are skipped, so it is safe to run again.
  */
 import { createClient } from '@supabase/supabase-js'
 import * as dotenv from 'dotenv'
 import { createHash } from 'crypto'
 import * as fs from 'fs'
 import * as path from 'path'
-import { MEDIA_CACHE_SECONDS, optimizeImage, replaceExtension } from '../lib/images/optimize'
+import { MEDIA_CACHE_SECONDS, toMediaUrl, writeMediaToDisk } from '../lib/images/media'
+import { optimizeImage, replaceExtension } from '../lib/images/optimize'
 
 dotenv.config({ path: '.env.local', quiet: true })
 
@@ -27,7 +30,7 @@ const supabase = createClient(supabaseUrl, supabaseKey)
 const TABLES = ['members', 'news', 'research', 'recent_research', 'projects', 'gallery_items']
 const MEDIA_PREFIX = `${supabaseUrl}/storage/v1/object/public/media/`
 const MEDIA_URL = new RegExp(`${MEDIA_PREFIX.replace(/[.]/g, '\\.')}[^\\s"'<>)\\\\]+`, 'g')
-const OUTPUT_DIR = process.env.MEDIA_OUTPUT_DIR ?? '.media-migration'
+const OUTPUT_DIR = '.media-migration'
 
 async function loadOriginal(mediaPath: string): Promise<Buffer> {
   // Most originals are also in public/, so read them there and save the egress.
@@ -61,7 +64,6 @@ async function main() {
 
   for (const url of urls) {
     const mediaPath = decodeURIComponent(url.slice(MEDIA_PREFIX.length))
-    if (/-[0-9a-f]{10}\.webp$/.test(mediaPath)) continue
     let original: Buffer
     try {
       original = await loadOriginal(mediaPath)
@@ -75,20 +77,22 @@ async function main() {
       before: original.length,
       after: optimized?.data.length ?? original.length,
     })
-    if (!optimized) continue
+    if (!optimized) {
+      replacements.set(url, toMediaUrl(mediaPath))
+      await writeMediaToDisk(mediaPath, original)
+      continue
+    }
 
-    // The content hash makes the path unique, so it can be cached for a year.
+    // The content hash gives the copy its own path, so it can be cached for a year.
     const hash = createHash('sha256').update(optimized.data).digest('hex').slice(0, 10)
     const newPath = replaceExtension(mediaPath, optimized.extension).replace(
       /\.webp$/,
       `-${hash}.webp`
     )
-    replacements.set(url, MEDIA_PREFIX + newPath.split('/').map(encodeURIComponent).join('/'))
+    replacements.set(url, toMediaUrl(newPath))
     uploads.push({ mediaPath: newPath, data: optimized.data, contentType: optimized.contentType })
-
-    const previewPath = path.join(OUTPUT_DIR, 'preview', newPath)
-    fs.mkdirSync(path.dirname(previewPath), { recursive: true })
-    fs.writeFileSync(previewPath, optimized.data)
+    // Local pages then never have to download it.
+    await writeMediaToDisk(newPath, optimized.data)
   }
 
   const changes: { table: string; id: string; before: any; after: any }[] = []

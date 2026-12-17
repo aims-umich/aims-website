@@ -2,7 +2,8 @@ import { createClient } from '@supabase/supabase-js'
 import * as dotenv from 'dotenv'
 import * as fs from 'fs'
 import * as path from 'path'
-import { fileURLToPath } from 'url'
+import { MEDIA_CACHE_SECONDS, toMediaUrl } from '../lib/images/media'
+import { optimizeImage, replaceExtension } from '../lib/images/optimize'
 
 dotenv.config({ path: '.env.local' })
 
@@ -12,17 +13,18 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
 const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
 async function uploadFile(filePath: string) {
+  const original = fs.readFileSync(filePath)
+  const optimized = await optimizeImage(original)
+  const ext = path.extname(filePath).slice(1).toLowerCase()
   const relativePath = filePath.replace(/^public\//, '')
-  const fileContent = fs.readFileSync(filePath)
-  
-  let ext = path.extname(filePath).slice(1).toLowerCase()
-  if (ext === 'jpg') ext = 'jpeg'
-  
-  const { data, error } = await supabase.storage
+  const mediaPath = optimized ? replaceExtension(relativePath, optimized.extension) : relativePath
+
+  const { error } = await supabase.storage
     .from('media')
-    .upload(relativePath, fileContent, {
+    .upload(mediaPath, optimized?.data ?? original, {
       upsert: true,
-      contentType: 'image/' + ext
+      contentType: optimized?.contentType ?? `image/${ext === 'jpg' ? 'jpeg' : ext}`,
+      cacheControl: MEDIA_CACHE_SECONDS,
     })
 
   if (error) {
@@ -30,11 +32,7 @@ async function uploadFile(filePath: string) {
     return null
   }
 
-  const { data: { publicUrl } } = supabase.storage
-    .from('media')
-    .getPublicUrl(relativePath)
-
-  return publicUrl
+  return toMediaUrl(mediaPath)
 }
 
 async function migrateImages() {
