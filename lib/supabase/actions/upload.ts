@@ -1,11 +1,8 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import {
-  MEDIA_CACHE_SECONDS,
-  optimizeImage,
-  replaceExtension,
-} from "@/lib/images/optimize";
+import { MEDIA_CACHE_SECONDS, mediaPathFromUrl, toMediaUrl } from "@/lib/images/media";
+import { optimizeImage, replaceExtension } from "@/lib/images/optimize";
 
 export async function uploadImage(formData: FormData): Promise<string | null> {
   const supabase = await createClient();
@@ -73,16 +70,12 @@ export async function uploadImage(formData: FormData): Promise<string | null> {
     throw error;
   }
 
-  // Get public URL
-  const {
-    data: { publicUrl },
-  } = supabase.storage.from("media").getPublicUrl(path);
-
-  return publicUrl;
+  return toMediaUrl(path);
 }
 
 export async function deleteImage(url: string | null | undefined): Promise<void> {
-  if (!url || !url.includes(".supabase.co/storage/v1/object/public/media/")) return;
+  const path = url ? mediaPathFromUrl(url) : null;
+  if (!path) return;
 
   const supabase = await createClient();
 
@@ -98,9 +91,6 @@ export async function deleteImage(url: string | null | undefined): Promise<void>
     .single();
 
   if (!admin) throw new Error("Unauthorized");
-
-  const path = url.split("/media/").pop();
-  if (!path) return;
 
   const { error } = await supabase.storage.from("media").remove([path]);
 

@@ -91,7 +91,6 @@ export default function RecentResearch() {
                     alt={paper.title}
                     fill
                     className="object-cover transition-transform duration-700 ease-in-out"
-                    unoptimized={paper.image_url?.includes('supabase.co')}
                   />
 
                   <div className="absolute top-4 left-4">

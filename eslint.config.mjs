@@ -18,6 +18,18 @@ const eslintConfig = defineConfig([
       "react-hooks/static-components": "warn",
     },
   },
+  {
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          property: "getPublicUrl",
+          message:
+            "Direct Supabase image links use up the egress quota. Use toMediaUrl from lib/images/media.ts.",
+        },
+      ],
+    },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
 
