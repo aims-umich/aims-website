@@ -57,6 +57,32 @@
 }
 
 /*
+  Navy system, shared by the site chrome and the redesigned pages. "static" keeps
+  the variables available to the plain stylesheets in components/, and Tailwind
+  still makes utilities from them (bg-navy-deep, text-navy-soft, ease-settle).
+*/
+@theme static {
+  --color-navy-abyss: #00152b;
+  --color-navy-deep: #001a35;
+  --color-navy: #00274c;
+  --color-navy-raised: #0a3a6c;
+  --color-navy-line: #1d4a7a;
+  --color-navy-line-strong: #4577ad;
+  --color-navy-soft: #c3d7ec;
+  --color-maize: #ffcb05;
+  --color-maize-bright: #ffd94a;
+
+  --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  --time-quick: 160ms;
+  --time-settle: 280ms;
+  --site-bar: 72px;
+  --site-gutter: max(clamp(20px, 3.4vw, 56px), calc((100vw - 1760px) / 2));
+}
+
+/*
   These read variables that are overridden further down the tree (.dark, or a
   component's inline style), so they must be inlined to resolve at the point of use.
 */
@@ -171,7 +197,13 @@
 
 @layer base {
   * {
-    @apply border-border scroll-smooth!;
+    @apply border-border;
+  }
+  /* In-page links glide, unless the visitor has asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-background text-foreground;
