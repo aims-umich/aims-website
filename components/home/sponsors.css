@@ -1,0 +1,58 @@
+/* Our Sponsors: one white sheet, because the logos are drawn for white paper. */
+
+.sponsors {
+  padding-block: clamp(64px, 7vw, 104px);
+}
+
+.sponsors-wall {
+  --unit: clamp(62px, 17.5vw, 96px);
+  display: grid;
+  isolation: isolate;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: clamp(28px, 3vw, 44px);
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-white);
+
+  li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(var(--unit) * 1.65);
+    margin: 0 -1px -1px 0;
+
+    /*
+      Rules between the cells only: the outer ones fall outside the sheet. They
+      lie over the logos, because some files carry a wide white margin.
+    */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border: solid #dbe5ef;
+      border-width: 0 1px 1px 0;
+      pointer-events: none;
+    }
+  }
+
+  img {
+    width: calc(var(--w) * var(--unit));
+    max-width: none;
+    height: auto;
+  }
+}
+
+@media (min-width: 720px) {
+  .sponsors-wall {
+    --unit: clamp(88px, 10.4vw, 120px);
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .sponsors-wall {
+    --unit: clamp(84px, 7.2vw, 124px);
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

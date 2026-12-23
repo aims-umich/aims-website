@@ -1,0 +1,570 @@
+/* Our People. Both views share one person row; the tree adds the lines. */
+
+.people {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.people-head {
+  display: grid;
+  gap: 24px;
+}
+
+.people-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.people-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--color-navy-line-strong);
+  border-radius: 3px;
+
+  /* The plate under the active view. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: var(--color-navy-raised);
+    box-shadow: inset 0 -2px 0 var(--color-maize);
+    transition: transform var(--time-settle) var(--ease-settle);
+  }
+
+  &[data-view="group"]::before {
+    transform: translateX(100%);
+  }
+
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-inline: clamp(14px, 1.6vw, 22px);
+    color: var(--color-navy-soft);
+    font-size: 16px;
+    font-weight: 560;
+    white-space: nowrap;
+    transition: color var(--time-quick) ease;
+
+    &[aria-pressed="true"] {
+      color: var(--color-white);
+    }
+  }
+}
+
+.people-stage {
+  margin-top: clamp(28px, 3vw, 44px);
+
+  /* The words settle in while the portraits travel. */
+  .people-text,
+  .people-team h3 {
+    animation: people-in 240ms ease backwards;
+  }
+}
+
+@keyframes people-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------- One person */
+
+.people-person {
+  --photo: 76px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--photo) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  border-radius: 3px;
+}
+
+.people-photo {
+  position: relative;
+  /* Over the words while it travels between the views. */
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--photo);
+  height: var(--photo);
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-navy-deep);
+
+  img {
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  svg {
+    width: 52%;
+    height: 52%;
+    color: var(--color-navy-soft);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    transition: border-color var(--time-quick) ease;
+  }
+}
+
+[data-machine] .people-photo::after {
+  border-color: var(--color-navy-line-strong);
+}
+
+.people-text {
+  display: grid;
+  line-height: 1.35;
+}
+
+.people-name {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--time-quick) ease;
+}
+
+/* "Al-Radaideh" stays on one line. */
+.people-name span {
+  white-space: nowrap;
+}
+
+.people-role {
+  margin-top: 2px;
+  font-size: 14.5px;
+}
+
+.people-keywords {
+  margin-top: 3px;
+  color: var(--color-navy-soft);
+  font-size: 13.5px;
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------- View by status */
+
+.people-fold {
+  border-top: 1px solid var(--color-navy-line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-navy-line);
+  }
+
+  h3 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 64px;
+    font-size: 17px;
+    font-weight: 580;
+    font-stretch: 104%;
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+    text-align: left;
+
+    svg {
+      flex: none;
+      color: var(--color-maize);
+      transform: rotate(-90deg);
+      transition: transform 220ms var(--ease-settle);
+    }
+
+    &[aria-expanded="true"] svg {
+      transform: none;
+    }
+  }
+
+  ul:not([hidden]) {
+    display: grid;
+    gap: 26px 32px;
+    padding-block: 8px 32px;
+    animation: people-unfold 240ms var(--ease-settle);
+  }
+}
+
+@keyframes people-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.people-count {
+  margin-left: 4px;
+  color: var(--color-navy-soft);
+  font-weight: 480;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .people-fold ul:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .people-fold ul:not([hidden]) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 720px) {
+  .people-head {
+    grid-template-columns: 5fr 4fr;
+    align-items: end;
+    gap: 48px;
+
+    p {
+      padding-bottom: 0.5em;
+    }
+  }
+}
+
+@media (min-width: 1080px) {
+  .people-fold {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    gap: 32px;
+
+    h3 button {
+      min-height: 76px;
+    }
+
+    ul:not([hidden]) {
+      padding-block: 28px 36px;
+    }
+  }
+}
+
+/* ---------------------------------------------------------- View by group */
+
+/*
+  Every line hangs at --in from the left edge of the person above it, and the
+  people below start at --step. A line is lit from the top down to the person
+  being looked at, so the lit path is always that person's chain of report.
+*/
+.people-tree {
+  --in: 14px;
+  --step: 34px;
+  --line: var(--color-navy-line-strong);
+  --lit: var(--color-maize);
+
+  i {
+    position: absolute;
+    background: var(--line);
+  }
+
+  .people-person {
+    --photo: 44px;
+    column-gap: 11px;
+    min-height: 44px;
+  }
+
+  .people-name {
+    font-size: 15.5px;
+  }
+
+  .people-role {
+    margin-top: 1px;
+    font-size: 13.5px;
+  }
+
+  .people-keywords {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.32;
+  }
+
+  /* From under the portrait to the end of its text, where the rail takes over. */
+  [data-branches]::after {
+    content: "";
+    position: absolute;
+    top: var(--photo);
+    bottom: 0;
+    left: var(--in);
+    width: 1px;
+    background: var(--line);
+  }
+
+  > li > .people-person {
+    --photo: 96px;
+    column-gap: 20px;
+    align-items: center;
+    padding-bottom: 26px;
+
+    .people-name {
+      font-size: clamp(1.5rem, 2vw, 1.9rem);
+      font-stretch: 110%;
+      font-weight: 560;
+      letter-spacing: -0.018em;
+    }
+
+    .people-role {
+      margin-top: 4px;
+      font-size: 16px;
+    }
+
+    .people-keywords {
+      font-size: 15px;
+    }
+  }
+}
+
+.people-team {
+  --drop: 62px;
+  position: relative;
+  min-width: 0;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    height: var(--drop);
+    padding-left: var(--step);
+    font-size: 22px;
+    font-weight: 560;
+    font-stretch: 110%;
+    letter-spacing: -0.018em;
+  }
+
+  > .people-person {
+    --photo: 64px;
+    column-gap: 14px;
+    min-height: 64px;
+    padding-bottom: 8px;
+
+    .people-name {
+      font-size: 17px;
+    }
+  }
+
+  .people-line-drop {
+    top: 0;
+    left: var(--in);
+    width: 1px;
+    height: var(--drop);
+  }
+}
+
+.people-rail > li {
+  --above: 16px;
+  position: relative;
+  padding: var(--above) 0 0 var(--step);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: var(--in);
+    background: var(--line);
+  }
+
+  /* Down to the next person, or only to the elbow for the last one. */
+  &::before {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+  }
+
+  &:last-child::before {
+    bottom: auto;
+    height: calc(var(--above) + 23px);
+  }
+
+  &::after {
+    top: calc(var(--above) + 22px);
+    width: calc(var(--step) - var(--in));
+    height: 1px;
+  }
+}
+
+/*
+  Three shapes, from the same markup. Narrow, below 900px: one team to a row, each a branch
+  of a spine down the left edge. Medium: the same spine, two teams to a row.
+  Wide, from 1360px: all four teams side by side under one line. The medium and wide shapes
+  are laid out for four teams with the long one second.
+*/
+.people-teams {
+  --spine: 28px;
+  --between: 36px;
+  --gap: 24px;
+  display: grid;
+  gap: var(--between) var(--gap);
+  padding-left: var(--spine);
+}
+
+.people-line-spine {
+  top: 0;
+  left: calc(var(--in) - var(--spine));
+  width: 1px;
+  height: calc(100% + var(--between) + 1px);
+}
+
+.people-line-twig {
+  top: 0;
+  left: calc(var(--in) - var(--spine));
+  width: calc(var(--spine) + 1px);
+  height: 1px;
+}
+
+.people-line-bus {
+  top: 0;
+  left: var(--in);
+  width: calc(100% + var(--gap) + 1px);
+  height: 1px;
+}
+
+@media (max-width: 899px) {
+  .people-line-bus,
+  .people-team:last-child .people-line-spine {
+    display: none;
+  }
+
+  /* The two rails of a long team join into one. */
+  .people-rail:not(:last-child) > li:last-child::before {
+    bottom: 0;
+    height: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .people-teams {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-split] {
+    grid-column: span 2;
+
+    .people-rails {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gap);
+
+      /* Across to the second rail. */
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: var(--in);
+        width: calc(50% + var(--gap) / 2 + 1px);
+        height: 1px;
+        background: var(--line);
+      }
+    }
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1359px) {
+  .people-team:nth-child(even) :is(.people-line-spine, .people-line-twig, .people-line-bus),
+  .people-team:nth-child(3) .people-line-spine {
+    display: none;
+  }
+}
+
+@media (min-width: 1360px) {
+  .people-teams {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.84fr);
+    padding-left: 0;
+  }
+
+  .people-line-spine,
+  .people-line-twig,
+  .people-team:last-child .people-line-bus {
+    display: none;
+  }
+}
+
+/* ------------------------------------------- The person being looked at */
+
+@media (hover: hover) {
+  a.people-person:is(:hover, :focus-visible) {
+    .people-name {
+      text-decoration-color: var(--color-maize);
+    }
+
+    .people-photo::after {
+      border-color: var(--color-maize);
+    }
+  }
+
+  .people-tree {
+    /* Everyone above them, and the line under each. */
+    li:has(> ul a:is(:hover, :focus-visible), > .people-rails a:is(:hover, :focus-visible)) > .people-person {
+      &::after {
+        background: var(--lit);
+      }
+
+      .people-photo::after {
+        border-color: var(--lit);
+      }
+    }
+
+    /* Down a rail, past the people listed before them. */
+    .people-rail > li:has(~ li a:is(:hover, :focus-visible))::before,
+    .people-rail > li:has(a:is(:hover, :focus-visible))::after {
+      background: var(--lit);
+    }
+
+    .people-rail > li:has(a:is(:hover, :focus-visible))::before {
+      background: linear-gradient(var(--lit), var(--lit)) 0 0 / 1px calc(var(--above) + 23px) no-repeat var(--line);
+    }
+
+    .people-team:has(a:is(:hover, :focus-visible)) .people-line-drop {
+      background: var(--lit);
+    }
+  }
+}
+
+@media (hover: hover) and (max-width: 899px) {
+  .people-team:has(a:is(:hover, :focus-visible)) .people-line-twig,
+  .people-team:has(~ .people-team a:is(:hover, :focus-visible)) .people-line-spine,
+  .people-rail:has(~ .people-rail a:is(:hover, :focus-visible)) > li::before {
+    background: var(--lit);
+  }
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  .people-tree .people-rails:has(.people-rail:nth-child(2) a:is(:hover, :focus-visible))::before {
+    background: var(--lit);
+  }
+}
+
+@media (hover: hover) and (min-width: 900px) and (max-width: 1359px) {
+  .people-team:nth-child(odd):has(a:is(:hover, :focus-visible)) .people-line-twig,
+  .people-team:nth-child(odd):has(+ .people-team a:is(:hover, :focus-visible)) :is(.people-line-twig, .people-line-bus),
+  .people-team:first-child:has(~ .people-team:nth-child(n + 3) a:is(:hover, :focus-visible)) .people-line-spine {
+    background: var(--lit);
+  }
+}
+
+@media (hover: hover) and (min-width: 1360px) {
+  .people-team:has(~ .people-team a:is(:hover, :focus-visible)) .people-line-bus {
+    background: var(--lit);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .people *,
+  .people *::before {
+    animation: none !important;
+  }
+}

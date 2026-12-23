@@ -1,0 +1,103 @@
+/* Teaching Philosophy: the classroom runs off the page edge beside the words. */
+
+.teaching {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.teaching-body {
+  display: grid;
+  gap: 40px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.teaching-photo {
+  > div {
+    overflow: hidden;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    /* The file has a thin black edge down each side; this pushes it out of view. */
+    transform: scale(1.008);
+  }
+
+  figcaption {
+    margin-top: 14px;
+    padding-inline: var(--site-gutter);
+  }
+}
+
+.teaching-words {
+  padding-inline: var(--site-gutter);
+
+  p {
+    max-width: 38em;
+    margin-top: 18px;
+    color: var(--color-navy-soft);
+    text-wrap: pretty;
+  }
+
+  h3 + p {
+    margin-top: 22px;
+  }
+}
+
+.teaching-courses {
+  margin-top: clamp(40px, 5vw, 72px);
+
+  ul {
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  li {
+    padding-block: 20px;
+    border-bottom: 1px solid var(--color-navy-line);
+  }
+
+  li p {
+    margin-top: 6px;
+    color: var(--color-navy-soft);
+  }
+
+  .ui-link {
+    margin-top: 16px;
+  }
+}
+
+@media (min-width: 720px) {
+  .teaching-courses {
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--color-navy-line);
+    }
+
+    li {
+      padding: 24px 24px 26px;
+      border-bottom: 0;
+      border-left: 1px solid var(--color-navy-line);
+
+      &:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+  }
+}
+
+@media (min-width: 1080px) {
+  .teaching-body {
+    grid-template-columns: 15fr 9fr;
+    gap: clamp(32px, 3.4vw, 56px);
+    align-items: start;
+  }
+
+  .teaching-photo figcaption {
+    padding-right: 0;
+  }
+
+  .teaching-words {
+    padding-left: 0;
+  }
+}
