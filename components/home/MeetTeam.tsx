@@ -1,17 +1,14 @@
-import LegacyGround from "./LegacyGround";
-import Videos from "@/components/Videos";
+import Video from "./Video";
 
-// Stub: still the old section. Replace this file with the redesigned section.
 export default function MeetTeam() {
   return (
-    <LegacyGround>
-      <Videos
-        title="Meet the "
-        highlightedText="Team"
-        videoSrc="https://www.youtube.com/embed/bFVfeifJ2kg?si=5decMkFOIjMvNWDx"
-        thumbnailSrc="/meet_team.jpg"
-        thumbnailAlt="Hero Video"
-      />
-    </LegacyGround>
+    <Video
+      id="meet-team"
+      heading="Meet the Team"
+      src="https://www.youtube.com/embed/bFVfeifJ2kg?si=5decMkFOIjMvNWDx"
+      poster="/meet_team.jpg"
+      posterAlt="Title card reading AI for Nuclear Engineering, beside one person pointing and another in a virtual reality headset"
+      side="left"
+    />
   );
 }

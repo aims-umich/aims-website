@@ -1,0 +1,230 @@
+/* Recent Research: one paper, laid out as a record. */
+
+.paper {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.paper-head {
+  display: grid;
+  gap: 24px;
+}
+
+/* The shared admin button is drawn for white pages; on navy it would vanish. */
+.paper-head button {
+  flex: none;
+  border-color: var(--color-navy-line-strong);
+  background: transparent;
+  color: var(--color-white);
+}
+
+.paper-empty {
+  margin-top: 40px;
+}
+
+.paper-body {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(36px, 5vw, 80px);
+}
+
+/*
+  Figures are drawn on white, so the plate is true white and the figure melts
+  into it. It is always shown whole, whatever its shape.
+*/
+.paper-plate {
+  position: relative;
+  aspect-ratio: 1.4;
+  margin-inline: calc(var(--site-gutter) * -1);
+  background: var(--color-white);
+
+  img {
+    padding: clamp(14px, 2vw, 32px);
+    object-fit: contain;
+  }
+
+  &[data-loading] {
+    background: var(--color-navy-raised);
+    opacity: 0.55;
+  }
+}
+
+.paper-record {
+  h3,
+  .ui-subheading {
+    font-size: clamp(1.5rem, 2.15vw, 2.2rem);
+    line-height: 1.16;
+    text-wrap: pretty;
+  }
+
+  dl {
+    margin-top: 28px;
+    border-bottom: 1px solid var(--color-navy-line);
+
+    > div {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 16px;
+      padding-block: 11px;
+      border-top: 1px solid var(--color-navy-line);
+    }
+  }
+
+  dt {
+    color: var(--color-navy-soft);
+  }
+
+  dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd a {
+    /* Taller target without a taller row. */
+    padding-block: 11px;
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+
+  .ui-button {
+    gap: 10px;
+    margin-top: 28px;
+  }
+}
+
+.paper-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  svg {
+    color: var(--color-maize);
+  }
+
+  span::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.paper-record-loading {
+  height: 460px;
+  margin-top: 28px;
+}
+
+.paper-abstract {
+  display: grid;
+  gap: 12px;
+  margin-top: clamp(44px, 5vw, 80px);
+
+  .ui-label {
+    /* Share the first line of the text beside it. */
+    line-height: 26.35px;
+  }
+
+  > div > p {
+    color: var(--color-navy-soft);
+    text-wrap: pretty;
+  }
+
+  .ui-link {
+    margin-top: 6px;
+    cursor: pointer;
+  }
+}
+
+.paper-foot {
+  margin-top: 28px;
+}
+
+@media (max-width: 719.98px) {
+  .paper-abstract p:not([data-open], .ui-label) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+  }
+
+  .paper-abstract-loading {
+    padding-bottom: 50px;
+  }
+}
+
+@media (min-width: 720px) {
+  .paper-abstract {
+    .ui-link {
+      display: none;
+    }
+
+    > div > p {
+      columns: 2;
+      column-gap: 32px;
+    }
+  }
+
+  .paper-abstract-loading {
+    min-height: 23.25em;
+  }
+}
+
+@media (min-width: 900px) {
+  .paper-head,
+  .paper-body {
+    grid-template-columns: 7fr 5fr;
+    column-gap: clamp(32px, 3.6vw, 56px);
+  }
+
+  .paper-head {
+    align-items: end;
+
+    p {
+      padding-bottom: 0.4em;
+    }
+  }
+
+  .paper-plate {
+    margin-inline: 0;
+    align-self: start;
+  }
+
+  .paper-record-loading {
+    height: 410px;
+  }
+
+  .paper-foot {
+    margin-top: 44px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .paper-record-loading {
+    height: 340px;
+  }
+}
+
+@media (min-width: 1080px) {
+  /* Named through its section to outrank the page gutter it replaces. */
+  .paper > .paper-empty {
+    padding-left: calc(var(--site-gutter) + (100% - var(--site-gutter) * 2 - 32px) / 4 + 32px);
+  }
+
+  .paper-abstract,
+  .paper-foot {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    gap: 32px;
+  }
+
+  .paper-foot a {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paper-record dd a:hover {
+    text-decoration-color: var(--color-maize);
+  }
+}

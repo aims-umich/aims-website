@@ -1,0 +1,245 @@
+/* Core Values: a flywheel of five names beside the photo of the chosen one. */
+
+.values {
+  padding-block: clamp(64px, 8vw, 120px);
+  overflow: clip;
+
+  strong {
+    color: var(--color-white);
+    font-weight: 600;
+  }
+}
+
+.values-head {
+  display: grid;
+  gap: 24px;
+}
+
+.values-stage {
+  /* Rim radius. Names sit 24 degrees apart on it. */
+  --rim: min(54vw, 300px);
+  --index: calc(var(--rim) * 0.34);
+  display: grid;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+/* The hub sits left of the page edge, so only the working side of the rim shows. */
+.values-wheel {
+  position: relative;
+  height: calc(var(--rim) * 1.5 + 56px);
+}
+
+.values-rim,
+.values-index,
+.values-slot {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--index) - var(--rim));
+}
+
+.values-rim,
+.values-index {
+  width: calc(var(--rim) * 2.08);
+  max-width: none;
+  margin: calc(var(--rim) * -1.04);
+  fill: none;
+  pointer-events: none;
+
+  path,
+  circle {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.values-rim {
+  stroke: var(--color-navy-line-strong);
+  stroke-width: 1;
+  transform: rotate(calc(var(--turn) * 1deg));
+  transition: transform 520ms var(--ease-settle);
+}
+
+.values-rim-long {
+  stroke: var(--color-navy-soft);
+}
+
+/* Fixed: it marks the name that faces the photo, as the hero marks its drums. */
+.values-index {
+  stroke: var(--color-maize);
+  stroke-width: 4;
+}
+
+.values-slot {
+  --scale: 0.44;
+  transform: rotate(calc(var(--angle) * 1deg)) translateX(calc(var(--rim) * 1.034 + 18px))
+    rotate(calc(var(--angle) * -1deg)) scale(var(--scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 520ms var(--ease-settle),
+    opacity 520ms var(--ease-settle);
+
+  &[data-distance] {
+    pointer-events: auto;
+  }
+
+  &[data-distance="0"] {
+    --scale: 1;
+    opacity: 1;
+  }
+
+  &[data-distance="1"] {
+    --scale: 0.54;
+    opacity: 0.86;
+  }
+
+  &[data-distance="2"] {
+    opacity: 0.66;
+  }
+
+  > * {
+    position: absolute;
+    left: 0;
+    display: block;
+    /* Tall enough that the smallest name is still a 44px target. */
+    padding: 0.53em 0.4em 0.57em 0;
+    color: var(--color-navy-soft);
+    font-size: clamp(2.8rem, 12.5vw, 4.4rem);
+    font-stretch: 114%;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    transition: color var(--time-quick) ease;
+  }
+
+  [aria-selected="true"] {
+    color: var(--color-white);
+  }
+
+  /* The ring is drawn inside a scaled box, so it is thickened to match. */
+  :focus-visible {
+    outline-width: calc(2px / var(--scale));
+    outline-offset: 0;
+  }
+}
+
+.values-panels {
+  display: grid;
+}
+
+.values-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  /* The photo being left stays put until the new one has covered it. */
+  transition: visibility 0s var(--time-settle);
+
+  &[data-active] {
+    z-index: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  > p {
+    margin-top: 22px;
+    opacity: 0;
+  }
+
+  &[data-active] > p {
+    opacity: 1;
+    transition: opacity var(--time-settle) ease 80ms;
+  }
+}
+
+.values-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-inline: calc(var(--site-gutter) * -1);
+  overflow: hidden;
+  background: var(--color-navy-deep);
+
+  img {
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.035);
+    transition:
+      opacity 0s var(--time-settle),
+      transform 0s var(--time-settle);
+  }
+
+  [data-active] > & img {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--time-settle) ease,
+      transform 520ms var(--ease-settle);
+  }
+}
+
+.values-foot {
+  margin-top: 28px;
+}
+
+@media (min-width: 720px) {
+  .values-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 900px) {
+  .values-head,
+  .values-stage,
+  .values-foot {
+    grid-template-columns: 5fr 7fr;
+    column-gap: 32px;
+  }
+
+  .values-head {
+    align-items: end;
+
+    p {
+      padding-bottom: 0.4em;
+    }
+  }
+
+  .values-stage {
+    --rim: min(27vw, 470px);
+    --photo: min(42vw, 730px);
+    margin-top: clamp(48px, 5vw, 80px);
+  }
+
+  .values-wheel {
+    height: var(--photo);
+  }
+
+  .values-slot > * {
+    font-size: min(4.5vw, 5rem);
+  }
+
+  /* The photo runs off the right edge of the page, opposite the wheel. */
+  .values-photo {
+    aspect-ratio: auto;
+    height: var(--photo);
+    margin-left: 0;
+  }
+
+  .values-panel > p {
+    margin-top: 28px;
+  }
+
+  .values-foot {
+    display: grid;
+
+    a {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .values-slot button:hover {
+    color: var(--color-white);
+  }
+}

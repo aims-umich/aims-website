@@ -1,17 +1,13 @@
-import LegacyGround from "./LegacyGround";
-import Videos from "@/components/Videos";
+import Video from "./Video";
 
-// Stub: still the old section. Replace this file with the redesigned section.
 export default function MeetProfessor() {
   return (
-    <LegacyGround>
-      <Videos
-        title="Meet Professor "
-        highlightedText="Majdi"
-        videoSrc="https://www.youtube.com/embed/64mYe6pMimw?si=GZwnBQ-6gVZApUI3"
-        thumbnailSrc="/meet_majdi.png"
-        thumbnailAlt="Hero Video"
-      />
-    </LegacyGround>
+    <Video
+      id="meet-professor"
+      heading="Meet Professor Majdi"
+      src="https://www.youtube.com/embed/64mYe6pMimw?si=GZwnBQ-6gVZApUI3"
+      poster="/meet_majdi.png"
+      posterAlt="Title card reading Majdi Radaideh, DECP Award Winner, over two people talking at a laptop"
+    />
   );
 }
