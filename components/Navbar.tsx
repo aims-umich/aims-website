@@ -52,6 +52,9 @@ export default function Navbar() {
 
   const isResearchActive = pathname === "/research" || pathname.startsWith("/research/")
 
+  // Design previews under /design render their own header.
+  if (pathname.startsWith("/design")) return null
+
   return (
     <header
       className={`bg-white fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${

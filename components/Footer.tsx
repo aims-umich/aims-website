@@ -1,5 +1,6 @@
 "use client"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { FaGithub, FaEnvelope } from "react-icons/fa"
 
 const navigation = {
@@ -27,6 +28,10 @@ const navigation = {
 }
 
 const Footer = () => {
+  const pathname = usePathname()
+  // Design previews under /design render their own footer.
+  if (pathname.startsWith("/design")) return null
+
   return (
     <footer className="w-full bg-blue-michigan text-white py-12 mt-12">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
