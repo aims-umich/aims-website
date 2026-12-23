@@ -5,7 +5,7 @@ import { Button } from "@heroui/react";
 import Link from "next/link";
 
 import {
-  getGalleryItems,
+  getHomepageGalleryItems,
   upsertGalleryItem,
   deleteGalleryItem,
 } from "@/lib/supabase/actions/media";
@@ -26,7 +26,7 @@ const Gallery = () => {
   }, []);
 
   const fetchImages = async () => {
-    const data = await getGalleryItems(true);
+    const data = await getHomepageGalleryItems();
     setGalleryImages(data);
   };
 
