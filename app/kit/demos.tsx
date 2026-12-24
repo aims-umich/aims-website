@@ -17,7 +17,7 @@ import {
   TextArea,
   TextField,
 } from "@/components/ui/Fields";
-import Pagination from "@/components/ui/Pagination";
+import Pagination, { PaginationWithSize } from "@/components/ui/Pagination";
 import { Disclosure, EmptyState, More, Tags } from "@/components/ui/parts";
 import { Button, ButtonLink, Frame, Plate } from "@/components/ui/primitives";
 import { Record, RecordGroup, Records, type RecordsView } from "@/components/ui/Records";
@@ -188,10 +188,23 @@ export function WheelDemo() {
 export function PagesDemo() {
   const [short, setShort] = useState(1);
   const [long, setLong] = useState(6);
+  const [size, setSize] = useState(12);
+  const [sized, setSized] = useState(1);
   return (
     <div>
       <Pagination page={short} total={4} onChange={setShort} />
       <Pagination page={long} total={12} onChange={setLong} />
+      <PaginationWithSize
+        page={sized}
+        onChange={setSized}
+        count={38}
+        sizes={[12, 24, 48]}
+        size={size}
+        onSize={(next) => {
+          setSize(next);
+          setSized(1);
+        }}
+      />
     </div>
   );
 }

@@ -251,9 +251,6 @@ export default function KitPage() {
           <div className="kit-links">
             <TextLink href="/news">Read more</TextLink>
             <TextLink href="https://github.com/aims-umich">Visit link</TextLink>
-            <TextLink file small href="/group_photo.jpg" about="for the group photo">
-              Open full size
-            </TextLink>
             <TextButton small>All years</TextButton>
             <GlyphLink
               href="https://github.com/aims-umich"
@@ -497,6 +494,15 @@ export default function KitPage() {
               We chose Majdi as an advisor because we trust his judgement and want to learn from
               him. He tries not to betray this trust. When he gives feedback, it is specific and
               always with our growth in mind.
+            </Testimonial>
+            <Testimonial
+              name="Nataly Panczyk"
+              role="PhD Student in Nuclear Engineering and Radiological Sciences"
+              href="/members/npanczyk"
+              portrait={<Image src="/people/npanczyk.JPG" alt="" fill sizes="72px" />}
+            >
+              I don&apos;t regularly think about how my personal identity will impact the success of my
+              research, which is a testament to the inclusive environment of the AIMS Lab.
             </Testimonial>
           </div>
         </Ledger>

@@ -1564,10 +1564,18 @@ html:has(.ui-page) {
 
 .ui-pages {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 24px 32px;
   margin-top: 40px;
   font-size: 16px;
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
   ol {
     display: none;
@@ -1600,6 +1608,26 @@ html:has(.ui-page) {
 .ui-pages-now {
   min-width: 7em;
   text-align: center;
+}
+
+/* The range, and how many items make a page. */
+.ui-pages-size {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+
+  .ui-switch button {
+    min-width: 46px;
+    min-height: 42px;
+    padding-inline: 0;
+  }
+}
+
+.ui-pages-range {
+  margin-right: 18px;
 }
 
 @media (min-width: 720px) {
@@ -1740,6 +1768,7 @@ html:has(.ui-page) {
 }
 
 .ui-testimonial {
+  position: relative;
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   gap: 14px 18px;
@@ -1775,6 +1804,38 @@ html:has(.ui-page) {
       color: var(--color-navy-soft);
       font-size: 15px;
     }
+
+    /* 44px tall without moving the role under it. */
+    a {
+      display: inline-block;
+      margin-block: -10px;
+      padding-block: 10px;
+      text-decoration: underline;
+      text-decoration-color: var(--color-navy-line-strong);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+      transition: text-decoration-color var(--time-quick) ease;
+    }
+  }
+
+  /* The same link covers the portrait, up to the name. */
+  &:has(> div) a::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 90px;
+    height: 72px;
+  }
+
+  /* The ring is around the portrait: around the name it would cross the role. */
+  &:has(> div) a:focus-visible {
+    outline: none;
+    text-decoration: 2px underline var(--color-maize);
+  }
+
+  &:has(a:focus-visible) > div {
+    outline: 2px solid var(--color-maize);
+    outline-offset: 3px;
   }
 
   blockquote {
@@ -2612,10 +2673,15 @@ html:has(.ui-dialog[open]) {
   }
 
   .ui-glyph-link:hover > span,
+  .ui-testimonial figcaption a:hover,
   .ui-record-title a:hover,
   .ui-facts dd a:hover,
   .ui-prose a:hover {
     text-decoration-color: var(--color-maize);
+  }
+
+  .ui-testimonial:has(figcaption a:hover) > div {
+    outline: 2px solid var(--color-maize);
   }
 
   .ui-link[data-back]:hover svg {

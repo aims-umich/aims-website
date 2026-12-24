@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ViewSwitch } from "./Choices";
 import { IconButton } from "./parts";
 
 /** First, last, and the pages around this one: seven places at most. null is a gap. */
@@ -13,20 +14,68 @@ function shown(page: number, total: number): (number | null)[] {
   return [1, null, ...run(page - 1, page + 1), null, total];
 }
 
-/** Pages of a long list. Shows nothing when there is only one. */
-export default function Pagination({
-  page,
-  total,
-  onChange,
-}: {
+type Props = {
   /** Counted from 1. */
   page: number;
   total: number;
   onChange: (page: number) => void;
-}) {
-  if (total <= 1) return null;
+};
+
+/** Pages of a long list. Shows nothing when there is only one. */
+export default function Pagination(props: Props) {
+  if (props.total <= 1) return null;
   return (
-    <nav className="ui-pages" aria-label="Pages">
+    <div className="ui-pages">
+      <Pages {...props} />
+    </div>
+  );
+}
+
+/**
+ * The same with the range that is shown and a choice of how many make a page. The choice
+ * stays while a page holds everything, because a smaller one would divide it again; with
+ * no more items than the smallest choice there is nothing to divide, and nothing is shown.
+ */
+export function PaginationWithSize<T extends number>({
+  count,
+  sizes,
+  size,
+  onSize,
+  ...pages
+}: Omit<Props, "total"> & {
+  /** All items, on every page together. */
+  count: number;
+  /** Smallest first. Multiples of the grid's columns keep the last row of a page full. */
+  sizes: readonly T[];
+  size: T;
+  onSize: (size: T) => void;
+}) {
+  if (count <= sizes[0]) return null;
+  const total = Math.ceil(count / size);
+  return (
+    <div className="ui-pages">
+      {total > 1 && <Pages {...pages} total={total} />}
+      <div className="ui-pages-size">
+        <span className="ui-pages-range">{rangeOf(pages.page, size, count)}</span>
+        <span aria-hidden>Per page</span>
+        <ViewSwitch
+          label="Items per page"
+          options={sizes.map((n) => ({ value: `${n}`, label: `${n}` }))}
+          value={`${size}`}
+          onChange={(value) => onSize(Number(value) as T)}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** "13-24 of 38" */
+export const rangeOf = (page: number, size: number, count: number) =>
+  `${(page - 1) * size + 1}-${Math.min(page * size, count)} of ${count}`;
+
+function Pages({ page, total, onChange }: Props) {
+  return (
+    <nav aria-label="Pages">
       <IconButton small label="Previous page" disabled={page <= 1} onClick={() => onChange(page - 1)}>
         <ArrowLeft size={20} strokeWidth={1.75} aria-hidden />
       </IconButton>
