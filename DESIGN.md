@@ -327,6 +327,7 @@ The home page's own parts are in `components/home/`, and each inner page has a f
 ### Page head
 
 `PageHead` opens every inner page on navy abyss, with the title at the same height on all of them.
+The gallery is the one exception: its head is a single compact row (`.life-gallery-head`), so that the first screen is mostly photographs.
 A title and an intro are enough; a hairline runs under the title and the intro starts at the middle of the page.
 
 - `actions` go under the intro, and `meta` (`Facts`, a date) under the title on the left.
@@ -375,6 +376,7 @@ The name stays in view beside its records while they scroll past.
 
 `Prose` styles plain paragraphs, headings, lists and links, and splits stored text at blank lines.
 `PullQuote` sets the professor's words large between hairlines, and `Testimonial` puts a member's portrait and name beside their words.
+With `href`, the portrait and the name are one link to that member's page; the words are never a link.
 Neither has quotation marks, a colored bar or a dash before the name.
 
 ### Tabs
@@ -394,6 +396,7 @@ The page gives `--rim`, `--index`, `--name` and a height, and decides what each 
 - `More` is text that opens in place; `Disclosure` is its label alone, in a row of buttons, for text that opens under the whole row.
 - `IconButton` and `IconLink` are 48px with a border, 44px when `small`, and 44px without a border when `quiet`, for a list where a bordered one on every record would shout.
 - `BackLink` and `Pagination` lead back and onward.
+  `PaginationWithSize` adds the range shown and a per-page chooser; offer sizes that are multiples of the grid's column counts, so a full page never ends in a ragged row.
 - Every one that repeats in a list takes `about`, which finishes its name for screen readers.
 
 ### Dialog
@@ -438,9 +441,7 @@ Compact and square-shouldered.
 
 `TextLink` renders `.ui-link`: weight 560, at least 44px tall, underlined in navy line strong, with a maize arrow.
 On hover the underline turns maize and the arrow moves 4px.
-`small` sets it at 15px, for a link that belongs to a picture or a record.
 Links that leave the site get a diagonal arrow, open in a new tab, and say so to screen readers; `about` completes the name of repeated links such as "Read more".
-`file` does the same for a file of this site, such as a full-size figure.
 
 `TextButton` looks the same without an arrow, for something that happens on the page.
 `GlyphLink` is a quieter link that an icon or a group's glyph begins, in the type of the text around it.
@@ -496,10 +497,10 @@ Logos are never recolored to match a section.
 - **Values wheel** (`ValuesWheel.tsx`, `components/culture/ValuesNav.tsx`): a `Wheel` as a vertical tab list on the home page, and as the way to each value on the culture page.
 - **People** (`PeopleViews.tsx`): one person row used in two views, by status and as a tree; pointing at a person lights the path above them in maize.
 - **Globe** (`WhereGlobe.tsx`): places and connections, always paired with a full text list of the same places.
-- **Year chart** (`components/research/directory/YearChart.tsx`): the research directory as one cell per item, each showing its own figure, stacked by year.
-  A year is a filter, and a filter sinks its matches to the foot of the columns.
+- **Figure wall** (`components/research/directory/FigureWall.tsx`): the figures of the latest work, whole on white, each leading to its record.
+  It has the same cells whatever the directory holds and ignores the list's filters, and it never compares one year's count with another's.
 - **Photo timeline** (`components/news/Timeline.tsx`): every story as a mark on one line of time; dragging along it goes through their pictures.
-- **Photo wall** (`components/gallery/`): photos in rows, each as wide as its shape asks for, and `PhotoViewer` with keys, swipes and the neighbours loaded ahead.
+- **Photo wall** (`components/gallery/`): photos in rows that always fill the width, in the admins' order, each as wide as its shape asks for, and `PhotoViewer` with keys, swipes and the neighbours loaded ahead.
 
 One such device opens a page, it is made from the page's own content, and the same content is always there as text or as a list.
 
