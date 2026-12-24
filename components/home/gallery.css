@@ -1,0 +1,228 @@
+/*
+  Our Gallery. Rows of whole photos, each row one height, with every caption
+  under its photo in plain sight.
+*/
+
+.gallery {
+  padding-block: clamp(64px, 8vw, 120px) clamp(56px, 7vw, 104px);
+}
+
+.gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+
+  /* The shared "Add" button is drawn for white ground. */
+  button {
+    flex: none;
+    border-color: var(--color-navy-line-strong);
+    background: var(--color-navy-deep);
+    color: var(--color-white);
+
+    &:hover {
+      background: var(--color-maize);
+      color: var(--color-navy);
+    }
+  }
+}
+
+.gallery-wall {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.gallery-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.gallery-row figcaption {
+  max-width: 34em;
+  padding-top: 10px;
+  font-size: 16px;
+  line-height: 1.42;
+  text-wrap: pretty;
+
+  .ui-link {
+    display: flex;
+  }
+}
+
+/* Holds a photo's place until its shape is known. */
+.gallery-blank {
+  background: var(--color-navy-deep);
+}
+
+.gallery-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: var(--color-navy-deep);
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.gallery-open-mark {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-navy);
+}
+
+@media (max-width: 659px) {
+  .gallery-row[data-unmeasured] {
+    display: grid;
+    gap: 32px;
+  }
+}
+
+/* =================================================== One photo, large */
+
+.gallery-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 12px var(--site-gutter) max(20px, env(safe-area-inset-bottom));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--color-navy-abyss);
+  color: var(--color-white);
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  &::backdrop {
+    background: var(--color-navy-abyss);
+  }
+}
+
+html:has(.gallery-viewer[open]) {
+  overflow: hidden;
+}
+
+.gallery-viewer-close {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 560;
+}
+
+.gallery-viewer-photo {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+
+  img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
+  }
+}
+
+.gallery-viewer-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  min-height: 84px;
+}
+
+.gallery-viewer-words p {
+  max-width: 36em;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.gallery-viewer-steps {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-navy-line-strong);
+    border-radius: 3px;
+    color: var(--color-white);
+    transition: border-color var(--time-quick) ease;
+  }
+
+  span {
+    min-width: 4.4em;
+    text-align: center;
+  }
+}
+
+@media (max-width: 719px) {
+  .gallery-viewer-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gallery-viewer-steps {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-viewer {
+    transition:
+      opacity 200ms var(--ease-settle),
+      transform 240ms var(--ease-settle);
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-open-mark {
+    opacity: 0;
+    transition: opacity var(--time-quick) ease;
+  }
+
+  .gallery-open:is(:hover, :focus-visible) .gallery-open-mark {
+    opacity: 1;
+  }
+
+  .gallery-viewer-steps button:hover {
+    border-color: var(--color-white);
+  }
+
+  .gallery-viewer-close:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
