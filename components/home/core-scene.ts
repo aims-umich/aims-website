@@ -10,7 +10,7 @@ import {
   insertion,
   pinSites,
   shapeAt,
-} from "./core-model";
+} from "@/components/research/schematics/core-model";
 
 // The core cut across just above the fuel: hexagonal graphite blocks, a
 // reflector that follows their stepped edge, drums set into it, and a steel

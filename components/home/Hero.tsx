@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { hero } from "./content";
-import { rampGradient } from "./core-model";
+import { rampGradient } from "@/components/research/schematics/core-model";
 import { REST_ANGLE, createDrum } from "./drum";
 import { ButtonLink } from "@/components/ui/primitives";
 

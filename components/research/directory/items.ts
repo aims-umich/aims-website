@@ -29,8 +29,8 @@ export type GroupFilter = "all" | Group;
 
 export const GROUP_NAMES: Record<Group, string> = {
   reactors: "Reactors",
-  controls: "Controls",
   computing: "Computing",
+  controls: "Controls",
 };
 
 /** The group with a page of its own that this item belongs to, if there is one. */

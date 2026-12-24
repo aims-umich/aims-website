@@ -111,15 +111,13 @@ export default function News() {
 
         {lead && (
           <article className="ui-reveal news-lead">
-            {/* Around the photo only, so the edit button never covers the title. */}
-            <AdminWrapper onEdit={() => handleEdit(lead)} label="Edit News">
-              <Photo item={lead} sizes="(min-width: 900px) 64vw, 92vw" />
-            </AdminWrapper>
+            <Photo item={lead} sizes="(min-width: 900px) 64vw, 92vw" />
             <div className="news-lead-text">
               <Meta item={lead} />
               <h3 className="ui-subheading">{lead.title}</h3>
               {lead.excerpt && <p className="ui-body">{lead.excerpt}</p>}
               <ReadMore item={lead} />
+              <AdminWrapper onEdit={() => handleEdit(lead)} label="Edit News" position="row" />
             </div>
           </article>
         )}
@@ -135,9 +133,8 @@ export default function News() {
                     {item.excerpt && <p>{item.excerpt}</p>}
                   </div>
                   <ReadMore item={item} />
-                  <Photo item={item} sizes="(min-width: 900px) 210px, 30vw">
-                    <AdminWrapper onEdit={() => handleEdit(item)} label="Edit News" />
-                  </Photo>
+                  <Photo item={item} sizes="(min-width: 900px) 210px, 30vw" />
+                  <AdminWrapper onEdit={() => handleEdit(item)} label="Edit News" position="row" />
                 </article>
               </li>
             ))}
@@ -164,12 +161,11 @@ export default function News() {
   );
 }
 
-function Photo({ item, sizes, children }: { item: NewsItem; sizes: string; children?: ReactNode }) {
+function Photo({ item, sizes }: { item: NewsItem; sizes: string }) {
   return (
     <Frame className="news-photo">
       {/* The title beside it already names the story. */}
       {item.image_url && <Image src={item.image_url} alt="" fill sizes={sizes} />}
-      {children}
     </Frame>
   );
 }

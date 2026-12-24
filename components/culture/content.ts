@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import { values } from "@/components/home/values";
+import { values } from "./values";
 import abkamal from "./abkamal.webp";
 import jeremoon from "./jeremoon.webp";
 import listen2 from "./Listen2.webp";

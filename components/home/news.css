@@ -171,6 +171,12 @@
       grid-area: 1 / 4;
     }
 
+    /* Beside the photo, in a column that is empty otherwise. */
+    .ui-admin {
+      grid-area: 1 / 3;
+      place-self: end;
+    }
+
     .news-meta {
       display: block;
 

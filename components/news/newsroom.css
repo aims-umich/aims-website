@@ -25,39 +25,6 @@
 
 /* ==================================================================== Head */
 
-/* On one column the line under the title stands in for the first of the rows' own. */
-@media (max-width: 899.98px) {
-  .newsroom-years > :first-child {
-    border-top: 0;
-  }
-
-  .newsroom-years {
-    margin-top: -12px;
-  }
-}
-
-.newsroom-years button {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  min-height: 46px;
-  padding-block: 8px;
-  font-weight: 560;
-  text-align: left;
-
-  span {
-    color: var(--color-navy-soft);
-    font-weight: 400;
-  }
-
-  svg {
-    margin-left: auto;
-    color: var(--color-maize);
-    transition: transform 220ms var(--ease-settle);
-  }
-}
-
 .newsroom-cover {
   position: relative;
   display: block;
@@ -184,80 +151,6 @@
   }
 }
 
-/* ==================================================================== List */
-
-.newsroom-year {
-  /* Under the header and the toolbar, with room for the focus ring. */
-  scroll-margin-top: 160px;
-
-  & + & {
-    margin-top: 44px;
-  }
-
-  h3 {
-    width: fit-content;
-  }
-}
-
-.newsroom-year-name {
-  padding-bottom: 14px;
-
-  > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 14px;
-  }
-}
-
-/*
-  The year takes the first column of the rows, which they leave empty. It covers
-  their hairlines there, all but the first, and stays while its stories pass.
-*/
-@media (min-width: 900px) {
-  .newsroom-year {
-    scroll-margin-top: 140px;
-    display: grid;
-    grid-template-columns: calc((100% - 32px) / 4 + 32px) minmax(0, 1fr);
-
-    > * {
-      grid-row: 1;
-    }
-
-    > :last-child {
-      grid-column: 1 / -1;
-    }
-
-    & + & {
-      margin-top: -1px;
-    }
-  }
-
-  .newsroom-year-name {
-    z-index: 1;
-    grid-column: 1;
-    margin-block: 1px;
-    padding-block: 24px;
-    background: var(--ground);
-
-    > div {
-      display: block;
-    }
-
-    p {
-      margin-top: 8px;
-    }
-  }
-}
-
-@media (min-width: 900px) and (min-height: 560px) {
-  .newsroom-year-name > div {
-    position: sticky;
-    /* Under the header and the toolbar. */
-    top: 165px;
-  }
-}
-
 /* ================================================================= Article */
 
 .newsroom-words {
@@ -357,13 +250,11 @@
   }
 }
 
+/* In the half of a story that is not there, or on a line of its own under both. */
 .newsroom-back {
   padding-block: 14px;
 
-  &::before {
-    content: "";
-    display: block;
-    margin-bottom: 14px;
+  .newsroom-step + & {
     border-top: 1px solid var(--color-navy-line);
   }
 }
@@ -407,13 +298,29 @@
       grid-column: 2;
     }
   }
+
+  .newsroom-back {
+    grid-area: 1 / 2;
+    align-self: center;
+    padding-block: clamp(28px, 3.4vw, 48px);
+
+    .newsroom-step + & {
+      border-top: 0;
+    }
+
+    .newsroom-step[data-side="newer"]:first-child + & {
+      grid-column: 1;
+    }
+
+    .newsroom-step + .newsroom-step + & {
+      grid-area: 2 / 1 / auto / -1;
+      padding-block: 14px;
+      border-top: 1px solid var(--color-navy-line);
+    }
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .newsroom-years button:hover svg {
-    transform: translateY(4px);
-  }
-
   .newsroom-now a:hover {
     text-decoration-color: var(--color-maize);
   }
@@ -435,7 +342,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .newsroom-layer[data-ready],
-  .newsroom-years svg,
   .newsroom-step svg {
     transition-duration: 1ms;
   }

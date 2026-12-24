@@ -53,7 +53,9 @@ export default function ToolList({ tools }: { tools: Tool[] }) {
                   </ButtonLink>
                 )}
               </div>
-              <More label="Learn More">{tool.longDescription}</More>
+              <More label="Learn More" about={`about ${tool.title}`}>
+                {tool.longDescription}
+              </More>
             </div>
           </li>
         );

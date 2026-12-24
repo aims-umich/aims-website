@@ -458,28 +458,9 @@
 .home-group-schematic {
   margin-top: 28px;
 
-  .home-mechanism {
+  .schematic {
     height: min(112vw, 520px);
   }
-
-  .home-schematic-caption {
-    margin-top: 16px;
-  }
-}
-
-.home-schematic-caption {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 20px;
-
-  span {
-    opacity: 0.8;
-  }
-}
-
-.home-mechanism {
-  display: block;
-  width: 100%;
 }
 
 .home-group-figure {
@@ -522,7 +503,7 @@
     margin-top: 0;
   }
 
-  .home-group-schematic .home-mechanism {
+  .home-group-schematic .schematic {
     height: clamp(420px, 48vw, 620px);
   }
 }
@@ -662,7 +643,8 @@
     border-left: 1px solid var(--color-navy-line);
 
     /* The words arrive with their diagram; the delay is in step with MechanismCanvas.tsx. */
-    .home-schematic-caption {
+    .schematic-caption {
+      margin-top: 0;
       animation: home-caption 250ms ease 350ms backwards;
     }
   }
@@ -672,7 +654,7 @@
     min-height: 0;
     padding-bottom: 20px;
 
-    .home-mechanism {
+    .schematic {
       height: 100%;
     }
   }

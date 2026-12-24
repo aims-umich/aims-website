@@ -2,7 +2,7 @@
   The shared kit. Loaded once, by the root layout, before any page's own styles, so
   a page may adjust a kit class from its own stylesheet at equal weight.
 
-  The old white pages load this file too, so every rule stays under a "ui-" class.
+  Every rule stays under a "ui-" class.
   The components that wrap these classes are in this folder; /kit shows them all.
   Colors and easing come from the tokens in app/globals.css.
 */
@@ -28,7 +28,6 @@ html:has(.ui-page) {
   overflow-x: clip;
 }
 
-/* A dialog may open from a page that is still white, so it brings these along. */
 .ui-page,
 .ui-dialog {
   color: var(--color-white);
@@ -187,6 +186,32 @@ html:has(.ui-page) {
   }
 }
 
+/* The parts of a page as such rows, in its head: links or buttons that jump there. */
+.ui-index :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 46px;
+  padding-block: 8px;
+  font-weight: 560;
+  line-height: 1.3;
+  text-align: left;
+
+  /* How many things are in the part. */
+  > span:not(.ui-bone) {
+    color: var(--color-navy-soft);
+    font-weight: 400;
+  }
+
+  svg {
+    flex: none;
+    margin-left: auto;
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
 /* A whole row as one link, with an arrow at its end. */
 .ui-row-link {
   display: flex;
@@ -221,6 +246,32 @@ html:has(.ui-page) {
   svg {
     color: var(--color-maize);
     transition: transform 220ms var(--ease-settle);
+  }
+
+  &[data-small] {
+    font-size: 15px;
+  }
+}
+
+/* A quiet link that an icon begins. Its type is that of the text around it. */
+.ui-glyph-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-white);
+
+  svg {
+    flex: none;
+    color: var(--color-navy-soft);
+  }
+
+  > span:not(.sr-only) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--time-quick) ease;
   }
 }
 
@@ -477,10 +528,12 @@ html:has(.ui-page) {
   them. The way back lives in the space above the title and never moves it.
 */
 .ui-page-head {
+  --ground: var(--color-navy-abyss);
+  --head-foot: clamp(44px, 5vw, 80px);
   position: relative;
   isolation: isolate;
-  padding-block: clamp(76px, 8vw, 120px) clamp(44px, 5vw, 80px);
-  background: var(--color-navy-abyss);
+  padding-block: clamp(76px, 8vw, 120px) var(--head-foot);
+  background: var(--ground);
 }
 
 .ui-page-head-back {
@@ -488,11 +541,12 @@ html:has(.ui-page) {
   top: clamp(14px, 2vw, 36px);
 }
 
-.ui-page-head-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 0;
+/* A heading with its admin button under it, where a heading of any length leaves room. */
+.ui-page-head-title,
+.ui-admin-heading {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
 }
 
 .ui-page-head-words {
@@ -519,15 +573,46 @@ html:has(.ui-page) {
   border-top: 0;
 }
 
-.ui-page-head-visual {
+/* With no words above them, rows begin at that line too when it is there. */
+@media (max-width: 899.98px) {
+  .ui-page-head-words:has(> [hidden]) {
+    :is(.ui-facts, .ui-rows) > :first-child {
+      border-top: 0;
+    }
+
+    .ui-facts > :first-child {
+      padding-top: 0;
+    }
+
+    .ui-rows {
+      margin-top: -12px;
+    }
+  }
+}
+
+.ui-page-head-visual,
+.ui-page-head-photo {
   margin-top: 36px;
+}
+
+/* Edge to edge, and down to the end of the head through the space that it leaves there. */
+.ui-page-head-photo > div {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0 calc(var(--site-gutter) * -1) calc(var(--head-foot) * -1);
+  overflow: hidden;
+  background: var(--color-navy-deep);
+
+  img {
+    object-fit: cover;
+  }
 }
 
 /* On small screens the picture follows the words; there is no room for both. */
 .ui-page-head-behind {
   position: relative;
   aspect-ratio: 16 / 10;
-  margin: 40px 0 calc(clamp(44px, 5vw, 80px) * -1);
+  margin: 40px 0 calc(var(--head-foot) * -1);
   overflow: hidden;
 
   img {
@@ -560,9 +645,27 @@ html:has(.ui-page) {
       grid-column: 1;
     }
 
-    .ui-page-head-visual {
+    :is(.ui-page-head-visual, .ui-page-head-photo) {
       grid-area: 1 / 2 / span 2;
       margin-top: 0;
+    }
+  }
+
+  /*
+    Not positioned: the photo fills the right half of the whole head. This is what is
+    left of a 4:3 photo, the most common shape, after the space above and under it.
+  */
+  .ui-page-head-photo {
+    min-height: min(
+      (50vw - 16px) * 0.75 - clamp(76px, 8vw, 120px) - var(--head-foot),
+      600px
+    );
+
+    > div {
+      position: absolute;
+      inset: 0 0 0 calc(50% + 16px);
+      aspect-ratio: auto;
+      margin: 0;
     }
   }
 
@@ -715,6 +818,13 @@ html:has(.ui-page) {
     white-space: nowrap;
     transition: color var(--time-quick) ease;
 
+    /* The border belongs to the target too, which makes it 44px in a Directory. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -1px 0;
+    }
+
     &[aria-pressed="true"] {
       color: var(--color-white);
     }
@@ -737,16 +847,24 @@ html:has(.ui-page) {
 /* ================================================================ Directory */
 
 /*
-  The bar sticks under the header. Until there is room for one line it has two,
-  and only the second one stays: the first slides behind the header. It comes
-  back whenever something in it has the focus.
+  The bar sticks under the header. Until there is room for one line it has two or
+  three, and only the last one stays: --bar-first of it slides behind the header.
+  It comes back whenever something in that part has the focus.
 */
 .ui-directory {
   --bar-first: 56px;
   --bar-top: calc(var(--site-bar) - var(--bar-first));
+  /* Until Directory.tsx has measured it: two lines here, and one from 1200px. */
+  --bar-height: 125px;
+  /* The bottom of what covers the top of the window, for whatever sticks below it. */
+  --under-bar: var(--site-bar);
   padding-block: 12px clamp(64px, 8vw, 120px);
 
-  &:has(.ui-directory-search :focus, .ui-directory-view :focus-visible) {
+  &:has(
+      .ui-directory-search :focus,
+      .ui-directory-view :focus-visible,
+      .ui-choices:not(:last-child) :focus-visible
+    ) {
     --bar-top: var(--site-bar);
   }
 }
@@ -801,7 +919,17 @@ html:has(.ui-page) {
   font-size: 15px;
 }
 
+/* Rows and groups begin with a line of their own. */
+.ui-directory-count:not(:has(+ :is(.ui-group, .ui-records[data-view="rows"], .ui-empty))) {
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  border-bottom: 1px solid var(--color-navy-line);
+}
+
 @media (min-height: 560px) {
+  .ui-directory:has(> .ui-directory-bar[data-sticky]) {
+    --under-bar: calc(var(--bar-top) + var(--bar-height));
+  }
+
   .ui-directory-bar[data-sticky] {
     position: sticky;
     top: var(--bar-top);
@@ -812,8 +940,18 @@ html:has(.ui-page) {
 
 /* One line of choices that scrolls sideways, cut off by a fade where more follow. */
 @media (max-width: 719.98px) {
+  /* Of two rows of filters, the first one leaves with the search line. */
+  .ui-directory:has(.ui-choices + .ui-choices) {
+    --bar-first: 112px;
+  }
+
   .ui-directory-search {
     max-width: none;
+  }
+
+  /* Without them a third choice is cut by the edge, which shows that more follow. */
+  .ui-directory .ui-choices svg {
+    display: none;
   }
 
   .ui-directory-filters {
@@ -836,6 +974,7 @@ html:has(.ui-page) {
 @media (min-width: 1200px) {
   .ui-directory {
     --bar-first: 0px;
+    --bar-height: 69px;
   }
 
   .ui-directory-bar {
@@ -1060,11 +1199,14 @@ html:has(.ui-page) {
       align-content: start;
     }
 
-    /* A person: the name beside the portrait, the words about them after it. */
+    /*
+      A person: the name beside the portrait, the words about them after it. The last
+      column holds three quiet icons, so the words start on one line in every row.
+    */
     &[data-shape="portrait"] > .ui-record {
       grid-template:
         "media title text actions" auto
-        "media meta text actions" 1fr / 88px minmax(0, 3fr) minmax(0, 5fr) auto;
+        "media meta text actions" 1fr / 88px minmax(0, 3fr) minmax(0, 5fr) 132px;
 
       .ui-record-text,
       .ui-record-actions {
@@ -1072,7 +1214,7 @@ html:has(.ui-page) {
       }
 
       .ui-record-actions {
-        align-self: center;
+        justify-content: flex-end;
       }
     }
   }
@@ -1160,6 +1302,140 @@ html:has(.ui-page) {
   }
 }
 
+/* Groups */
+
+.ui-group {
+  /* Under the header and the toolbar, with room for the focus ring. */
+  scroll-margin-top: calc(var(--under-bar, var(--site-bar)) + 19px);
+
+  h3 {
+    width: fit-content;
+
+    /* A placeholder is as wide as a name would be. */
+    &:has(.ui-bone) {
+      width: min(100%, 9em);
+    }
+  }
+
+  &[data-layout="column"] + & {
+    margin-top: 44px;
+  }
+
+  &:not([data-layout="column"]) {
+    padding-top: 28px;
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  /* Rows bring their own lines, but no space after the last one. */
+  &[data-layout="beside"]:has(> .ui-records[data-view="rows"]) {
+    padding-bottom: clamp(40px, 4.4vw, 64px);
+  }
+
+  &[data-layout="line"] {
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--color-navy-line);
+  }
+}
+
+.ui-group-name > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+
+  > p {
+    flex: none;
+  }
+}
+
+.ui-group[data-layout="column"] > .ui-group-name {
+  padding-bottom: 14px;
+}
+
+/*
+  The name takes the first column of the rows, which they leave empty. It covers
+  their hairlines there, all but the first, and stays while its records pass.
+*/
+@media (min-width: 900px) {
+  .ui-group[data-layout="column"] {
+    scroll-margin-top: calc(var(--under-bar, var(--site-bar)) - 1px);
+    display: grid;
+    grid-template-columns: calc((100% - 32px) / 4 + 32px) minmax(0, 1fr);
+
+    > * {
+      grid-row: 1;
+    }
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+
+    & + & {
+      margin-top: -1px;
+    }
+
+    > .ui-group-name {
+      z-index: 1;
+      grid-column: 1;
+      margin-block: 1px;
+      padding-block: 24px;
+      background: var(--ground);
+
+      > div {
+        display: block;
+      }
+    }
+  }
+
+  .ui-group[data-layout="column"] > .ui-group-name p {
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .ui-group[data-layout="column"] > .ui-group-name > div {
+    position: sticky;
+    top: calc(var(--under-bar, var(--site-bar)) + 24px);
+  }
+}
+
+@media (min-width: 1080px) {
+  .ui-group:not([data-layout="column"]) > .ui-group-name {
+    > div {
+      display: block;
+    }
+
+    p {
+      margin-top: 6px;
+    }
+  }
+
+  .ui-group[data-layout="beside"] {
+    scroll-margin-top: var(--under-bar, var(--site-bar));
+
+    /* The first row's line is the group's own. */
+    &:has(> .ui-records[data-view="rows"]) {
+      padding-top: 0;
+
+      > .ui-group-name {
+        padding-top: 22px;
+      }
+
+      > .ui-records {
+        margin-top: -1px;
+      }
+    }
+  }
+}
+
+@media (min-width: 1080px) and (min-height: 560px) {
+  .ui-group[data-layout="beside"] > .ui-group-name > div {
+    position: sticky;
+    top: calc(var(--under-bar, var(--site-bar)) + 24px);
+  }
+}
+
 /* ============================================================== Small parts */
 
 .ui-tags {
@@ -1202,7 +1478,6 @@ html:has(.ui-page) {
   dd {
     min-width: 0;
     overflow-wrap: anywhere;
-    font-variant-numeric: tabular-nums;
   }
 
   dd a {
@@ -1217,36 +1492,45 @@ html:has(.ui-page) {
 }
 
 /* Text that opens in place, such as an abstract. */
+.ui-more > summary,
+.ui-disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 560;
+
+  svg {
+    color: var(--color-maize);
+    transition: transform 200ms var(--ease-settle);
+  }
+}
+
+:is(.ui-more[open] > summary, .ui-disclosure[aria-expanded="true"]) svg {
+  transform: rotate(180deg);
+}
+
 .ui-more {
-  summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    color: var(--color-white);
-    font-size: 15px;
-    font-weight: 560;
+  > summary {
     list-style: none;
     cursor: pointer;
 
     &::-webkit-details-marker {
       display: none;
     }
-
-    svg {
-      color: var(--color-maize);
-      transition: transform 200ms var(--ease-settle);
-    }
-  }
-
-  &[open] summary svg {
-    transform: rotate(180deg);
   }
 
   > div {
     max-width: 30em;
     padding-block: 4px 10px;
   }
+}
+
+/* It stands in a row of buttons, whose words it keeps its distance from. */
+.ui-disclosure {
+  padding-inline: 10px;
 }
 
 .ui-icon-button {
@@ -1260,9 +1544,15 @@ html:has(.ui-page) {
   color: var(--color-white);
   transition: border-color var(--time-quick) ease;
 
-  &[data-small] {
+  &:is([data-small], [data-quiet]) {
     width: 44px;
     height: 44px;
+  }
+
+  &[data-quiet] {
+    border-color: transparent;
+    color: var(--color-navy-soft);
+    transition: color var(--time-quick) ease;
   }
 
   &:disabled {
@@ -1581,6 +1871,108 @@ html:has(.ui-page) {
     margin-inline: calc(var(--site-gutter) * -1);
     padding-inline: calc(var(--site-gutter) - 14px);
     scroll-padding-inline: var(--site-gutter);
+  }
+}
+
+/* ==================================================================== Wheel */
+
+/* Names 24 degrees apart on a rim. The page gives --rim, --index, --name and a height. */
+.ui-wheel {
+  position: relative;
+}
+
+.ui-wheel-rim,
+.ui-wheel-index,
+.ui-wheel-slot {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--index) - var(--rim));
+}
+
+.ui-wheel-rim,
+.ui-wheel-index {
+  width: calc(var(--rim) * 2.08);
+  max-width: none;
+  margin: calc(var(--rim) * -1.04);
+  fill: none;
+  pointer-events: none;
+
+  path,
+  circle {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.ui-wheel-rim {
+  stroke: var(--color-navy-line-strong);
+  stroke-width: 1;
+  transform: rotate(calc(var(--turn) * 1deg));
+  transition: transform 520ms var(--ease-settle);
+}
+
+.ui-wheel-long {
+  stroke: var(--color-navy-soft);
+}
+
+/* Fixed: it marks the chosen name, as the hero marks its drums. */
+.ui-wheel-index {
+  stroke: var(--color-maize);
+  stroke-width: 4;
+}
+
+.ui-wheel-slot {
+  --scale: 0.44;
+  transform: rotate(calc(var(--angle) * 1deg)) translateX(calc(var(--rim) * 1.034 + 18px))
+    rotate(calc(var(--angle) * -1deg)) scale(var(--scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 520ms var(--ease-settle),
+    opacity 520ms var(--ease-settle);
+
+  &[data-distance] {
+    pointer-events: auto;
+  }
+
+  &[data-distance="0"] {
+    --scale: 1;
+    opacity: 1;
+  }
+
+  &[data-distance="1"] {
+    --scale: 0.54;
+    opacity: 0.86;
+  }
+
+  &[data-distance="2"] {
+    opacity: 0.66;
+  }
+
+  > * {
+    position: absolute;
+    left: 0;
+    display: block;
+    /* Tall enough that the smallest name is still a 44px target. */
+    padding: 0.53em 0.4em 0.57em 0;
+    color: var(--color-navy-soft);
+    font-size: var(--name);
+    font-stretch: 114%;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    transition: color var(--time-quick) ease;
+  }
+
+  &[data-distance="0"] > * {
+    color: var(--color-white);
+  }
+
+  /* The ring is drawn inside a scaled box, so it is thickened to match. */
+  :focus-visible {
+    outline-width: calc(2px / var(--scale));
+    outline-offset: 0;
   }
 }
 
@@ -2076,8 +2468,8 @@ html:has(.ui-dialog[open]) {
 /* =========================================================== Admin controls */
 
 /*
-  Edit and Add, for signed-in admins. Its own ground and font, because it also
-  sits on photos and, until they are rebuilt, on white pages.
+  Edit and Add, for signed-in admins. Its own ground, because it also sits on photos,
+  and its own type, because it also sits beside large text.
 */
 .ui-admin {
   display: inline-flex;
@@ -2111,15 +2503,9 @@ html:has(.ui-dialog[open]) {
     outline-offset: 3px;
   }
 
-  &[data-position="header"] {
-    margin-left: 16px;
-  }
-
-  /* Over a photo or a row: smaller to look at, the same to press. */
-  &[data-position="top-right"] {
-    position: absolute;
-    top: 10px;
-    right: 10px;
+  /* Over a picture or at the end of a row: smaller to look at, the same to press. */
+  &:is([data-position="top-right"], [data-position="row"]) {
+    position: relative;
     z-index: 40;
     min-height: 34px;
     padding-inline: 10px 12px;
@@ -2131,45 +2517,74 @@ html:has(.ui-dialog[open]) {
       inset: -5px;
     }
   }
+
+  &[data-position="top-right"] {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+  &[data-position="row"] {
+    display: flex;
+    justify-self: start;
+    width: fit-content;
+    margin-top: 12px;
+  }
 }
 
 /*
-  In a Record the button belongs to the picture. Where there is none, or it is a
-  small portrait, the button takes a place of its own at the end of the row.
+  In a Record the button never covers a face or a small picture. In a grid it is at the
+  foot of the picture, since heads are at the top. In rows it follows the words, except
+  beside a large picture, where it has the top corner.
 */
 .ui-record > .ui-admin[data-position="top-right"] {
-  .ui-records[data-view="rows"] & {
-    top: 28px;
+  position: relative;
+  inset: auto;
+
+  .ui-records[data-view="grid"] & {
+    grid-area: media;
+    place-self: end;
+    margin: 10px;
   }
 
-  .ui-records[data-view="rows"][data-shape="portrait"] &,
-  .ui-records[data-view="rows"] [data-bare] > & {
-    position: relative;
-    inset: auto;
+  /* Faces fill many portraits, so only the icon is left there, in the corner. */
+  .ui-records[data-view="grid"][data-shape="portrait"] & {
+    gap: 0;
+    width: 34px;
+    justify-content: center;
+    margin: 6px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .ui-records[data-view="rows"] & {
     grid-row: 5;
-    grid-column: -2 / -1;
+    grid-column: 1 / -1;
     justify-self: start;
     margin-top: 12px;
+  }
+
+  .ui-records[data-view="rows"][data-shape="portrait"] & {
+    grid-column: 2;
   }
 }
 
 @media (min-width: 900px) {
   .ui-record > .ui-admin[data-position="top-right"] {
     .ui-records[data-view="rows"] & {
-      top: 34px;
+      grid-area: media;
+      place-self: start end;
+      margin: 10px;
     }
 
-    .ui-records[data-view="rows"][data-shape="portrait"] &,
-    .ui-records[data-view="rows"] [data-bare] > & {
-      grid-row: 1 / 3;
-      grid-column: 5;
-      align-self: center;
-      margin-top: 0;
+    .ui-records[data-view="rows"][data-shape="portrait"] & {
+      grid-area: 1 / 5 / 3;
+      margin: 0;
     }
 
     .ui-records[data-view="rows"] [data-bare] > & {
-      grid-column: 3;
-      align-self: start;
+      grid-area: 1 / 3 / 3;
+      margin: 0;
     }
   }
 }
@@ -2178,7 +2593,7 @@ html:has(.ui-dialog[open]) {
 
 @media (hover: hover) and (pointer: fine) {
   .ui-choices label:hover,
-  .ui-icon-button:hover:not(:disabled),
+  .ui-icon-button:hover:not(:disabled, [data-quiet]),
   .ui-file ::file-selector-button:hover,
   .ui-input:hover:where(:not(:focus, :disabled, [aria-invalid="true"])) {
     border-color: var(--color-white);
@@ -2189,11 +2604,14 @@ html:has(.ui-dialog[open]) {
   }
 
   .ui-switch button:hover,
+  .ui-icon-button[data-quiet]:hover,
+  .ui-wheel-slot > :is(a, button):hover,
   .ui-tabs-list button:hover,
   .ui-pages li button:hover {
     color: var(--color-white);
   }
 
+  .ui-glyph-link:hover > span,
   .ui-record-title a:hover,
   .ui-facts dd a:hover,
   .ui-prose a:hover {
@@ -2204,8 +2622,13 @@ html:has(.ui-dialog[open]) {
     transform: translateX(-4px);
   }
 
+  .ui-index :is(a, button):hover svg {
+    transform: translateY(4px);
+  }
+
   .ui-window-head button:hover,
-  .ui-more summary:hover {
+  .ui-disclosure:hover,
+  .ui-more > summary:hover {
     text-decoration: underline;
     text-underline-offset: 6px;
   }

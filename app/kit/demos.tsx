@@ -18,20 +18,21 @@ import {
   TextField,
 } from "@/components/ui/Fields";
 import Pagination from "@/components/ui/Pagination";
-import { EmptyState, More, Tags } from "@/components/ui/parts";
+import { Disclosure, EmptyState, More, Tags } from "@/components/ui/parts";
 import { Button, ButtonLink, Frame, Plate } from "@/components/ui/primitives";
-import { Record, Records, type RecordsView } from "@/components/ui/Records";
+import { Record, RecordGroup, Records, type RecordsView } from "@/components/ui/Records";
+import Wheel, { chosenAt } from "@/components/ui/Wheel";
 import "./kit.css";
 
 const GROUPS = [
   { value: "all", label: "All Research" },
   { value: "reactors", label: "Reactors", icon: <GroupGlyph id="reactors" width={18} height={18} /> },
-  { value: "controls", label: "Controls", icon: <GroupGlyph id="controls" width={18} height={18} /> },
   {
     value: "computing",
     label: "Computing",
     icon: <GroupGlyph id="computing" width={18} height={18} />,
   },
+  { value: "controls", label: "Controls", icon: <GroupGlyph id="controls" width={18} height={18} /> },
 ] as const;
 
 const PAPERS = [...researchItems].sort(
@@ -48,6 +49,41 @@ export function ResearchDemo() {
       `${item.title} ${item.authors?.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
   const items = found.slice(0, 6);
+  const years = [...new Set(items.map((item) => item.year))];
+  const countOf = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
+
+  const records = (some: typeof items) =>
+    some.map((item) => (
+      <Record
+        key={item.id}
+        level={view === "rows" ? 4 : 3}
+        title={item.title}
+        // In rows the year is the name of the group.
+        meta={view === "grid" && [item.year, item.group]}
+        media={
+          <Plate>
+            <Image src={item.imageUrl} alt="" fill sizes="(min-width: 720px) 33vw, 100vw" />
+          </Plate>
+        }
+        actions={
+          item.pdfUrl && (
+            <ButtonLink small href={item.pdfUrl} about={item.title}>
+              <FileText size={17} strokeWidth={1.75} aria-hidden />
+              Read Paper
+            </ButtonLink>
+          )
+        }
+      >
+        <p>{item.authors?.join(", ")}</p>
+        <p>{item.journal}</p>
+        {view === "rows" && item.keywords && <Tags items={item.keywords} label="Keywords" />}
+        {view === "rows" && item.abstract && (
+          <More label="Abstract" about={`of ${item.title}`}>
+            {item.abstract}
+          </More>
+        )}
+      </Record>
+    ));
 
   return (
     <Directory
@@ -78,36 +114,74 @@ export function ResearchDemo() {
             </Button>
           }
         />
-      ) : (
-        <Records view={view} shape="figure" label="Publications">
-          {items.map((item) => (
-            <Record
-              key={item.id}
-              title={item.title}
-              meta={[item.year, item.group]}
-              media={
-                <Plate>
-                  <Image src={item.imageUrl} alt="" fill sizes="(min-width: 720px) 33vw, 100vw" />
-                </Plate>
-              }
-              actions={
-                item.pdfUrl && (
-                  <ButtonLink small href={item.pdfUrl} about={item.title}>
-                    <FileText size={17} strokeWidth={1.75} aria-hidden />
-                    Read Paper
-                  </ButtonLink>
-                )
-              }
-            >
-              <p>{item.authors?.join(", ")}</p>
-              <p>{item.journal}</p>
-              {view === "rows" && item.keywords && <Tags items={item.keywords} label="Keywords" />}
-              {view === "rows" && item.abstract && <More label="Abstract">{item.abstract}</More>}
-            </Record>
-          ))}
+      ) : view === "grid" ? (
+        <Records view="grid" shape="figure" label="Publications">
+          {records(items)}
         </Records>
+      ) : (
+        years.map((year) => {
+          const own = items.filter((item) => item.year === year);
+          return (
+            <RecordGroup key={year} name={`${year}`} count={countOf(own.length)}>
+              <Records shape="figure" label={`Publications, ${year}`}>
+                {records(own)}
+              </Records>
+            </RecordGroup>
+          );
+        })
       )}
     </Directory>
+  );
+}
+
+export function DisclosureDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <div className="ui-actions">
+        <ButtonLink small href="/research">
+          Read Paper
+        </ButtonLink>
+        <Disclosure
+          label="Abstract"
+          open={open}
+          panel="kit-disclosure"
+          onToggle={() => setOpen(!open)}
+        />
+      </div>
+      <p id="kit-disclosure" className="ui-body" hidden={!open}>
+        The same opener in a row of buttons, for text that opens under the whole row.
+      </p>
+    </div>
+  );
+}
+
+const VALUES = ["Welcome", "Support", "Compete", "Respect", "Listen"];
+
+export function WheelDemo() {
+  const [turn, setTurn] = useState(0);
+  return (
+    <div>
+      <p className="ui-body">Chosen: {VALUES[chosenAt(turn, VALUES.length)]}</p>
+      <Wheel
+        className="kit-wheel"
+        names={VALUES}
+        turn={turn}
+        itemRole="listitem"
+        role="list"
+        aria-label="Core values"
+      >
+        {({ index, offset }) => (
+          <button
+            type="button"
+            aria-pressed={offset === 0}
+            onClick={() => setTurn(turn + offset)}
+          >
+            {VALUES[index]}
+          </button>
+        )}
+      </Wheel>
+    </div>
   );
 }
 
@@ -232,8 +306,8 @@ export function DialogDemo() {
 export function AdminDemo() {
   return (
     <div className="kit-fields">
-      <div className="flex items-center">
-        <h3 className="ui-heading">Heading</h3>
+      <div className="ui-admin-heading">
+        <h3 className="ui-heading">Under a heading of any length</h3>
         <AdminButton position="header" variant="add" label="Add" />
       </div>
       <div className="kit-admin-photo">
@@ -242,6 +316,9 @@ export function AdminDemo() {
         </Frame>
         <AdminButton position="top-right" label="Edit News" />
       </div>
+      <p>
+        <AdminButton position="row" label="Edit News" />
+      </p>
       <p>
         <AdminButton position="inline" label="Edit" />
       </p>

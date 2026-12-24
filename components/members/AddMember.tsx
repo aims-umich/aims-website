@@ -11,9 +11,7 @@ export default function AddMember() {
   const { edit, editor } = useMemberEditor({ onSaved: refresh, onDeleted: refresh });
   return (
     <>
-      <div className="members-add">
-        <AdminWrapper onEdit={() => edit()} label="Add" variant="add" position="inline" />
-      </div>
+      <AdminWrapper onEdit={() => edit()} label="Add" variant="add" position="header" />
       {editor}
     </>
   );

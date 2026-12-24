@@ -1,10 +1,9 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import { Prose } from "@/components/ui/Prose";
-import { Tags } from "@/components/ui/parts";
+import { Disclosure, Tags } from "@/components/ui/parts";
 import { Button } from "@/components/ui/primitives";
 import { Record, type RecordsView } from "@/components/ui/Records";
 import { GROUP_NAMES, groupOf, isProject, type ResearchItem, summaryOf, yearOf } from "./items";
@@ -49,17 +48,13 @@ function Row({ item, found, onOpen, onEdit }: Props) {
         <>
           <ReadLink item={item} />
           {(summary || keywords.length > 0) && (
-            <button
-              type="button"
-              className="directory-toggle"
-              aria-expanded={open}
-              aria-controls={panel}
-              onClick={() => setOpen(!open)}
-            >
-              {!summary ? "Keywords" : isProject(item) ? "Description" : "Abstract"}
-              <span className="sr-only">of {item.title}</span>
-              <ChevronDown size={18} strokeWidth={1.75} aria-hidden />
-            </button>
+            <Disclosure
+              label={!summary ? "Keywords" : isProject(item) ? "Description" : "Abstract"}
+              about={`of ${item.title}`}
+              open={open}
+              panel={panel}
+              onToggle={() => setOpen(!open)}
+            />
           )}
           {item.doi && (
             <span className="directory-doi">

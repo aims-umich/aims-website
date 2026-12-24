@@ -11,11 +11,12 @@ export const navLinks = [
   { label: "Gallery", href: "/gallery" },
 ];
 
+/** The groups in the lab's order, which every menu, tab row and filter keeps. */
 export const researchLinks: { label: string; href: string; glyph?: GroupId }[] = [
   { label: "Directory", href: "/research" },
   { label: "Reactors", href: "/research/reactors", glyph: "reactors" },
-  { label: "Controls", href: "/research/controls", glyph: "controls" },
   { label: "Computing", href: "/research/computing", glyph: "computing" },
+  { label: "Controls", href: "/research/controls", glyph: "controls" },
   { label: "Software & Datasets", href: "/research/software-datasets", glyph: "software" },
 ];
 

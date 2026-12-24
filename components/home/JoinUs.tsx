@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { contact } from "@/components/site/nav";
 import JoinDraft from "./JoinDraft";
-import { orgData } from "./people-data";
+import { orgData } from "@/components/members/people-data";
 import { Section } from "@/components/ui/primitives";
 import "./join.css";
 

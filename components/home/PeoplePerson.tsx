@@ -2,8 +2,8 @@ import { type CSSProperties, Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Server } from "lucide-react";
-import type { TeamMember } from "./people-data";
-import { isMachine } from "./people-levels";
+import type { TeamMember } from "@/components/members/people-data";
+import { isMachine } from "@/components/members/people-levels";
 
 /**
  * Photos taken from further away, so that every face reads at small sizes: where

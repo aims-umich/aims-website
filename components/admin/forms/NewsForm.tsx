@@ -24,8 +24,8 @@ import {
 const CATEGORIES = {
   general: "General",
   reactors: "Reactors",
-  controls: "Controls",
   computing: "Computing",
+  controls: "Controls",
 };
 
 export default function NewsForm({ initialData = {}, onChange }: FormProps) {

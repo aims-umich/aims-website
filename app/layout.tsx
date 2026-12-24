@@ -3,7 +3,6 @@ import { Mona_Sans, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 import "@/components/site/site.css";
 import "@/components/ui/ui.css";
-import { ThemeProvider } from "./provider";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import { Analytics } from "@vercel/analytics/next"
@@ -110,17 +109,10 @@ export default function RootLayout({
           }}
         />
         <Header />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Analytics />
-          <div id="content" tabIndex={-1} className="outline-none">
-            {children}
-          </div>
-        </ThemeProvider>
+        <Analytics />
+        <div id="content" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

@@ -64,3 +64,12 @@
     aspect-ratio: 3 / 2;
   }
 }
+
+.kit-wheel {
+  --rim: min(46vw, 260px);
+  --index: calc(var(--rim) * 0.6);
+  --name: clamp(2.2rem, 5vw, 3.4rem);
+  height: calc(var(--rim) * 1.5 + 80px);
+  margin-top: 16px;
+  overflow: clip;
+}

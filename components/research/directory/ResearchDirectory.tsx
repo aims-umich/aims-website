@@ -13,8 +13,8 @@ import Directory, { RecordsViewSwitch } from "@/components/ui/Directory";
 import { SearchField } from "@/components/ui/Fields";
 import PageHead from "@/components/ui/PageHead";
 import { EmptyState, Fact, Facts } from "@/components/ui/parts";
-import { Button, ButtonLink, Section } from "@/components/ui/primitives";
-import { RecordBones, Records, type RecordsView } from "@/components/ui/Records";
+import { Button, ButtonLink, Section, TextButton } from "@/components/ui/primitives";
+import { RecordBones, RecordGroup, Records, type RecordsView } from "@/components/ui/Records";
 import {
   deleteResearchItem,
   getResearch,
@@ -182,7 +182,7 @@ export default function ResearchDirectory({ items }: { items: Promise<ResearchIt
               <Fact name="Directory last updated">08-11-2025</Fact>
             </Facts>
             <p className="ui-label">View our complete research archive:</p>
-            <div>
+            <div className="ui-actions">
               {ARCHIVES.map(({ name, href, Icon }) => (
                 <ButtonLink key={name} small href={href}>
                   <Icon size={17} aria-hidden />
@@ -306,9 +306,9 @@ function Count({
   return (
     <span className="directory-count">
       Showing {count} from {filters.year}
-      <button type="button" className="directory-toggle" onClick={onAllYears}>
+      <TextButton small onClick={onAllYears}>
         All years
-      </button>
+      </TextButton>
     </span>
   );
 }
@@ -371,16 +371,10 @@ function List({
     );
 
   return byYear(items).map(([year, own]) => (
-    <section key={year} className="directory-year" aria-label={year ? `${year}` : "No year"}>
-      <div className="directory-year-name">
-        <div>
-          <h3 className="ui-title">{year ?? "No year"}</h3>
-          <p className="ui-caption">{countOf(own.length)}</p>
-        </div>
-      </div>
+    <RecordGroup key={year} name={`${year ?? "No year"}`} count={countOf(own.length)}>
       <Records view="rows" shape="figure" label={`Research items, ${year ?? "no year"}`}>
         {records(own)}
       </Records>
-    </section>
+    </RecordGroup>
   ));
 }

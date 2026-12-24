@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { research } from "@/components/home/content";
 import { GroupGlyph } from "@/components/site/Glyphs";
-import type { ResearchGroup } from "./content";
+import type { GroupId } from "@/components/site/nav";
+import { researchGroups } from "./groups";
+import "./group-nav.css";
 
 /** The row of research groups under the page head, with this page's own marked. */
-export function GroupTabs({ current }: { current: ResearchGroup }) {
+export function GroupTabs({ current }: { current: GroupId }) {
   return (
     <nav className="groups-tabs" aria-label="Research groups">
       <ul className="ui-wrap">
-        {research.groups.map(({ id, title, href }) => (
+        {researchGroups.map(({ id, title, href }) => (
           <li key={id}>
             <Link href={href} aria-current={id === current ? "page" : undefined}>
               <GroupGlyph id={id} width={22} height={22} />
@@ -23,11 +24,11 @@ export function GroupTabs({ current }: { current: ResearchGroup }) {
 }
 
 /** Where to go from the end of the page: the groups it is not about. */
-export function OtherGroups({ current }: { current: ResearchGroup }) {
+export function OtherGroups({ current }: { current: GroupId }) {
   return (
     <nav className="ui-section groups-others" data-ground="deep" aria-label="Other research groups">
       <ul className="ui-wrap">
-        {research.groups
+        {researchGroups
           .filter(({ id }) => id !== current)
           .map(({ id, title, line, href }) => (
             <li key={id}>

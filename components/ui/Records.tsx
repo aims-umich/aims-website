@@ -51,7 +51,11 @@ export function Record({
   meta?: ReactNode;
   /** Small ButtonLinks, or a TextLink. */
   actions?: ReactNode;
-  /** `<AdminWrapper onEdit={...} label="Edit" />`, without children. */
+  /**
+   * `<AdminWrapper onEdit={...} label="Edit" />`, without children. The record finds a
+   * place for it that covers nobody: at the foot of a picture in a grid, at the top
+   * corner of a large one in a row, and after the words where the picture is small.
+   */
   admin?: ReactNode;
   /** Authors, a description, Tags, a More with the abstract. */
   children?: ReactNode;
@@ -75,6 +79,54 @@ export function Record({
       {actions && <div className="ui-record-actions">{actions}</div>}
       {admin}
     </li>
+  );
+}
+
+/**
+ * One part of a long list, such as a year or a career stage, with its Records as the
+ * child. On wide screens its name stays beside them while they scroll past, under the
+ * bar of the Directory they are in.
+ */
+export function RecordGroup({
+  name,
+  count,
+  id,
+  layout = "column",
+  children,
+}: {
+  /** An h3, so its records take `level={4}`. Null while it loads. */
+  name: string | null;
+  /** How many records it has, for example "12 items". */
+  count?: string;
+  /** An anchor to jump to. The name can then take the focus. */
+  id?: string;
+  /**
+   * `column`: large, in the first column of rows that leave out their `meta`, and with it
+   * that column. `beside`: in a name column of its own, for grids and for people.
+   * `line`: one line with a button, for a group whose records are not on the page.
+   */
+  layout?: "column" | "beside" | "line";
+  children: ReactNode;
+}) {
+  const column = layout === "column";
+  return (
+    <section
+      id={id}
+      className={column ? "ui-group" : "ui-ledger ui-group"}
+      data-layout={layout}
+      aria-label={name ?? undefined}
+      aria-hidden={name === null || undefined}
+    >
+      <div className="ui-group-name">
+        <div>
+          <h3 className={column ? "ui-title" : "ui-subheading"} tabIndex={id ? -1 : undefined}>
+            {name ?? <Bone lines={1} />}
+          </h3>
+          {count && <p className="ui-caption">{count}</p>}
+        </div>
+      </div>
+      {children}
+    </section>
   );
 }
 

@@ -15,7 +15,7 @@ export default function LabApps() {
               <span className="site-app-detail">{app.detail}</span>
             </span>
             <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden className="site-app-out" />
-            <span className="sr-only">(opens in a new tab)</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
       ))}

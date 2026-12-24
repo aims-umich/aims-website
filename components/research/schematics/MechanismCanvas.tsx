@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import type { GroupId } from "@/components/site/nav";
 import { ramp } from "./core-model";
-import { COUNT, mechanisms, type Cell, type Frame } from "./mechanisms";
+import { COUNT, type Cell, type Frame, labelSize, mechanisms } from "./mechanisms";
+import "./schematics.css";
 
 // A change takes CHANGE seconds: the cells travel, each starting up to STAGGER
 // later than the first, while the old lines fade out and the new ones fade in.
-// The caption in home.css arrives with the new lines.
+// On the home page the caption arrives with the new lines (home.css).
 const CHANGE = 0.6;
 const STAGGER = 0.12;
 const MORPH = CHANGE - STAGGER;
@@ -52,6 +53,10 @@ function paint(ctx: CanvasRenderingContext2D, c: Cell) {
  * Draws one group's schematic. When `scene` changes, the same cells travel to
  * their place in the next one. A diagram always arrives in its finished state
  * and then runs, so what is on screen matches its caption from the start.
+ *
+ * It fills the width of its box; the page gives it a height. Its labels grow with it. It
+ * is drawn for the ground it stands on, which it reads from `--ground`: a Section and a
+ * PageHead set that, and any other box has to.
  */
 export default function MechanismCanvas({ scene, label }: { scene: GroupId; label: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -66,6 +71,8 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
     const frame: Frame = {
       w: 0,
       h: 0,
+      label: 0,
+      ground: "",
       sans: style.fontFamily,
       math: style.getPropertyValue("--font-stix") || "serif",
     };
@@ -85,7 +92,8 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
 
     const draw = () => {
       const { w, h } = frame;
-      if (!w) return;
+      // No diagram fits in less, and there is less while the page's styles are loading.
+      if (Math.min(w, h) < 120) return;
       const ratio = canvas.width / w;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, w, h);
@@ -159,6 +167,8 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       frame.w = width;
       frame.h = height;
+      frame.label = labelSize(width);
+      frame.ground = style.getPropertyValue("--ground");
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       draw();
@@ -197,5 +207,15 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
     setScene.current(scene);
   }, [scene]);
 
-  return <canvas ref={canvasRef} className="home-mechanism" role="img" aria-label={label} />;
+  return <canvas ref={canvasRef} className="schematic" role="img" aria-label={label} />;
+}
+
+/** What a schematic shows, and that it shows no measured data. */
+export function SchematicCaption({ children }: { children: ReactNode }) {
+  return (
+    <p className="ui-caption schematic-caption">
+      {children}
+      <span>Illustrative</span>
+    </p>
+  );
 }

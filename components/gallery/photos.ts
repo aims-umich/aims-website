@@ -1,4 +1,4 @@
-import { type RowRules, splitIntoRows } from "@/components/home/gallery-rows";
+import { type RowRules, splitIntoRows } from "./rows";
 
 export type Size = { width: number; height: number };
 
@@ -9,6 +9,15 @@ export type GalleryItem = {
   title: string | null;
   url: string | null;
   is_homepage: boolean | null;
+};
+
+/** A photo as the wall and the viewer show it, here and on the home page. */
+export type Photo = Size & {
+  id: string;
+  src: string;
+  caption: string;
+  alt: string;
+  url?: string | null;
 };
 
 export type GalleryPhoto = { item: GalleryItem; size: Size | null };

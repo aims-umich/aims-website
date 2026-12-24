@@ -1,6 +1,5 @@
 import About from "@/components/home/About";
 import Affiliations from "@/components/home/Affiliations";
-import BackToTop from "@/components/home/BackToTop";
 import CoreValues from "@/components/home/CoreValues";
 import Gallery from "@/components/home/Gallery";
 import Hero from "@/components/home/Hero";
@@ -57,7 +56,6 @@ export default function Home() {
       <Sponsors />
       <Gallery />
       <JoinUs />
-      <BackToTop />
     </Page>
   );
 }

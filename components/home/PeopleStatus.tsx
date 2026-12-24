@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
-import { orgData } from "./people-data";
-import { LEVELS, groupByLevel } from "./people-levels";
+import { orgData } from "@/components/members/people-data";
+import { LEVELS, groupByLevel } from "@/components/members/people-levels";
 import PeoplePerson from "./PeoplePerson";
 
 const levels = groupByLevel(orgData.leaders);
@@ -14,7 +14,7 @@ export default function PeopleStatus({
   onToggle: (title: string) => void;
 }) {
   return (
-    <div className="people-folds">
+    <div>
       {LEVELS.filter((level) => levels[level].length > 0).map((level, i) => {
         const open = !folded.has(level);
         const members = levels[level];

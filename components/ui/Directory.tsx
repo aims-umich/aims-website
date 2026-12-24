@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGrid, Rows3 } from "lucide-react";
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { ViewSwitch } from "./Choices";
 import type { RecordsView } from "./Records";
 
@@ -24,7 +24,8 @@ export function RecordsViewSwitch({
 /**
  * A searchable list: the toolbar, the count, and the results as children. Put it
  * straight inside a Section without `pad`; it brings its own gutter and space.
- * The toolbar stays under the header for as long as the results are on screen.
+ * The toolbar stays under the header for as long as the results are on screen, and
+ * `--under-bar` tells whatever sticks among the results where it ends.
  */
 export default function Directory({
   search,
@@ -45,7 +46,19 @@ export default function Directory({
   sticky?: boolean;
   children: ReactNode;
 }) {
+  const root = useRef<HTMLDivElement>(null);
   const start = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+
+  // The filters take as many lines as they need, so only the page knows the height.
+  useEffect(() => {
+    if (!bar.current) return;
+    const watch = new ResizeObserver(([entry]) =>
+      root.current?.style.setProperty("--bar-height", `${entry.borderBoxSize[0].blockSize}px`),
+    );
+    watch.observe(bar.current);
+    return () => watch.disconnect();
+  }, []);
 
   // Different results are read from their beginning, not from the middle, where
   // the visitor happened to be in the old ones.
@@ -58,9 +71,10 @@ export default function Directory({
     });
 
   return (
-    <div className="ui-directory">
+    <div ref={root} className="ui-directory">
       <div ref={start} className="ui-directory-start" />
       <div
+        ref={bar}
         className="ui-wrap ui-directory-bar"
         role="search"
         data-sticky={sticky || undefined}

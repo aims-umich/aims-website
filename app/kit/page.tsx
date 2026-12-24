@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { ArrowDown, FileText, Mail } from "lucide-react";
 import { newsItems } from "@/data/news";
 import { datasetItems, pyMAISEItems, softwareItems } from "@/data/software-datasets";
 import { teamMembers } from "@/data/members";
@@ -27,20 +27,30 @@ import {
   Tags,
 } from "@/components/ui/parts";
 import { Prose, PullQuote, Testimonial } from "@/components/ui/Prose";
-import { Record, RecordBones, Records } from "@/components/ui/Records";
+import { Record, RecordBones, RecordGroup, Records } from "@/components/ui/Records";
 import TabSet from "@/components/ui/TabSet";
 import {
   Button,
   ButtonLink,
   Frame,
+  GlyphLink,
   Ledger,
   Page,
   Plate,
   Section,
   SectionHead,
+  TextButton,
   TextLink,
 } from "@/components/ui/primitives";
-import { AdminDemo, DialogDemo, FieldsDemo, PagesDemo, ResearchDemo } from "./demos";
+import {
+  AdminDemo,
+  DialogDemo,
+  DisclosureDemo,
+  FieldsDemo,
+  PagesDemo,
+  ResearchDemo,
+  WheelDemo,
+} from "./demos";
 
 export const metadata: Metadata = {
   title: "Kit",
@@ -99,8 +109,9 @@ export default function KitPage() {
       <Section labelledBy="kit-head" pad>
         <Ledger name={<Name id="kit-head">Page head</Name>}>
           <p className="ui-body">
-            With an intro and links, with a picture beside it, with a picture behind it, and with a
-            headline for a title. The title starts at the same height in all of them.
+            With an intro and links, with a picture beside it, with a photo to the edge of the page,
+            with a picture behind it, with a headline for a title, and with only a list of its parts
+            and an admin&apos;s button. The title starts at the same height in all of them.
           </p>
         </Ledger>
       </Section>
@@ -137,6 +148,13 @@ export default function KitPage() {
       />
       <hr className="kit-rule" />
       <PageHead
+        id="kit-head-5"
+        title="Member Directory"
+        intro="Our group follows a hierarchy where our students step up to support Majdi in administering AIMS."
+        photo={<Image src="/group_photo.jpg" alt="The members of the lab" fill sizes="50vw" />}
+      />
+      <hr className="kit-rule" />
+      <PageHead
         id="kit-head-3"
         title={member.name}
         back={<BackLink href="/members">Back to Team</BackLink>}
@@ -154,6 +172,34 @@ export default function KitPage() {
             <span>{stories[1].date}</span>
             <span>Reactors</span>
           </div>
+        }
+      />
+      <hr className="kit-rule" />
+      <PageHead
+        id="kit-head-6"
+        title="Latest News"
+        admin={<AdminButton position="header" variant="add" label="Add" />}
+        meta={
+          <ul className="ui-rows ui-index">
+            <li>
+              <a href="#kit-records">
+                Records
+                <span>9 examples</span>
+                <ArrowDown size={18} strokeWidth={1.75} aria-hidden />
+              </a>
+            </li>
+            <li>
+              <a href="#kit-prose">
+                Prose
+                <ArrowDown size={18} strokeWidth={1.75} aria-hidden />
+              </a>
+            </li>
+          </ul>
+        }
+        visual={
+          <Frame className="kit-figure">
+            <Image src="/group_photo.jpg" alt="" fill sizes="50vw" />
+          </Frame>
         }
       />
 
@@ -198,10 +244,23 @@ export default function KitPage() {
             <IconButton small disabled label="Not available">
               <Mail size={20} strokeWidth={1.75} aria-hidden />
             </IconButton>
+            <IconButton quiet label="Quiet">
+              <Mail size={19} strokeWidth={1.75} aria-hidden />
+            </IconButton>
           </div>
           <div className="kit-links">
             <TextLink href="/news">Read more</TextLink>
             <TextLink href="https://github.com/aims-umich">Visit link</TextLink>
+            <TextLink file small href="/group_photo.jpg" about="for the group photo">
+              Open full size
+            </TextLink>
+            <TextButton small>All years</TextButton>
+            <GlyphLink
+              href="https://github.com/aims-umich"
+              icon={<FileText size={17} strokeWidth={1.75} aria-hidden />}
+            >
+              Paper
+            </GlyphLink>
             <BackLink href="/news">Back to News</BackLink>
           </div>
         </div>
@@ -211,8 +270,8 @@ export default function KitPage() {
         <div className="kit-above">
           <Ledger name={<Name id="kit-directory">Directory</Name>}>
             <p className="ui-body">
-              A search field, filters, a view switch and a count, over Records. The bar stays under
-              the header while the list scrolls.
+              A search field, filters, a view switch and a count, over Records in groups. The bar
+              and the name of the group stay in view while the list scrolls.
             </p>
           </Ledger>
         </div>
@@ -281,7 +340,9 @@ export default function KitPage() {
               >
                 <p>{item.description}</p>
                 {"technologies" in item && <Tags items={item.technologies} label="Technologies" />}
-                <More label="Learn More">{item.longDescription}</More>
+                <More label="Learn More" about={`about ${item.title}`}>
+                  {item.longDescription}
+                </More>
               </Record>
             ))}
           </Records>
@@ -346,7 +407,12 @@ export default function KitPage() {
                 media={<Portrait src={person.imageUrl} />}
                 admin={person === people[2] && <AdminButton position="top-right" label="Edit" />}
                 actions={
-                  <IconLink small href={`mailto:${person.email}`} label={`Email ${person.name}`}>
+                  <IconLink
+                    quiet
+                    href={`mailto:${person.email}`}
+                    label="Email"
+                    about={`to ${person.name}`}
+                  >
                     <Mail size={19} strokeWidth={1.75} aria-hidden />
                   </IconLink>
                 }
@@ -355,6 +421,29 @@ export default function KitPage() {
               </Record>
             ))}
           </Records>
+
+          <Note>People under the name of their group, and a group that is not on the page</Note>
+          <div>
+            <RecordGroup layout="beside" name="Undergraduates" count="4 members">
+              <Records view="grid" shape="portrait" label="Undergraduates">
+                {people.slice(0, 4).map((person) => (
+                  <Record
+                    key={person.id}
+                    level={4}
+                    title={person.name}
+                    meta={person.role}
+                    media={<Portrait src={person.imageUrl} />}
+                    admin={<AdminButton position="top-right" label="Edit" />}
+                  />
+                ))}
+              </Records>
+            </RecordGroup>
+            <RecordGroup layout="line" name="Alumni" count="13 members">
+              <div>
+                <Button>Show alumni</Button>
+              </div>
+            </RecordGroup>
+          </div>
 
           <Note>Loading, in rows and in a grid</Note>
           <Records shape="figure">
@@ -430,7 +519,13 @@ export default function KitPage() {
         </Ledger>
       </Section>
 
-      <Section labelledBy="kit-parts" ground="deep" pad>
+      <Section labelledBy="kit-wheel" ground="deep" pad>
+        <Ledger name={<Name id="kit-wheel">Wheel</Name>}>
+          <WheelDemo />
+        </Ledger>
+      </Section>
+
+      <Section labelledBy="kit-parts" pad>
         <Ledger name={<Name id="kit-parts">Small parts</Name>}>
           <div className="kit-stack">
             <Facts>
@@ -444,6 +539,7 @@ export default function KitPage() {
             <More label="Abstract">
               Text that opens in place, without scripts, and that the browser can search.
             </More>
+            <DisclosureDemo />
             <div className="kit-bones">
               <div>
                 <Bone />
@@ -456,7 +552,7 @@ export default function KitPage() {
         </Ledger>
       </Section>
 
-      <Section labelledBy="kit-fields" pad>
+      <Section labelledBy="kit-fields" ground="deep" pad>
         <Ledger name={<Name id="kit-fields">Form fields</Name>}>
           <FieldsDemo />
           <Note>Laid out as an admin form: groups, pairs, and text that grows</Note>
@@ -491,13 +587,13 @@ export default function KitPage() {
         </Ledger>
       </Section>
 
-      <Section labelledBy="kit-dialog" ground="deep" pad>
+      <Section labelledBy="kit-dialog" pad>
         <Ledger name={<Name id="kit-dialog">Dialog</Name>}>
           <DialogDemo />
         </Ledger>
       </Section>
 
-      <Section labelledBy="kit-admin" pad>
+      <Section labelledBy="kit-admin" ground="deep" pad>
         <Ledger name={<Name id="kit-admin">Admin controls</Name>}>
           <AdminDemo />
         </Ledger>

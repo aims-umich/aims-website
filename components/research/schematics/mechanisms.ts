@@ -21,7 +21,16 @@ export type Cell = {
   square: number;
 };
 
-export type Frame = { w: number; h: number; sans: string; math: string };
+export type Frame = {
+  w: number;
+  h: number;
+  /** Size of the labels. */
+  label: number;
+  /** The color behind the canvas, for marks that have to look cut out. */
+  ground: string;
+  sans: string;
+  math: string;
+};
 
 export type Mechanism = {
   /** The finished diagram: where it starts running, and the still when motion is reduced. */
@@ -51,7 +60,8 @@ const noise = (n: number) => {
   const s = Math.sin(n * 127.1 + 11.7) * 43758.5453;
   return s - Math.floor(s);
 };
-const small = (f: Frame) => (f.w < 480 ? 12 : 14);
+/** 12px on a phone, 14 to 15px beside words on a laptop, and never larger than body text. */
+export const labelSize = (width: number) => clamp(8.5 + width * 0.0078, 12, 17);
 
 function text(
   ctx: CanvasRenderingContext2D,
@@ -98,7 +108,7 @@ function solvePower(t: number) {
 }
 
 const core = (f: Frame) => {
-  const foot = small(f) + 26;
+  const foot = f.label + 26;
   const pitch = Math.min(f.w, f.h - foot) / (2 * CORE.containerRadius + 0.1);
   return { pitch, cx: f.w / 2, cy: (f.h - foot) / 2 };
 };
@@ -156,7 +166,7 @@ const reactors: Mechanism = {
     }
 
     // Legend: the color scale for the map, and the one mark on the drums.
-    const s = small(f);
+    const s = f.label;
     const font = `450 ${s}px ${f.sans}`;
     const bw = f.w < 480 ? 74 : 120;
     const y = f.h - s / 2 - 2;
@@ -173,7 +183,7 @@ const reactors: Mechanism = {
   over(ctx, _t, f) {
     // Shutdown rod positions.
     const { pitch, cx, cy } = core(f);
-    ctx.fillStyle = "#001A35";
+    ctx.fillStyle = f.ground;
     for (const cell of lattice) {
       if (!cell.rod) continue;
       ctx.beginPath();
@@ -493,7 +503,7 @@ const controls: Mechanism = {
   },
   under(ctx, t, f) {
     const g = plot(f);
-    const s = small(f);
+    const s = f.label;
     const font = `450 ${s}px ${f.sans}`;
     const time = (x: number) => START + t + (x - g.now) / g.speed;
 
@@ -571,7 +581,7 @@ const controls: Mechanism = {
     ctx.fillStyle = MAIZE;
     ctx.fill();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = "#001A35";
+    ctx.strokeStyle = f.ground;
     ctx.stroke();
 
     // The drum itself, seen from above, at the angle being commanded.
@@ -590,7 +600,7 @@ const controls: Mechanism = {
     ctx.lineWidth = g.compact ? 3 : 4.5;
     ctx.stroke();
     // The core is to the left of the drum, so the arc turning left lowers power.
-    const s = small(f);
+    const s = f.label;
     const reach = x - r - 5;
     ctx.beginPath();
     ctx.moveTo(reach, cy);
@@ -625,7 +635,7 @@ const boards = [3, 17, 29].map((seed) => {
 });
 
 const board = (f: Frame) => {
-  const s = small(f);
+  const s = f.label;
   const pitch = Math.min((f.w - s * 2.4) / SIDE, (f.h - s * 2.6) / SIDE);
   const x0 = (f.w - pitch * SIDE) / 2 + s * 0.8;
   return { s, pitch, x0, y0: (f.h - pitch * SIDE - s * 2.6) / 2 + s * 2.2 };

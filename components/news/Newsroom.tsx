@@ -15,7 +15,7 @@ import { SearchField } from "@/components/ui/Fields";
 import PageHead from "@/components/ui/PageHead";
 import { EmptyState } from "@/components/ui/parts";
 import { Button, Section } from "@/components/ui/primitives";
-import { Record, RecordBones, Records } from "@/components/ui/Records";
+import { Record, RecordBones, RecordGroup, Records } from "@/components/ui/Records";
 import { deleteNewsItem, getNews, upsertNewsItem } from "@/lib/supabase/actions/news";
 import { byYear, type Category, countOf, matches, newestFirst, type Story } from "./stories";
 import StoryPicture, { Dateline } from "./StoryPicture";
@@ -28,8 +28,8 @@ const glyph = (id: "reactors" | "controls" | "computing") => (
 const CATEGORIES: { value: Category; label: string; icon?: React.ReactNode }[] = [
   { value: "all", label: "All News" },
   { value: "reactors", label: "Reactors", icon: glyph("reactors") },
-  { value: "controls", label: "Controls", icon: glyph("controls") },
   { value: "computing", label: "Computing", icon: glyph("computing") },
+  { value: "controls", label: "Controls", icon: glyph("controls") },
   { value: "general", label: "General" },
 ];
 
@@ -144,7 +144,7 @@ function View({
         meta={
           stories?.length !== 0 && (
             <nav aria-label="News by year">
-              <ul className="ui-rows newsroom-years">
+              <ul className="ui-rows ui-index">
                 {stories
                   ? byYear(stories).map(([year, own]) => (
                       <li key={year}>
@@ -234,7 +234,7 @@ function View({
                     list.current?.focus({ preventScroll: true });
                   }}
                 >
-                  Reset Filters
+                  Reset filters
                 </Button>
               }
             >
@@ -243,15 +243,12 @@ function View({
           )}
 
           {byYear(shown).map(([year, own]) => (
-            <section key={year} id={yearId(year)} className="newsroom-year" aria-label={`${year}`}>
-              <div className="newsroom-year-name">
-                <div>
-                  <h3 className="ui-title" tabIndex={-1}>
-                    {year}
-                  </h3>
-                  <p className="ui-caption">{countOf(own.length)}</p>
-                </div>
-              </div>
+            <RecordGroup
+              key={year}
+              id={yearId(year)}
+              name={`${year}`}
+              count={countOf(own.length)}
+            >
               <Records shape="figure" label={`News, ${year}`}>
                 {own.map((story) => (
                   <Record
@@ -271,7 +268,7 @@ function View({
                   </Record>
                 ))}
               </Records>
-            </section>
+            </RecordGroup>
           ))}
         </Directory>
       </Section>

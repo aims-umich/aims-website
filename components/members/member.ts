@@ -1,5 +1,5 @@
-import { orgData, type TeamMember } from "@/components/home/people-data";
-import { LEVELS } from "@/components/home/people-levels";
+import { orgData, type TeamMember } from "./people-data";
+import { LEVELS } from "./people-levels";
 
 /** A row of the members table. */
 export type Member = {
@@ -64,6 +64,9 @@ export function matches(member: Member, query: string) {
     text?.toLowerCase().includes(wanted),
   );
 }
+
+/** "Showing 1 member" and the career stages share this. */
+export const countOf = (n: number) => `${n} ${n === 1 ? "member" : "members"}`;
 
 /** PhD students come before MS students, as on the home page; then by name. */
 const rank = ({ status }: Member) => (status === "PhD" ? 0 : 1);

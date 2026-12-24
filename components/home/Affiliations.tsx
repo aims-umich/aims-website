@@ -25,7 +25,7 @@ export default function Affiliations() {
                   sizes="(min-width: 1080px) 400px, 86vw"
                 />
                 <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden />
-                <span className="sr-only">(opens in a new tab)</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))}

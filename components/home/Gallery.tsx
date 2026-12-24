@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Maximize2 } from "lucide-react";
 import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import GalleryForm from "@/components/admin/forms/GalleryForm";
@@ -12,25 +10,17 @@ import {
   getHomepageGalleryItems,
   upsertGalleryItem,
 } from "@/lib/supabase/actions/media";
-import GalleryViewer from "./GalleryViewer";
-import { rowHeight, splitIntoRows, type RowRules } from "./gallery-rows";
+import PhotoButton from "@/components/gallery/PhotoButton";
+import type { Photo, Size } from "@/components/gallery/photos";
+import PhotoViewer from "@/components/gallery/PhotoViewer";
+import { rowHeight, splitIntoRows, type RowRules } from "@/components/gallery/rows";
 import { ButtonLink, Section, TextLink } from "@/components/ui/primitives";
 import "./gallery.css";
 
 type Item = { id: string; src: string; title: string | null; url?: string | null };
 
-export type Photo = {
-  id: string;
-  src: string;
-  caption: string;
-  alt: string;
-  url?: string | null;
-  width: number;
-  height: number;
-  item: Item;
-};
-
-type Size = { width: number; height: number };
+/** With the stored row, which the form edits. */
+type WallPhoto = Photo & { item: Item };
 
 /** Shapes to hold the space with until the photos are measured. */
 const TYPICAL: Size[] = [16 / 9, 3 / 4, 4 / 3, 16 / 9, 4 / 3, 16 / 9, 3 / 4, 4 / 3].map(
@@ -126,7 +116,7 @@ export default function Gallery() {
   }, [near, items]);
 
   /** null while loading; every photo appears at once, already in its place. */
-  const photos = useMemo<Photo[] | null>(() => {
+  const photos = useMemo<WallPhoto[] | null>(() => {
     if (!items || items.some((item) => !sizes[item.src])) return null;
     return items.map((item) => {
       const caption = item.title?.trim() ?? "";
@@ -198,26 +188,8 @@ export default function Gallery() {
     return { start, size, height: rowHeight(ratios.slice(start, next), rules) };
   });
 
-  const renderPhoto = (photo: Photo, index: number) => {
-    const picture = (
-      <button
-        type="button"
-        className="gallery-open"
-        aria-haspopup="dialog"
-        onClick={() => setViewing(index)}
-      >
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
-          sizes="(min-width: 620px) 50vw, 100vw"
-        />
-        <span className="gallery-open-mark" aria-hidden>
-          <Maximize2 size={17} strokeWidth={1.75} />
-        </span>
-      </button>
-    );
+  const renderPhoto = (photo: WallPhoto, index: number) => {
+    const picture = <PhotoButton photo={photo} onOpen={() => setViewing(index)} />;
     return (
       <>
         {isAdmin ? (
@@ -260,7 +232,7 @@ export default function Gallery() {
             </p>
           )}
           {photos?.length === 0 ? (
-            <p className="ui-body gallery-empty">
+            <p className="ui-body">
               No photos to show right now. The full gallery may still have some.
             </p>
           ) : (
@@ -295,7 +267,7 @@ export default function Gallery() {
         </div>
       </div>
 
-      <GalleryViewer
+      <PhotoViewer
         photos={photos ?? []}
         index={viewing}
         onShow={setViewing}
