@@ -24,7 +24,7 @@ export type Cell = {
 export type Frame = { w: number; h: number; sans: string; math: string };
 
 export type Mechanism = {
-  /** Time used for the still frame when motion is reduced. */
+  /** The finished diagram: where it starts running, and the still when motion is reduced. */
   still: number;
   /** Playback speed, so each one reaches its point while a visitor is still on it. */
   rate?: number;
@@ -207,7 +207,8 @@ const edges: Edge[] = [
   { col: 1, row: 1, from: 1, to: 0, fn: (u) => u * u * 1.8 - 0.9, symbol: "square" },
 ];
 const PER_EDGE = 15;
-const KAN_LOOP = 15;
+/** Long enough that the finished network holds for several seconds before it is fitted again. */
+const KAN_LOOP = 24;
 
 const kan = (f: Frame) => {
   const compact = f.w < 480;
@@ -606,7 +607,8 @@ const controls: Mechanism = {
 // ---------------------------------------------------------------- Software
 
 const SIDE = 11;
-const BENCH_LOOP = 13;
+/** Long enough that the finished ranking holds for several seconds before the next one. */
+const BENCH_LOOP = 20;
 const SWEEP = 4.6;
 
 const boards = [3, 17, 29].map((seed) => {
@@ -619,7 +621,7 @@ const boards = [3, 17, 29].map((seed) => {
   const mean = score.map((r) => r.reduce((a, b) => a + b, 0));
   const order = mean.map((_, row) => row).sort((a, b) => mean[b] - mean[a]);
   const rank = mean.map((_, row) => order.indexOf(row));
-  return { score, rank };
+  return { score, order, rank };
 });
 
 const board = (f: Frame) => {
@@ -630,7 +632,8 @@ const board = (f: Frame) => {
 };
 const phase = (t: number) => {
   const u = t % BENCH_LOOP;
-  return { b: boards[Math.floor(t / BENCH_LOOP) % boards.length], u };
+  const k = Math.floor(t / BENCH_LOOP) % boards.length;
+  return { b: boards[k], before: boards[(k + boards.length - 1) % boards.length], u };
 };
 const rowY = (row: number, t: number) => {
   const { b, u } = phase(t);
@@ -646,14 +649,15 @@ const software: Mechanism = {
     const { pitch, x0, y0 } = board(f);
     const col = Math.floor(i / SIDE);
     const row = i % SIDE;
-    const { b, u } = phase(t);
+    const { b, before, u } = phase(t);
     const at = ((col + row * 0.16) / (SIDE + 2)) * SWEEP;
-    const done = smooth(at, at + 0.25, u) * (1 - smooth(BENCH_LOOP - 1, BENCH_LOOP - 0.3, u));
+    const done = smooth(at, at + 0.25, u);
     out.x = x0 + (col + 0.5) * pitch;
     out.y = y0 + (rowY(row, t) + 0.5) * pitch;
     out.r = pitch * 0.5 - (f.w < 480 ? 1 : 1.75);
-    out.v = mix(0, 0.06 + 0.94 * b.score[row][col], done);
-    out.alpha = mix(0.42, 1, done);
+    // New scores replace the last ranking where it stands, so the board is never empty.
+    out.v = 0.06 + 0.94 * mix(before.score[before.order[row]][col], b.score[row][col], done);
+    out.alpha = 1;
     out.hex = 0;
     out.square = 1;
   },

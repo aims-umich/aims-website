@@ -5,8 +5,7 @@
 }
 
 .join-body {
-  display: grid;
-  gap: 56px;
+  row-gap: 56px;
 }
 
 .join-words {
@@ -198,12 +197,14 @@
     overflow-wrap: anywhere;
   }
 
+  /* A name stays on one line when it fits on one. */
   b {
+    display: inline-block;
+    max-width: 100%;
     font-weight: 600;
   }
 
   [data-blank] {
-    white-space: nowrap;
     color: var(--color-navy-soft);
     font-weight: 480;
   }
@@ -215,9 +216,26 @@
   gap: 10px;
   margin-top: 20px;
 
-  button {
+  .join-copy {
     justify-content: center;
     min-width: 176px;
+  }
+
+  /* Not ready: the reason is in the line below. A press leads to the empty field. */
+  [aria-disabled] {
+    border-color: var(--color-navy-line);
+    background: transparent;
+    color: var(--color-navy-soft);
+  }
+}
+
+/* Keeps its line when there is nothing left to ask for. */
+.join-missing {
+  min-height: 1.45em;
+  margin-top: 12px;
+
+  &[data-asked] {
+    color: var(--color-maize);
   }
 }
 
@@ -229,13 +247,6 @@
 
   .join-subject output {
     min-height: 2.8em;
-  }
-}
-
-@media (min-width: 1080px) {
-  .join-body {
-    grid-template-columns: 7fr 5fr;
-    gap: clamp(48px, 6vw, 104px);
   }
 }
 

@@ -25,10 +25,35 @@ export function Section({ labelledBy, ground = "navy", className = "", ...props 
   );
 }
 
-/** Narrow name column beside a wide content column; one column on small screens. */
+/**
+ * A section's heading beside its intro, which starts at the middle of the page;
+ * one column on small screens. Give the h2 the `ui-heading` class. Content below
+ * that should share the start takes `ui-halves` itself.
+ */
+export function SectionHead({
+  heading,
+  className = "",
+  children,
+}: {
+  heading: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`ui-wrap ui-halves ui-head ${className}`}>
+      <div>{heading}</div>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+/**
+ * Narrow name column beside a wide content column; one column on small screens.
+ * An h2 in the name column takes the `ui-title` class.
+ */
 export function Ledger({ name, children }: { name: ReactNode; children: ReactNode }) {
   return (
-    <div className="ui-wrap ui-ledger">
+    <div className="ui-wrap ui-ledger ui-head">
       <div>{name}</div>
       <div>{children}</div>
     </div>
@@ -102,20 +127,20 @@ export function ButtonLink({
 
 /**
  * Hairline frame around a picture (give it an aspect ratio, and an Image with
- * `fill`). `tint` cools stock art and diagrams until they are hovered or
- * focused. Never tint people, logos, or figures whose colors are data.
+ * `fill`). `tint` cools stock art until it is hovered or focused; "light" is for
+ * diagrams on white. Never tint people, logos, or figures whose colors are data.
  */
 export function Frame({
   tint = false,
   className = "",
   children,
 }: {
-  tint?: boolean;
+  tint?: boolean | "light";
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className={`ui-frame ${className}`} data-tint={tint || undefined}>
+    <div className={`ui-frame ${className}`} data-tint={tint === true ? "full" : tint || undefined}>
       {children}
     </div>
   );

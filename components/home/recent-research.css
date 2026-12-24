@@ -4,11 +4,6 @@
   padding-block: clamp(64px, 8vw, 120px);
 }
 
-.paper-head {
-  display: grid;
-  gap: 24px;
-}
-
 /* The shared admin button is drawn for white pages; on navy it would vanish. */
 .paper-head button {
   flex: none;
@@ -22,8 +17,7 @@
 }
 
 .paper-body {
-  display: grid;
-  gap: 32px;
+  row-gap: 32px;
   margin-top: clamp(36px, 5vw, 80px);
 }
 
@@ -170,27 +164,13 @@
 }
 
 @media (min-width: 900px) {
-  .paper-head,
-  .paper-body {
-    grid-template-columns: 7fr 5fr;
-    column-gap: clamp(32px, 3.6vw, 56px);
-  }
-
-  .paper-head {
-    align-items: end;
-
-    p {
-      padding-bottom: 0.4em;
-    }
-  }
-
   .paper-plate {
     margin-inline: 0;
     align-self: start;
   }
 
   .paper-record-loading {
-    height: 410px;
+    height: 360px;
   }
 
   .paper-foot {
@@ -200,7 +180,7 @@
 
 @media (min-width: 1200px) {
   .paper-record-loading {
-    height: 340px;
+    height: 320px;
   }
 }
 

@@ -49,10 +49,9 @@ export default function Video({
     <Section
       labelledBy={`${id}-title`}
       className="video"
-      data-side={side}
       data-playing={playing || undefined}
     >
-      <div className="ui-wrap video-layout">
+      <div className="ui-wrap ui-ledger video-layout" data-side={side}>
         <h2 id={`${id}-title`} className="ui-title">
           {heading}
         </h2>

@@ -248,10 +248,13 @@ function landPositions({ cells, columns, rows }: LandMask, count: number) {
   return new Float32Array(out);
 }
 
-/** A flat strip along the great circle, lifted in proportion to how far it travels. */
+/**
+ * A flat strip along the great circle, lifted by how far it travels. A short one
+ * stays on the ground, or it would stick out past the globe's edge on its own.
+ */
 function arcGeometry(from: Vec3, to: Vec3) {
   const angle = angleBetween(from, to);
-  const lift = 0.3 * angle;
+  const lift = 0.3 * angle * THREE.MathUtils.smoothstep(angle, 0.2, 0.9);
   const point = (t: number) => {
     const a = Math.sin((1 - t) * angle) / Math.sin(angle);
     const b = Math.sin(t * angle) / Math.sin(angle);

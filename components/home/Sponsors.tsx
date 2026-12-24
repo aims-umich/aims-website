@@ -62,7 +62,7 @@ function fileWidth({ size, art, weight = 1 }: (typeof sponsors)[number]) {
 
 export default function Sponsors() {
   return (
-    <Section id="sponsors" labelledBy="sponsors-title" className="sponsors">
+    <Section id="sponsors" labelledBy="sponsors-title" ground="deep" className="sponsors">
       <Ledger
         name={
           <h2 id="sponsors-title" className="ui-title">

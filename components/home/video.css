@@ -12,8 +12,6 @@
 
 .video-layout {
   position: relative;
-  display: grid;
-  gap: 28px;
 
   h2 {
     transition: opacity 600ms ease;
@@ -98,11 +96,6 @@
 }
 
 @media (min-width: 1080px) {
-  .video-layout {
-    grid-template-columns: 3fr 9fr;
-    gap: 32px;
-  }
-
   .video-layout h2 {
     grid-area: 1 / 1;
     /* Kept to its own height, off the close button at the foot of the column. */
@@ -131,9 +124,7 @@
     justify-self: start;
   }
 
-  [data-side="left"] > .video-layout {
-    grid-template-columns: 9fr 3fr;
-
+  .video-layout[data-side="left"] {
     h2,
     .video-close {
       grid-area: 1 / 2;
@@ -145,28 +136,24 @@
   }
 }
 
-/* The screen rises to full size as it comes into view. */
+/* The still settles back inside its fixed frame as the frame comes into view. */
 @supports (animation-timeline: view()) {
   @media (min-width: 1080px) and (prefers-reduced-motion: no-preference) {
     .video-screen {
-      animation: video-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 42%;
-    }
+      view-timeline: --video-screen;
 
-    [data-side="right"] .video-screen {
-      transform-origin: 100% 100%;
-    }
-
-    [data-side="left"] .video-screen {
-      transform-origin: 0 100%;
+      img {
+        animation: video-settle linear both;
+        animation-timeline: --video-screen;
+        animation-range: entry 0% cover 42%;
+      }
     }
   }
 }
 
-@keyframes video-rise {
+@keyframes video-settle {
   from {
-    transform: scale(0.88);
+    transform: scale(1.12);
   }
 }
 

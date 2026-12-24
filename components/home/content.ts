@@ -71,7 +71,8 @@ export const research = {
       line: "We control!",
       image: "/research-focus/Controls-Homepage.jpg",
       alt: "Reinforcement learning loop: an agent sends actions to an environment, which returns state and reward",
-      figure: "art" as const,
+      // Drawn on white, with colors of its own.
+      figure: "diagram" as const,
       href: "/research/controls",
       caption: "Control drums turn so that reactor power follows demand",
     },

@@ -5,8 +5,14 @@ import type { GroupId } from "@/components/site/nav";
 import { ramp } from "./core-model";
 import { COUNT, mechanisms, type Cell, type Frame } from "./mechanisms";
 
-const MORPH = 1.25;
-const STAGGER = 0.4;
+// A change takes CHANGE seconds: the cells travel, each starting up to STAGGER
+// later than the first, while the old lines fade out and the new ones fade in.
+// The caption in home.css arrives with the new lines.
+const CHANGE = 0.6;
+const STAGGER = 0.12;
+const MORPH = CHANGE - STAGGER;
+const LINES_OUT = 0.15;
+const LINES_IN = 0.35;
 
 const blank = (): Cell => ({ x: 0, y: 0, r: 0, v: 0, alpha: 0, hex: 0, square: 0 });
 const ease = (u: number) => (u < 0.5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2);
@@ -44,7 +50,8 @@ function paint(ctx: CanvasRenderingContext2D, c: Cell) {
 
 /**
  * Draws one group's schematic. When `scene` changes, the same cells travel to
- * their place in the next one.
+ * their place in the next one. A diagram always arrives in its finished state
+ * and then runs, so what is on screen matches its caption from the start.
  */
 export default function MechanismCanvas({ scene, label }: { scene: GroupId; label: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -67,13 +74,14 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
     const now = Array.from({ length: COUNT }, blank);
     const target = blank();
     let current = scene;
-    let previous: { id: GroupId; t: number } | null = null;
-    let t = 0;
-    let morph = MORPH + STAGGER;
+    let previous: { id: GroupId; t: number; lines: number } | null = null;
+    let t = mechanisms[current].still;
+    let morph = CHANGE;
+    /** Opacity of the current diagram's lines. */
+    let lines = 1;
     let raf = 0;
     let last = 0;
     let onScreen = false;
-    let seen = false;
 
     const draw = () => {
       const { w, h } = frame;
@@ -82,17 +90,16 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const mechanism = mechanisms[current];
-      // Until it is first seen, show the finished state rather than an empty start.
-      const time = reduced.matches || !seen ? mechanism.still : t;
-      const moving = previous !== null && morph < MORPH + STAGGER;
+      const time = reduced.matches ? mechanism.still : t;
+      const moving = previous !== null && morph < CHANGE;
 
       if (moving && previous) {
-        ctx.globalAlpha = Math.max(0, 1 - morph / 0.3);
+        ctx.globalAlpha = previous.lines * Math.max(0, 1 - morph / LINES_OUT);
         if (ctx.globalAlpha > 0) mechanisms[previous.id].under(ctx, previous.t, frame);
       }
-      const arrive = moving ? Math.min(1, Math.max(0, (morph - 0.95) / 0.6)) : 1;
-      ctx.globalAlpha = arrive;
-      if (arrive > 0) mechanism.under(ctx, time, frame);
+      lines = moving ? Math.max(0, (morph - LINES_IN) / (CHANGE - LINES_IN)) : 1;
+      ctx.globalAlpha = lines;
+      if (lines > 0) mechanism.under(ctx, time, frame);
 
       ctx.globalAlpha = 1;
       for (let i = 0; i < COUNT; i++) {
@@ -113,8 +120,8 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
         }
         paint(ctx, c);
       }
-      ctx.globalAlpha = arrive;
-      if (arrive > 0) mechanism.over?.(ctx, time, frame);
+      ctx.globalAlpha = lines;
+      if (lines > 0) mechanism.over?.(ctx, time, frame);
       ctx.globalAlpha = 1;
     };
 
@@ -123,8 +130,8 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
       const dt = last ? Math.min((stamp - last) / 1000, 0.05) : 0;
       last = stamp;
       morph += dt;
-      // Hold each mechanism at its start until its cells have arrived.
-      if (morph > MORPH) t += dt * (mechanisms[current].rate ?? 1);
+      // Hold each mechanism still until its cells have arrived.
+      if (morph >= CHANGE) t += dt * (mechanisms[current].rate ?? 1);
       draw();
       schedule();
     };
@@ -139,11 +146,11 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
 
     setScene.current = (next) => {
       if (next === current) return;
-      previous = { id: current, t: reduced.matches ? mechanisms[current].still : t };
+      previous = { id: current, t: reduced.matches ? mechanisms[current].still : t, lines };
       now.forEach((c, i) => Object.assign(from[i], c));
       current = next;
-      t = 0;
-      morph = reduced.matches || !onScreen ? MORPH + STAGGER : 0;
+      t = mechanisms[current].still;
+      morph = reduced.matches || !onScreen ? CHANGE : 0;
       wake();
     };
 
@@ -165,7 +172,7 @@ export default function MechanismCanvas({ scene, label }: { scene: GroupId; labe
     const visible = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       if (onScreen) {
-        seen = true;
+        t = mechanisms[current].still;
         wake();
       }
     });

@@ -124,6 +124,9 @@ html:has(.gallery-viewer[open]) {
   justify-self: end;
   gap: 8px;
   min-height: 44px;
+  /* Room for the focus ring, with the word still in line with the page edge. */
+  margin-right: -12px;
+  padding-inline: 12px;
   font-size: 16px;
   font-weight: 560;
 }

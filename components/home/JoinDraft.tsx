@@ -17,18 +17,29 @@ export default function JoinDraft({ email, lead }: { email: string; lead: ReactN
   const [status, setStatus] = useState("");
   const [name, setName] = useState("");
   const [copied, setCopied] = useState(false);
+  /** An action was pressed before the subject line was complete. */
+  const [asked, setAsked] = useState(false);
   const timer = useRef(0);
+  const nameField = useRef<HTMLInputElement>(null);
+  const statusField = useRef<HTMLInputElement>(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const who = name.trim();
   const subject = `Joining AIMS Lab as a ${status || BLANK_STATUS} - ${who || BLANK_NAME}`;
+  const missing = [!who && "add your name", !status && "choose your academic status"].filter(Boolean).join(" and ");
   const initials = who
     .split(/\s+/)
     .map((word) => Array.from(word)[0] ?? "")
     .filter((_, i, all) => i === 0 || i === all.length - 1)
     .join("")
     .toUpperCase();
+
+  /** Takes the visitor to the first empty field instead of sending it empty. */
+  const ask = () => {
+    setAsked(true);
+    (who ? statusField : nameField).current?.focus();
+  };
 
   const copy = async () => {
     try {
@@ -52,6 +63,7 @@ export default function JoinDraft({ email, lead }: { email: string; lead: ReactN
           <label className="join-name">
             <span>Your name</span>
             <input
+              ref={nameField}
               type="text"
               name="name"
               autoComplete="name"
@@ -64,9 +76,10 @@ export default function JoinDraft({ email, lead }: { email: string; lead: ReactN
 
         <fieldset>
           <legend>Your academic status</legend>
-          {STATUSES.map((item) => (
+          {STATUSES.map((item, i) => (
             <label key={item}>
               <input
+                ref={i === 0 ? statusField : undefined}
                 type="radio"
                 name="status"
                 value={item}
@@ -87,16 +100,37 @@ export default function JoinDraft({ email, lead }: { email: string; lead: ReactN
         </div>
 
         <div className="join-actions">
-          <a
-            className="ui-button ui-button-primary"
-            href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}
+          {missing ? (
+            <button
+              type="button"
+              className="ui-button"
+              aria-disabled
+              aria-describedby="join-missing"
+              onClick={ask}
+            >
+              Open the email
+            </button>
+          ) : (
+            <a
+              className="ui-button ui-button-primary"
+              href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}
+            >
+              Open the email
+            </a>
+          )}
+          <button
+            type="button"
+            className="ui-button join-copy"
+            aria-disabled={Boolean(missing) || undefined}
+            aria-describedby={missing ? "join-missing" : undefined}
+            onClick={missing ? ask : copy}
           >
-            Open the email
-          </a>
-          <button type="button" className="ui-button" onClick={copy}>
             <span aria-live="polite">{copied ? "Copied" : "Copy subject line"}</span>
           </button>
         </div>
+        <p id="join-missing" className="ui-caption join-missing" data-asked={asked || undefined} aria-live="polite">
+          {missing && `First, ${missing}.`}
+        </p>
       </div>
     </div>
   );

@@ -53,7 +53,7 @@ export default function ValuesWheel() {
   };
 
   return (
-    <div className="ui-wrap values-stage">
+    <div className="ui-wrap ui-halves values-stage">
       <div className="values-wheel">
         <svg
           viewBox="-104 -104 208 208"
@@ -122,7 +122,7 @@ export default function ValuesWheel() {
                 src={value.photo}
                 alt={value.alt}
                 fill
-                sizes="(min-width: 900px) 62vw, 100vw"
+                sizes="(min-width: 900px) 50vw, 100vw"
                 style={{ objectPosition: value.focus }}
               />
             </div>

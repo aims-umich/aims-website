@@ -10,9 +10,9 @@ const courses = [
 
 export default function Teaching() {
   return (
-    <Section id="teaching" labelledBy="teaching-title" ground="deep" className="teaching">
+    <Section id="teaching" labelledBy="teaching-title" className="teaching">
       <div className="ui-wrap">
-        <h2 id="teaching-title" className="ui-heading ui-heading-large">
+        <h2 id="teaching-title" className="ui-heading">
           Teaching Philosophy
         </h2>
       </div>

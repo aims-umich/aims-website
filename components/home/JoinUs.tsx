@@ -10,9 +10,9 @@ const [professor] = orgData.leaders;
 export default function JoinUs() {
   return (
     <Section id="join" labelledBy="join-title" ground="deep" className="join">
-      <div className="ui-wrap join-body">
+      <div className="ui-wrap ui-halves join-body">
         <div className="join-words">
-          <h2 id="join-title" className="ui-heading ui-heading-large">
+          <h2 id="join-title" className="ui-heading">
             Want to Join Us?
           </h2>
           <p className="ui-lead">

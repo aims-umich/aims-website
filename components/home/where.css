@@ -39,10 +39,11 @@
 }
 
 .where-view {
-  --orb: min(82vw, 42svh);
+  /* Header, globe and readout together leave at least half the screen for the list. */
+  --orb: min(82vw, 28svh, 50svh - 181px);
   display: grid;
   place-items: center;
-  height: calc(var(--orb) + 32px);
+  height: calc(var(--orb) + 20px);
 }
 
 .where-orb {
@@ -120,9 +121,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  /* Four connections fit, so choosing one never moves the list below. */
-  min-height: 116px;
-  padding: 12px var(--site-gutter) 14px;
+  /* A name and two lines of connections fit, so choosing one rarely moves the list below. */
+  min-height: 88px;
+  padding: 10px var(--site-gutter);
   background: var(--color-navy-deep);
 }
 

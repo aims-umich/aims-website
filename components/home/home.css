@@ -71,7 +71,27 @@ html:has(.home) {
   gap: 28px;
 }
 
-/* Type, largest to smallest. */
+/*
+  The two grids of a section head. Its second column starts either beside the
+  narrow name column (ui-ledger) or at the middle of the page (ui-halves).
+  Content under a head that keeps its start takes ui-halves too; the stacked gap
+  is weak, so a section may set its own.
+*/
+:where(.ui-halves) {
+  display: grid;
+  row-gap: 24px;
+}
+
+/* Words beside a heading share its first line. */
+.ui-head {
+  align-items: first baseline;
+}
+
+/*
+  Type, largest to smallest. ui-display is the page title. A section's h2 is
+  ui-heading across the page, or ui-title in the narrow name column; both stay
+  smaller than ui-display at every width.
+*/
 .ui-display,
 .ui-heading,
 .ui-title,
@@ -94,10 +114,6 @@ html:has(.home) {
 .ui-heading {
   max-width: 17em;
   font-size: clamp(2.05rem, 4.7vw, 4.5rem);
-}
-
-.ui-heading-large {
-  font-size: clamp(2.6rem, 6.2vw, 6rem);
 }
 
 .ui-title {
@@ -219,12 +235,17 @@ html:has(.home) {
       pointer-events: none;
       transition: opacity var(--time-settle) ease;
     }
+
+    /* For a diagram on white, whose own colors turn muddy under the full tint. */
+    &[data-tint="light"]::after {
+      background: #eaf3fd;
+    }
   }
 }
 
 /* Cooled until looked at. Screens without hover always show true color. */
 @media (hover: hover) {
-  .ui-frame[data-tint] img {
+  .ui-frame[data-tint="full"] img {
     filter: saturate(0.88);
   }
 
@@ -267,18 +288,29 @@ html:has(.home) {
   color: var(--color-navy);
 }
 
+@media (min-width: 900px) {
+  .ui-halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
 @media (min-width: 1080px) {
   .ui-ledger {
     grid-template-columns: 3fr 9fr;
     gap: 32px;
-  }
 
-  .ui-ledger .ui-label {
-    padding-top: 0.75em;
+    /* The name column on the right, for a picture that starts at the left edge. */
+    &[data-side="left"] {
+      grid-template-columns: 9fr 3fr;
+    }
   }
+}
 
+/* Beside the core rather than under it, so it is sized by the width it shares. */
+@media (min-width: 1080px), (min-width: 720px) and (min-aspect-ratio: 95/100) {
   .ui-display {
-    font-size: clamp(3.4rem, 5.25vw, 6rem);
+    font-size: clamp(2.8rem, 5.25vw, 6rem);
   }
 }
 
@@ -342,7 +374,8 @@ html:has(.home) {
 
 /*
   Darkens the ground behind the words. It must stay clear of the fuel, whose
-  colors are read against the legend.
+  colors are read against the legend. On tall screens the core is in the upper
+  part and the words are under it; the fuel ends 61% of the way up.
 */
 .home-scene-shade {
   position: absolute;
@@ -352,8 +385,8 @@ html:has(.home) {
     to top,
     rgb(0 21 43 / 0.98) 0%,
     rgb(0 21 43 / 0.94) 50%,
-    rgb(0 21 43 / 0.7) 58%,
-    rgb(0 21 43 / 0) 64%
+    rgb(0 21 43 / 0.8) 56%,
+    rgb(0 21 43 / 0) 61%
   );
 }
 
@@ -546,7 +579,11 @@ html:has(.home) {
   margin-left: auto;
 }
 
-@media (min-width: 1080px) {
+/*
+  The core to the right of the words. The shape is the one at which the scene and
+  its still change to the wide view (core-scene.ts, HeroPoster.tsx).
+*/
+@media (min-width: 720px) and (min-aspect-ratio: 95/100) {
   .home-scene {
     container-type: size;
 
@@ -562,14 +599,12 @@ html:has(.home) {
     }
 
     /* The still keeps its own shape against the right edge, as the live scene does. */
-    @media (min-aspect-ratio: 95/100) {
-      img {
-        right: min(0px, (100cqw - var(--core-height) * 2200 / 1263) / 2);
-        left: auto;
-        width: auto;
-        max-width: none;
-        aspect-ratio: 2200 / 1263;
-      }
+    img {
+      right: min(0px, (100cqw - var(--core-height) * 2200 / 1263) / 2);
+      left: auto;
+      width: auto;
+      max-width: none;
+      aspect-ratio: 2200 / 1263;
     }
   }
 
@@ -589,7 +624,9 @@ html:has(.home) {
         rgb(0 21 43 / 0) 53%
       );
   }
+}
 
+@media (min-width: 1080px), (min-width: 720px) and (min-aspect-ratio: 95/100) {
   .home-hero-content {
     flex-direction: row;
     align-items: flex-end;
@@ -623,8 +660,15 @@ html:has(.home) {
 }
 
 .home-photo {
-  position: relative;
   margin-top: clamp(48px, 7vw, 104px);
+
+  figcaption {
+    padding: 14px var(--site-gutter) 24px;
+  }
+}
+
+.home-photo-frame {
+  position: relative;
   aspect-ratio: 1.45;
   overflow: hidden;
   background: var(--color-navy-deep);
@@ -635,8 +679,21 @@ html:has(.home) {
   }
 }
 
+/* The label names the section from the name column, or as the photo's caption without one. */
+@media (max-width: 1079.98px) {
+  .home-about .ui-ledger > :first-child {
+    display: none;
+  }
+}
+
+@media (min-width: 1080px) {
+  .home-photo figcaption {
+    display: none;
+  }
+}
+
 @media (min-width: 720px) {
-  .home-photo {
+  .home-photo-frame {
     aspect-ratio: 2.1;
 
     img {
@@ -663,6 +720,8 @@ html:has(.home) {
     flex: none;
     width: auto;
     max-width: none;
+    /* Defined in Affiliations.tsx. */
+    filter: url("#navy-to-deep");
     /* The files carry different padding; these heights equalize the block Ms. */
     height: calc(var(--h) * 425 / 300);
     margin-left: calc(var(--h) * -28 / 300);
@@ -695,8 +754,6 @@ html:has(.home) {
 /* ========================================================== Research focus */
 
 .home-research-head {
-  display: grid;
-  gap: 24px;
   padding-block: clamp(64px, 8vw, 120px) clamp(40px, 5vw, 80px);
 }
 
@@ -771,16 +828,6 @@ html:has(.home) {
 }
 
 @media (min-width: 720px) {
-  .home-research-head {
-    grid-template-columns: 5fr 4fr;
-    align-items: end;
-    gap: 48px;
-
-    p {
-      padding-bottom: 0.5em;
-    }
-  }
-
   /* The unpinned stack on wide screens: words and picture beside the schematic. */
   .home-group {
     display: grid;
@@ -937,6 +984,11 @@ html:has(.home) {
     min-height: 0;
     padding: 36px 0 26px clamp(28px, 3.4vw, 56px);
     border-left: 1px solid var(--color-navy-line);
+
+    /* The words arrive with their diagram; the delay is in step with MechanismCanvas.tsx. */
+    .home-schematic-caption {
+      animation: home-caption 250ms ease 350ms backwards;
+    }
   }
 
   .home-stage-canvas {
@@ -947,6 +999,12 @@ html:has(.home) {
     .home-mechanism {
       height: 100%;
     }
+  }
+}
+
+@keyframes home-caption {
+  from {
+    opacity: 0;
   }
 }
 

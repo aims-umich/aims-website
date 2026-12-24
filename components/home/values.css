@@ -10,17 +10,11 @@
   }
 }
 
-.values-head {
-  display: grid;
-  gap: 24px;
-}
-
 .values-stage {
   /* Rim radius. Names sit 24 degrees apart on it. */
   --rim: min(54vw, 300px);
   --index: calc(var(--rim) * 0.34);
-  display: grid;
-  gap: 28px;
+  row-gap: 28px;
   margin-top: 36px;
 }
 
@@ -178,6 +172,7 @@
 }
 
 .values-foot {
+  justify-items: start;
   margin-top: 28px;
 }
 
@@ -188,25 +183,10 @@
 }
 
 @media (min-width: 900px) {
-  .values-head,
-  .values-stage,
-  .values-foot {
-    grid-template-columns: 5fr 7fr;
-    column-gap: 32px;
-  }
-
-  .values-head {
-    align-items: end;
-
-    p {
-      padding-bottom: 0.4em;
-    }
-  }
-
   .values-stage {
     --rim: min(27vw, 470px);
-    --photo: min(42vw, 730px);
-    margin-top: clamp(48px, 5vw, 80px);
+    --photo: min(35vw, 620px);
+    margin-top: clamp(32px, 2.8vw, 48px);
   }
 
   .values-wheel {
@@ -228,13 +208,8 @@
     margin-top: 28px;
   }
 
-  .values-foot {
-    display: grid;
-
-    a {
-      grid-column: 2;
-      justify-self: start;
-    }
+  .values-foot a {
+    grid-column: 2;
   }
 }
 

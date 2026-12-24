@@ -5,9 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { GroupGlyph } from "@/components/site/Glyphs";
 import { research } from "./content";
 import MechanismCanvas from "./MechanismCanvas";
-import { Frame, Section, TextLink } from "./ui";
+import { Frame, Section, SectionHead, TextLink } from "./ui";
 
 const groups = research.groups;
+const TINT = { data: false, art: true, diagram: "light" } as const;
 
 /** Must match the query around the pinned layout in home.css. */
 const PINNED =
@@ -64,12 +65,16 @@ export default function ResearchFocus() {
 
   return (
     <Section id="research" labelledBy="research-title" ground="deep" className="home-research">
-      <div className="ui-wrap home-research-head">
-        <h2 id="research-title" className="ui-heading ui-heading-large">
-          {research.heading}
-        </h2>
+      <SectionHead
+        className="home-research-head"
+        heading={
+          <h2 id="research-title" className="ui-heading">
+            {research.heading}
+          </h2>
+        }
+      >
         <p className="ui-body">{research.body}</p>
-      </div>
+      </SectionHead>
 
       <div ref={track} className="home-track">
         <div ref={stage} className="home-stage">
@@ -115,7 +120,7 @@ export default function ResearchFocus() {
                     </p>
                   </div>
                   <div className="ui-reveal home-group-figure">
-                    <Frame tint={group.figure === "art"} className="home-figure">
+                    <Frame tint={TINT[group.figure]} className="home-figure">
                       <Image
                         src={group.image}
                         alt={group.alt}
@@ -136,7 +141,7 @@ export default function ResearchFocus() {
               <div className="home-stage-canvas">
                 <MechanismCanvas scene={groups[active].id} label={groups[active].caption} />
               </div>
-              <p className="ui-caption home-schematic-caption">
+              <p key={groups[active].id} className="ui-caption home-schematic-caption">
                 {groups[active].caption}
                 <span>Illustrative</span>
               </p>

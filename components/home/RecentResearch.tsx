@@ -13,7 +13,7 @@ import {
   upsertHomepageRecentResearch,
 } from "@/lib/supabase/actions/homepage";
 import Bone from "./Bone";
-import { ButtonLink, Section } from "./ui";
+import { ButtonLink, Section, SectionHead } from "./ui";
 import "./recent-research.css";
 
 type Paper = {
@@ -74,17 +74,21 @@ export default function RecentResearch() {
 
   return (
     <Section labelledBy="recent-research-title" className="paper" aria-busy={isLoading}>
-      <div className="ui-wrap paper-head">
-        <AdminWrapper onEdit={handleEdit} label="Edit" position="header">
-          <h2 id="recent-research-title" className="ui-heading">
-            Recent Research
-          </h2>
-        </AdminWrapper>
+      <SectionHead
+        className="paper-head"
+        heading={
+          <AdminWrapper onEdit={handleEdit} label="Edit" position="header">
+            <h2 id="recent-research-title" className="ui-heading">
+              Recent Research
+            </h2>
+          </AdminWrapper>
+        }
+      >
         <p className="ui-body">
           Explore our latest publication that showcases our cutting-edge research in nuclear
           engineering and computational science.
         </p>
-      </div>
+      </SectionHead>
 
       {paper ? (
         <Record paper={paper} />
@@ -118,14 +122,14 @@ function Record({ paper }: { paper: Paper }) {
 
   return (
     <article>
-      <div className="ui-wrap paper-body">
+      <div className="ui-wrap ui-halves paper-body">
         {paper.image_url && (
           <div className="paper-plate">
             <Image
               src={paper.image_url}
               alt={`Figure from the paper: ${paper.title}`}
               fill
-              sizes="(min-width: 900px) 56vw, 100vw"
+              sizes="(min-width: 900px) 48vw, 100vw"
             />
           </div>
         )}
@@ -217,7 +221,7 @@ function Loading() {
       <p role="status" className="sr-only">
         Loading the paper
       </p>
-      <div className="ui-wrap paper-body">
+      <div className="ui-wrap ui-halves paper-body">
         <div className="paper-plate" data-loading />
         <div className="paper-record">
           <p className="ui-subheading">

@@ -11,9 +11,12 @@ export default function About() {
         </h2>
         <p className="ui-lead home-mission">{about.body}</p>
       </Ledger>
-      <div className="home-photo">
-        <Image src="/group_photo.jpg" alt="Our research team" fill sizes="100vw" />
-      </div>
+      <figure className="home-photo">
+        <div className="home-photo-frame">
+          <Image src="/group_photo.jpg" alt="Our research team" fill sizes="100vw" />
+        </div>
+        <figcaption className="ui-label">{about.label}</figcaption>
+      </figure>
     </Section>
   );
 }

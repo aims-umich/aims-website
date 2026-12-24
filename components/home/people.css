@@ -4,11 +4,6 @@
   padding-block: clamp(64px, 8vw, 120px);
 }
 
-.people-head {
-  display: grid;
-  gap: 24px;
-}
-
 .people-bar {
   display: flex;
   flex-wrap: wrap;
@@ -97,7 +92,7 @@
   height: var(--photo);
   overflow: hidden;
   border-radius: 3px;
-  background: var(--color-navy-deep);
+  background: var(--color-navy);
 
   img {
     object-fit: cover;
@@ -227,23 +222,18 @@
   }
 }
 
-@media (min-width: 720px) {
-  .people-head {
-    grid-template-columns: 5fr 4fr;
-    align-items: end;
-    gap: 48px;
-
-    p {
-      padding-bottom: 0.5em;
-    }
-  }
-}
-
 @media (min-width: 1080px) {
   .people-fold {
     display: grid;
     grid-template-columns: 3fr 9fr;
     gap: 32px;
+
+    /* Stays beside its people while a long list scrolls past. */
+    h3 {
+      position: sticky;
+      top: var(--site-bar);
+      align-self: start;
+    }
 
     h3 button {
       min-height: 76px;
