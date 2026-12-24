@@ -1,4 +1,4 @@
--- Three small data fixes for the live database.
+-- Five small data fixes for the live database.
 -- How to run: Supabase dashboard -> the AIMS project -> SQL Editor -> New query,
 -- paste this whole file, press Run. Each part shows the rows before and after.
 -- Every part is safe to run more than once.
@@ -53,3 +53,55 @@ WHERE src ~ '/gallery/(3_Majdi-Engaging-Style|4_Leo-Nabila-Sleeping|6_Nabila-Jap
 
 -- This should list eight rows.
 SELECT src, title FROM gallery_items WHERE is_homepage ORDER BY src;
+
+-- 4. Member cover photos: five profiles point to a file that does not exist,
+--    so they show no cover. Four have their photo under /heroImages with a
+--    different folder or extension; the fifth has no photo, so it is cleared.
+SELECT slug, hero_image_url FROM members
+WHERE slug IN ('jacc', 'jelenes', 'lprotche', 'njotwani', 'shomas') ORDER BY slug;
+
+UPDATE members SET hero_image_url = '/heroImages/jacc.jpg'
+  WHERE slug = 'jacc' AND hero_image_url = '/hero/jacc.jpg';
+UPDATE members SET hero_image_url = '/heroImages/jelenes.jpeg'
+  WHERE slug = 'jelenes' AND hero_image_url = '/hero/jelenes.jpg';
+UPDATE members SET hero_image_url = '/heroImages/lprotche.jpg'
+  WHERE slug = 'lprotche' AND hero_image_url = '/hero/lprotche.jpg';
+UPDATE members SET hero_image_url = '/heroImages/njotwani.jpeg'
+  WHERE slug = 'njotwani' AND hero_image_url = '/heroImages/njotwani.jpg';
+UPDATE members SET hero_image_url = NULL
+  WHERE slug = 'shomas' AND hero_image_url = '/heroImages/shomas.jpg';
+
+SELECT slug, hero_image_url FROM members
+WHERE slug IN ('jacc', 'jelenes', 'lprotche', 'njotwani', 'shomas') ORDER BY slug;
+
+-- 5. Member education: three typos ("Libearal", "Enviroment", "Mechanincal").
+--    Leave this part out if the members should correct their own entries.
+SELECT slug, education, degrees FROM members
+WHERE education::text ~ 'Libearal' OR degrees::text ~ 'Enviroment|Mechanincal';
+
+DO $$
+DECLARE
+  fix record;
+  column_type text;
+BEGIN
+  FOR fix IN
+    SELECT * FROM (VALUES
+      ('education', 'Libearal Arts', 'Liberal Arts'),
+      ('degrees', 'B.A in Enviroment and', 'B.A in Environment and'),
+      ('degrees', 'Mechanincal Engineering', 'Mechanical Engineering')
+    ) AS t(col, wrong, corrected)
+  LOOP
+    SELECT CASE WHEN udt_name = '_text' THEN 'text[]' ELSE udt_name END
+      INTO column_type
+    FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'members' AND column_name = fix.col;
+
+    EXECUTE format(
+      'UPDATE public.members SET %I = replace(%I::text, %L, %L)::%s WHERE %I::text LIKE %L',
+      fix.col, fix.col, fix.wrong, fix.corrected, column_type, fix.col, '%' || fix.wrong || '%'
+    );
+  END LOOP;
+END $$;
+
+SELECT slug, education, degrees FROM members
+WHERE slug IN ('vedajoynt', 'shomas', 'almulhim') ORDER BY slug;
