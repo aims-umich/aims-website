@@ -1,0 +1,77 @@
+/*
+  The Gallery. Whole photos in rows of one height, with every caption under its photo.
+  Each figure grows by the ratio of its photo, so a row fills the width at any size.
+*/
+
+.life-gallery {
+  padding-block: clamp(32px, 3.4vw, 48px) clamp(64px, 8vw, 120px);
+}
+
+.life-wall {
+  display: grid;
+  gap: 32px;
+
+  figure {
+    width: 100%;
+    max-width: calc(var(--ratio) * 480px);
+  }
+
+  figcaption {
+    max-width: 34em;
+    padding-top: 10px;
+    font-size: 16px;
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+}
+
+.life-blank {
+  aspect-ratio: var(--ratio);
+}
+
+/* An empty line that ends a row on the walls it names. */
+.life-row-end {
+  display: none;
+  flex: 0 0 100%;
+}
+
+@media (min-width: 620px) {
+  .life-wall {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    /* The line that ends a row has this gap on both sides. */
+    gap: 18px 20px;
+
+    figure {
+      flex: var(--ratio) 1 0;
+      width: auto;
+      min-width: 0;
+      max-width: calc(var(--ratio) * 620px);
+    }
+  }
+}
+
+@media (min-width: 620px) and (max-width: 859.98px) {
+  .life-row-end[data-walls~="small"] {
+    display: block;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 1079.98px) {
+  .life-row-end[data-walls~="medium"] {
+    display: block;
+  }
+}
+
+@media (min-width: 1080px) and (max-width: 1499.98px) {
+  .life-row-end[data-walls~="wide"] {
+    display: block;
+  }
+}
+
+@media (min-width: 1500px) {
+  .life-row-end[data-walls~="widest"] {
+    display: block;
+  }
+}
