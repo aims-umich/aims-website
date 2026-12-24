@@ -1,0 +1,424 @@
+/* Software & Datasets: the schematic in the head, the tools, and the dataset table. */
+
+/* The board is square, and the canvas centers it in whatever box it has. */
+.software-bench {
+  canvas {
+    display: block;
+    width: 100%;
+    height: min(100vw, 460px);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 20px;
+    margin-top: 14px;
+  }
+}
+
+.software-part {
+  + .software-part {
+    margin-top: clamp(56px, 7vw, 104px);
+  }
+
+  > h2 {
+    padding-block: clamp(16px, 2vw, 28px) clamp(22px, 2.4vw, 34px);
+  }
+
+  > h3 {
+    margin-top: clamp(40px, 4.4vw, 64px);
+    padding-bottom: 20px;
+  }
+
+  > h2 + h3 {
+    margin-top: 0;
+  }
+}
+
+/* A picture keeps the ground it was made on: white, its own dark blue, or none. */
+.software-art {
+  width: 100%;
+  height: 100%;
+}
+
+.software-art-dark {
+  position: relative;
+  border: 1px solid var(--color-navy-line);
+  /* The ground of the artwork itself. */
+  background: #001c30;
+
+  img {
+    padding: clamp(10px, 1.2vw, 20px);
+    object-fit: contain;
+  }
+}
+
+.software-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ================================================================ Software */
+
+.software-tools {
+  display: grid;
+  gap: 48px 32px;
+
+  > li {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .software-art {
+    height: auto;
+    aspect-ratio: 5 / 2;
+  }
+}
+
+.software-tool-facts {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+
+  > span::first-letter {
+    text-transform: uppercase;
+  }
+
+  > :last-child {
+    margin-left: 10px;
+  }
+}
+
+.software-tools h3 {
+  max-width: 24em;
+  margin-top: 8px;
+}
+
+.software-tool-text {
+  max-width: 38em;
+  margin-top: 12px;
+  color: var(--color-navy-soft);
+
+  > p + * {
+    margin-top: 14px;
+  }
+}
+
+.software-tool-get {
+  margin-top: 22px;
+
+  .software-links {
+    margin-block: 12px 4px;
+  }
+}
+
+.software-clone {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-navy-line);
+  background: var(--color-navy-deep);
+
+  code {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.45;
+
+    span {
+      color: var(--color-navy-soft);
+    }
+  }
+
+  button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-width: 98px;
+    min-height: 44px;
+    padding-inline: 14px;
+    border-left: 1px solid var(--color-navy-line);
+    font-size: 15px;
+    font-weight: 560;
+
+    svg {
+      color: var(--color-maize);
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .software-bench canvas {
+    height: clamp(400px, 40vw, 620px);
+  }
+
+  .software-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 72px;
+  }
+}
+
+/* ================================================================ Datasets */
+
+.software-columns {
+  display: none;
+}
+
+.software-datasets {
+  li {
+    display: grid;
+    grid-template:
+      "name art" auto
+      "text text" auto
+      "facts facts" auto
+      "files files" auto / minmax(0, 1fr) 124px;
+    column-gap: 18px;
+    padding-block: 22px;
+    border-top: 1px solid var(--color-navy-line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--color-navy-line);
+    }
+  }
+
+  :is(h3, h4) {
+    grid-area: name;
+  }
+
+  dl {
+    display: grid;
+    grid-area: facts;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+  }
+
+  dt {
+    color: var(--color-navy-soft);
+    font-size: 14px;
+  }
+
+  dd {
+    font-weight: 520;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+}
+
+.software-dataset-art {
+  grid-area: art;
+  align-self: start;
+  aspect-ratio: 4 / 3;
+}
+
+.software-dataset-text {
+  grid-area: text;
+  max-width: 34em;
+  margin-top: 10px;
+  color: var(--color-navy-soft);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+
+  > p + p {
+    margin-top: 10px;
+  }
+
+  strong {
+    color: var(--color-white);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--color-white);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* A dot on a line from 1 KB to 10 GB, with ticks at 1 MB and 1 GB. */
+.software-size {
+  display: block;
+  position: relative;
+  height: 13px;
+  margin-top: 5px;
+  background:
+    linear-gradient(var(--color-navy-line-strong) 0 0) calc(100% * 3 / 7) / 1px 7px no-repeat,
+    linear-gradient(var(--color-navy-line-strong) 0 0) calc(100% * 6 / 7) / 1px 7px no-repeat,
+    linear-gradient(var(--color-navy-line-strong) 0 0) center / 100% 1px no-repeat;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: calc(var(--at) * 100%);
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: 0 0 0 2px var(--ground);
+  }
+}
+
+.software-files {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: files;
+  gap: 8px;
+  margin-top: 18px;
+
+  > div {
+    display: flex;
+    gap: 20px;
+  }
+
+  > div a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 560;
+
+    svg {
+      color: var(--color-navy-soft);
+    }
+  }
+}
+
+.software-dataset-text a,
+.software-files > div a > span {
+  text-decoration: underline;
+  text-decoration-color: var(--color-navy-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--time-quick) ease;
+}
+
+@media (min-width: 720px) {
+  .software-datasets li {
+    grid-template:
+      "art name" auto
+      "art text" auto
+      "art facts" auto
+      "art files" 1fr / 220px minmax(0, 1fr);
+    column-gap: 28px;
+  }
+
+  .software-datasets dl {
+    max-width: 480px;
+  }
+
+  .software-files > div {
+    margin-left: 8px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .software-datasets {
+    --table: 220px minmax(0, 1fr) 300px 184px;
+    --facts: 162px minmax(0, 1fr);
+
+    li {
+      grid-template:
+        "art name facts files" auto
+        "art text facts files" 1fr / var(--table);
+      column-gap: 32px;
+      padding-block: 24px;
+    }
+
+    :is(h3, h4) {
+      margin-top: -3px;
+    }
+
+    dl {
+      grid-template-columns: var(--facts);
+      align-content: start;
+      gap: 0 32px;
+      margin-top: 0;
+
+      > :first-child {
+        grid-row: span 2;
+      }
+    }
+
+    /* Named once, at the top of the table. */
+    dt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    dl > :last-child {
+      color: var(--color-navy-soft);
+    }
+  }
+
+  .software-columns {
+    display: grid;
+    grid-template-columns: var(--table);
+    column-gap: 32px;
+    padding-bottom: 10px;
+    color: var(--color-navy-soft);
+    font-size: 14px;
+
+    > :first-child {
+      grid-column: span 2;
+    }
+
+    > div {
+      display: grid;
+      grid-template-columns: var(--facts);
+      column-gap: 32px;
+    }
+  }
+
+  .software-scale {
+    position: relative;
+
+    > :not(:first-child) {
+      position: absolute;
+      left: calc(100% * 3 / 7);
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    > :last-child {
+      left: calc(100% * 6 / 7);
+    }
+  }
+
+  .software-files {
+    flex-flow: column nowrap;
+    margin-top: 0;
+
+    > div {
+      margin-left: 0;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .software-dataset-text a:hover,
+  .software-files > div a:hover > span {
+    text-decoration-color: var(--color-maize);
+  }
+
+  .software-clone button:hover {
+    background: var(--color-navy-raised);
+  }
+}
