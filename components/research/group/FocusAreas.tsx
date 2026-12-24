@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Frame, Plate, Section, TextLink } from "@/components/ui/primitives";
+import { Frame, Plate, Section } from "@/components/ui/primitives";
 import type { FocusArea } from "./content";
 
 /** The anchor of one area, which the index in the page head jumps to. */
@@ -32,19 +32,16 @@ export default function FocusAreas({ areas }: { areas: FocusArea[] }) {
 function Figure({ area }: { area: FocusArea }) {
   const Sheet = area.framed ? Frame : Plate;
   return (
-    <div className="ui-reveal groups-figure">
+    <div className="groups-figure">
       <Sheet>
         <Image
-          src={`${area.image}.webp`}
+          src={area.image}
           alt={area.alt}
           width={area.width}
           height={area.height}
           sizes="(min-width: 1080px) 72vw, 100vw"
         />
       </Sheet>
-      <TextLink file small href={`${area.image}.${area.original}`} about={`for ${area.title}`}>
-        Open full size
-      </TextLink>
     </div>
   );
 }

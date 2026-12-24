@@ -1,4 +1,4 @@
-/* The Research Directory: its chart, its years, and the parts of one item. */
+/* The Research Directory: its wall of figures, its filters, and the parts of one item. */
 
 /* ==================================================================== Head */
 
@@ -17,153 +17,198 @@
 }
 
 /*
-  Cells are as wide as their column and 16:9, or flatter when a busy year would
-  make the chart taller than --tallest.
+  The wall of figures has a fixed set of cells for each width, and its larger ones are
+  placed so that every row is full: 9 figures here, then 18, 12 and 18. The cells are
+  16:9 or taller, never flatter, so beside the words the wall ends where they end.
 */
-.directory-chart {
+.directory-wall {
+  --columns: 3;
+  --rows: 4;
   --gap: 5px;
-  --tallest: 300px;
   container-type: inline-size;
-}
 
-.directory-columns {
-  --column: calc((100cqw - (var(--years) - 1) * var(--gap)) / var(--years));
-  --cell: min(var(--column) * 0.5625, var(--tallest) / var(--most) - var(--gap));
-  display: grid;
-  grid-template-columns: repeat(var(--years), minmax(0, 1fr));
-  column-gap: var(--gap);
-}
-
-.directory-column {
-  position: relative;
-
-  button,
-  .directory-column-loading {
+  > ul {
     display: grid;
-    width: 100%;
-    min-height: 52px;
-    padding-top: 8px;
-    border-top: 1px solid var(--color-navy-line-strong);
-    color: var(--color-navy-soft);
-    font-size: 14px;
-    line-height: 1.4;
-    text-align: center;
-    transition:
-      border-color var(--time-quick) ease,
-      box-shadow var(--time-quick) ease;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    grid-template-rows: repeat(
+      var(--rows),
+      minmax(calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns) * 0.5625), 1fr)
+    );
+    gap: var(--gap);
   }
 
-  button > :first-child {
-    color: var(--color-white);
-    font-size: clamp(14px, 1.2vw, 16px);
-    font-weight: 560;
+  li {
+    position: relative;
+    min-width: 0;
+
+    &:first-child {
+      grid-area: span 2 / span 2;
+    }
+
+    /* A cell that nothing fills yet. */
+    &:empty {
+      border: 1px solid var(--color-navy-line);
+    }
   }
 
-  /* The whole column is the target, except where a figure can be pointed at. */
-  button::after {
-    content: "";
+  a {
     position: absolute;
     inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-white);
+    color: var(--color-navy);
   }
 
-  button[aria-pressed="true"] {
-    border-color: var(--color-maize);
-    box-shadow: inset 0 2px 0 var(--color-maize);
-  }
-}
-
-.directory-stack {
-  position: relative;
-  height: calc(var(--most) * (var(--cell) + var(--gap)));
-  transition: opacity var(--time-quick) ease;
-
-  [data-dim] > & {
-    opacity: 0.3;
-  }
-}
-
-.directory-cell {
-  position: absolute;
-  bottom: var(--gap);
-  left: 0;
-  width: 100%;
-  height: var(--cell);
-  background: var(--color-navy-soft);
-  transform: translateY(calc(var(--place) * (var(--cell) + var(--gap)) * -1));
-  transition:
-    opacity var(--time-settle) ease,
-    transform var(--time-settle) var(--ease-settle);
-
-  &[data-out] {
-    opacity: 0.16;
-  }
-
-  /* Too small to read on a phone, where the pictures would only cost time. */
+  /* Whole, on white, with less of a margin than a Plate because the cells are small. */
   img {
-    display: none;
-    padding: 3px;
+    padding: 6px;
     object-fit: contain;
   }
+
+  li:first-child img {
+    padding: 12px;
+  }
+
+  figcaption,
+  > p {
+    /* As high while it loads as with its words. */
+    min-height: 2lh;
+    margin-top: 14px;
+    text-wrap: pretty;
+
+    strong {
+      color: var(--color-white);
+      font-weight: 560;
+    }
+  }
 }
 
-.directory-chart > :last-child {
-  min-height: 3lh;
-  margin-top: 14px;
+@media (max-width: 559.98px) {
+  .directory-wall li:nth-child(n + 10) {
+    display: none;
+  }
+}
 
-  strong {
-    color: var(--color-white);
-    font-weight: 560;
+@media (min-width: 560px) and (max-width: 899.98px) {
+  .directory-wall {
+    --columns: 6;
+
+    li:nth-child(14) {
+      grid-area: span 2 / span 2;
+
+      img {
+        padding: 12px;
+      }
+    }
   }
 }
 
 @media (min-width: 900px) {
-  .directory-chart {
+  .directory-wall {
+    --rows: 6;
     --gap: 6px;
-    --tallest: 520px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     height: 100%;
-  }
 
-  .directory-cell:has(img) {
-    background: var(--color-white);
+    > ul {
+      flex: 1;
+    }
   }
+}
 
-  .directory-cell img {
-    display: block;
+@media (min-width: 900px) and (max-width: 1079.98px) {
+  .directory-wall li {
+    &:nth-child(8) {
+      grid-area: span 2 / span 2;
+
+      img {
+        padding: 12px;
+      }
+    }
+
+    &:nth-child(n + 13) {
+      display: none;
+    }
+  }
+}
+
+@media (min-width: 1080px) {
+  .directory-wall {
+    --columns: 4;
+
+    li:nth-child(12) {
+      grid-area: span 2 / span 2;
+
+      img {
+        padding: 12px;
+      }
+    }
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .directory-cell {
-    z-index: 1;
-
-    &:hover {
-      z-index: 2;
-      outline: 2px solid var(--color-maize);
-      outline-offset: 1px;
-      opacity: 1;
-    }
+  /* Room for the longest title, so that pointing at a figure moves nothing. */
+  .directory-wall > :last-child {
+    min-height: 3lh;
   }
 
-  .directory-column button:hover {
-    border-color: var(--color-white);
+  .directory-wall a:hover {
+    z-index: 1;
+    outline: 2px solid var(--color-maize);
+    outline-offset: 1px;
   }
 }
 
 /* ==================================================================== List */
 
-.directory-count {
-  display: inline-flex;
+/* The groups and, after them, the years; on phones the groups scroll beside the years. */
+.directory-filters {
+  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0 16px;
-  /* As tall as the line without the button. */
-  margin-block: -11px;
+  gap: 8px 20px;
+  min-width: 0;
 }
 
-/* A line above the record that was reached from the chart. */
+.directory-year {
+  flex: none;
+  width: 128px;
+}
+
+@media (max-width: 719.98px) {
+  .directory-filters {
+    flex-wrap: nowrap;
+    column-gap: 0;
+    padding-right: var(--site-gutter);
+
+    > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
+
+/* The count, with its space above it. */
+.directory-start {
+  scroll-margin-top: calc(var(--under-bar) + 18px);
+}
+
+/* One page of the grid. Its focus only marks where the next Tab starts. */
+.directory-page:focus-visible {
+  outline: none;
+}
+
+/* A record that is reached from the wall is read from its top, and its title has the focus. */
+li:has(.directory-title) {
+  scroll-margin-top: calc(var(--under-bar) + 28px);
+}
+
+.directory-title {
+  display: block;
+}
+
+/* A line above the record that was reached from the wall. */
 .directory-title[data-found]::before {
   content: "";
   position: absolute;

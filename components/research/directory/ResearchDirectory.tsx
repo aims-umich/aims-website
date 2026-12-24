@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Suspense, use, useEffect, useRef, useState } from "react";
+import { type RefObject, Suspense, use, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { FaGoogleScholar, FaResearchgate, FaSchool } from "react-icons/fa6";
 import AdminModal from "@/components/admin/AdminModal";
@@ -10,29 +10,32 @@ import ResearchForm from "@/components/admin/forms/ResearchForm";
 import { GroupGlyph } from "@/components/site/Glyphs";
 import { Choices } from "@/components/ui/Choices";
 import Directory, { RecordsViewSwitch } from "@/components/ui/Directory";
-import { SearchField } from "@/components/ui/Fields";
+import { SearchField, SelectField } from "@/components/ui/Fields";
 import PageHead from "@/components/ui/PageHead";
+import { PaginationWithSize, rangeOf } from "@/components/ui/Pagination";
 import { EmptyState, Fact, Facts } from "@/components/ui/parts";
-import { Button, ButtonLink, Section, TextButton } from "@/components/ui/primitives";
+import { Button, ButtonLink, Section } from "@/components/ui/primitives";
 import { RecordBones, RecordGroup, Records, type RecordsView } from "@/components/ui/Records";
 import {
   deleteResearchItem,
   getResearch,
   upsertResearchItem,
 } from "@/lib/supabase/actions/research";
+import FigureWall, { FigureWallLoading } from "./FigureWall";
 import ItemDialog from "./ItemDialog";
 import ItemRecord from "./ItemRecord";
 import {
   byYear,
   countOf,
+  type Filters,
   GROUP_NAMES,
   type Group,
-  type GroupFilter,
-  matches,
+  NO_FILTERS,
   type ResearchItem,
+  select,
   yearOf,
 } from "./items";
-import YearChart, { YearChartLoading } from "./YearChart";
+import { PER_PAGE, type PerPage, setPerPage, usePerPage } from "./per-page";
 import "./directory.css";
 
 const GROUPS = [
@@ -62,19 +65,20 @@ const ARCHIVES = [
   },
 ];
 
-/** How long a record reached from the chart stays marked. */
+/** How long a record reached from the wall stays marked. */
 const FOUND_MS = 2400;
-
-type Filters = { group: GroupFilter; query: string; year: number | null };
-const NO_FILTERS: Filters = { group: "all", query: "", year: null };
 
 /** Still on its way from the server, or read again after an admin's change. */
 type Source = Promise<ResearchItem[]> | ResearchItem[];
 const useItems = (source: Source) => (Array.isArray(source) ? source : use(source));
 
+/** The page of the grid to show: the last one when a deletion left fewer than were asked for. */
+const pageOf = (page: number, count: number, perPage: PerPage) =>
+  Math.max(1, Math.min(page, Math.ceil(count / perPage)));
+
 /**
- * The whole page, because the chart in its head and the list under it share their
- * filters. The words are there at once; the two parts made of items follow.
+ * The whole page, because a figure in its head opens the list under it at its record.
+ * The words are there at once; the parts made of items follow.
  */
 export default function ResearchDirectory({ items }: { items: Promise<ResearchItem[]> }) {
   const [changed, setChanged] = useState<ResearchItem[] | null>(null);
@@ -82,9 +86,14 @@ export default function ResearchDirectory({ items }: { items: Promise<ResearchIt
 
   const [filters, setFilters] = useState(NO_FILTERS);
   const [view, setView] = useState<RecordsView>("rows");
+  const [page, setPage] = useState(1);
+  const perPage = usePerPage();
   const [opened, setOpened] = useState<ResearchItem | null>(null);
   const [found, setFound] = useState<string | null>(null);
   const list = useRef<HTMLHeadingElement>(null);
+  const groups = useRef<HTMLDivElement>(null);
+  const start = useRef<HTMLSpanElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!found) return;
@@ -92,31 +101,58 @@ export default function ResearchDirectory({ items }: { items: Promise<ResearchIt
     return () => clearTimeout(timer);
   }, [found]);
 
-  const change = (some: Partial<Filters>) => setFilters((now) => ({ ...now, ...some }));
+  const change = (some: Partial<Filters>) => {
+    setFilters((now) => ({ ...now, ...some }));
+    setPage(1);
+  };
 
-  /** For a control that is gone once it is pressed: the focus goes to the list's name. */
-  const release = (some: Partial<Filters>) => {
-    change(some);
+  /** On a phone the groups scroll sideways, and "All Research" may be out of sight. */
+  const showGroup = () =>
+    groups.current
+      ?.querySelector(":checked")
+      ?.scrollIntoView({ behavior: "instant", block: "nearest", inline: "nearest" });
+
+  /** The button is gone once it is pressed, so the focus goes to the list's name. */
+  const reset = () => {
+    flushSync(() => change(NO_FILTERS));
+    showGroup();
     list.current?.focus({ preventScroll: true });
   };
 
-  const chooseYear = (year: number) => {
-    if (filters.year === year) return change({ year: null });
-    // The list must have its new length before the page moves to it.
-    flushSync(() => change({ year }));
-    list.current?.focus({ preventScroll: true });
-    list.current?.closest("section")?.scrollIntoView({ behavior: "instant" });
+  /** A new page and the other view are read from their beginning, under the bar. */
+  const toStart = () => {
+    const mark = start.current;
+    if (!mark) return;
+    const stop = parseFloat(getComputedStyle(mark).scrollMarginTop);
+    if (mark.getBoundingClientRect().top < stop) mark.scrollIntoView({ behavior: "instant" });
   };
 
-  const goTo = (item: ResearchItem) => {
+  const show = (next: RecordsView) => {
+    flushSync(() => setView(next));
+    toStart();
+  };
+
+  const turn = (to: number, size = perPage) => {
     flushSync(() => {
-      const shown =
-        matches(item, filters.group, filters.query) &&
-        (filters.year === null || filters.year === yearOf(item));
-      if (!shown) setFilters(NO_FILTERS);
+      setPerPage(size);
+      setPage(to);
+    });
+    grid.current?.focus({ preventScroll: true });
+    toStart();
+  };
+
+  const goTo = (item: ResearchItem, all: ResearchItem[]) => {
+    // The record must be on the page before the window moves to it.
+    flushSync(() => {
+      const shown = select(all, filters).includes(item) ? filters : NO_FILTERS;
+      setFilters(shown);
+      setPage(Math.floor(select(all, shown).indexOf(item) / perPage) + 1);
       setFound(item.id);
     });
-    document.getElementById(item.id)?.scrollIntoView({ behavior: "instant", block: "center" });
+    showGroup();
+    const record = document.getElementById(item.id);
+    record?.focus({ preventScroll: true });
+    record?.closest("li")?.scrollIntoView({ behavior: "instant" });
   };
 
   // ------------------------------------------------------------------- Admin
@@ -193,8 +229,8 @@ export default function ResearchDirectory({ items }: { items: Promise<ResearchIt
           </div>
         }
         visual={
-          <Suspense fallback={<YearChartLoading />}>
-            <Chart source={source} filters={filters} onYear={chooseYear} onItem={goTo} />
+          <Suspense fallback={<FigureWallLoading />}>
+            <Wall source={source} onItem={goTo} />
           </Suspense>
         }
       />
@@ -214,18 +250,34 @@ export default function ResearchDirectory({ items }: { items: Promise<ResearchIt
             />
           }
           filters={
-            <Choices
-              legend="Research group"
-              options={GROUPS}
-              value={filters.group}
-              onChange={(group) => change({ group })}
-            />
+            <div className="directory-filters">
+              <div ref={groups}>
+                <Choices
+                  legend="Research group"
+                  options={GROUPS}
+                  value={filters.group}
+                  onChange={(group) => change({ group })}
+                />
+              </div>
+              <div className="directory-year">
+                <Suspense fallback={<YearField years={[]} value={null} />}>
+                  <Years source={source} value={filters.year} onChange={(year) => change({ year })} />
+                </Suspense>
+              </div>
+            </div>
           }
-          view={<RecordsViewSwitch value={view} onChange={setView} />}
+          view={<RecordsViewSwitch value={view} onChange={show} />}
           count={
-            <Suspense fallback="Loading the directory">
-              <Count source={source} filters={filters} onAllYears={() => release({ year: null })} />
-            </Suspense>
+            <span ref={start} className="directory-start">
+              <Suspense fallback="Loading the directory">
+                <Count
+                  source={source}
+                  filters={filters}
+                  page={view === "grid" ? page : null}
+                  perPage={perPage}
+                />
+              </Suspense>
+            </span>
           }
         >
           <Suspense
@@ -239,10 +291,14 @@ export default function ResearchDirectory({ items }: { items: Promise<ResearchIt
               source={source}
               filters={filters}
               view={view}
+              grid={grid}
+              page={page}
+              perPage={perPage}
               found={found}
+              onTurn={turn}
               onOpen={setOpened}
               onEdit={edit}
-              onReset={() => release(NO_FILTERS)}
+              onReset={reset}
             />
           </Suspense>
         </Directory>
@@ -265,51 +321,78 @@ export default function ResearchDirectory({ items }: { items: Promise<ResearchIt
   );
 }
 
-const select = (items: ResearchItem[], { group, query, year }: Filters) =>
-  items.filter(
-    (item) => (year === null || yearOf(item) === year) && matches(item, group, query),
-  );
-
-function Chart({
+function Wall({
   source,
-  filters,
-  onYear,
   onItem,
 }: {
   source: Source;
-  filters: Filters;
-  onYear: (year: number) => void;
-  onItem: (item: ResearchItem) => void;
+  onItem: (item: ResearchItem, all: ResearchItem[]) => void;
+}) {
+  const all = useItems(source);
+  return <FigureWall items={all} onItem={(item) => onItem(item, all)} />;
+}
+
+function Years({
+  source,
+  value,
+  onChange,
+}: {
+  source: Source;
+  value: number | null;
+  onChange: (year: number | null) => void;
+}) {
+  const years = new Set(useItems(source).flatMap((item) => yearOf(item) ?? []));
+  // Still named after its last item was deleted, for as long as it is chosen.
+  if (value !== null) years.add(value);
+  return <YearField years={[...years].sort((a, b) => b - a)} value={value} onChange={onChange} />;
+}
+
+function YearField({
+  years,
+  value,
+  onChange,
+}: {
+  years: number[];
+  value: number | null;
+  onChange?: (year: number | null) => void;
 }) {
   return (
-    <YearChart
-      items={useItems(source)}
-      isMatch={(item) => matches(item, filters.group, filters.query)}
-      year={filters.year}
-      onYear={onYear}
-      onItem={onItem}
-    />
+    <SelectField
+      label="Year"
+      hideLabel
+      value={value ?? ""}
+      onChange={(event) => onChange?.(Number(event.target.value) || null)}
+    >
+      <option value="">All years</option>
+      {years.map((year) => (
+        <option key={year} value={year}>
+          {year}
+        </option>
+      ))}
+    </SelectField>
   );
 }
 
 function Count({
   source,
   filters,
-  onAllYears,
+  page,
+  perPage,
 }: {
   source: Source;
   filters: Filters;
-  onAllYears: () => void;
+  /** Null for the rows, which are all on one page. */
+  page: number | null;
+  perPage: PerPage;
 }) {
-  const count = countOf(select(useItems(source), filters).length);
-  if (filters.year === null) return `Showing ${count}`;
+  const count = select(useItems(source), filters).length;
+  const range =
+    page !== null && count > perPage && rangeOf(pageOf(page, count, perPage), perPage, count);
   return (
-    <span className="directory-count">
-      Showing {count} from {filters.year}
-      <TextButton small onClick={onAllYears}>
-        All years
-      </TextButton>
-    </span>
+    <>
+      Showing {range ? `${range} items` : countOf(count)}
+      {filters.year !== null && ` from ${filters.year}`}
+    </>
   );
 }
 
@@ -317,7 +400,11 @@ function List({
   source,
   filters,
   view,
+  grid,
+  page,
+  perPage,
   found,
+  onTurn,
   onOpen,
   onEdit,
   onReset,
@@ -325,7 +412,12 @@ function List({
   source: Source;
   filters: Filters;
   view: RecordsView;
+  /** Takes the focus when a page is turned, so the next Tab is its first record. */
+  grid: RefObject<HTMLDivElement | null>;
+  page: number;
+  perPage: PerPage;
   found: string | null;
+  onTurn: (page: number, perPage?: PerPage) => void;
   onOpen: (item: ResearchItem) => void;
   onEdit: (item: ResearchItem) => void;
   onReset: () => void;
@@ -363,12 +455,32 @@ function List({
       />
     ));
 
-  if (view === "grid")
+  if (view === "grid") {
+    const now = pageOf(page, items.length, perPage);
     return (
-      <Records view="grid" shape="figure" label="Research items">
-        {records(items)}
-      </Records>
+      <>
+        <div
+          ref={grid}
+          className="directory-page"
+          role="group"
+          aria-label={`Research items, ${rangeOf(now, perPage, items.length)}`}
+          tabIndex={-1}
+        >
+          <Records view="grid" shape="figure">
+            {records(items.slice((now - 1) * perPage, now * perPage))}
+          </Records>
+        </div>
+        <PaginationWithSize
+          page={now}
+          onChange={onTurn}
+          count={items.length}
+          sizes={PER_PAGE}
+          size={perPage}
+          onSize={(size) => onTurn(1, size)}
+        />
+      </>
     );
+  }
 
   return byYear(items).map(([year, own]) => (
     <RecordGroup key={year} name={`${year ?? "No year"}`} count={countOf(own.length)}>

@@ -6,7 +6,6 @@ import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import GalleryForm from "@/components/admin/forms/GalleryForm";
 import Bone from "@/components/ui/Bone";
-import PageHead from "@/components/ui/PageHead";
 import { EmptyState } from "@/components/ui/parts";
 import { Button, Section, TextLink } from "@/components/ui/primitives";
 import { deleteGalleryItem, upsertGalleryItem } from "@/lib/supabase/actions/media";
@@ -61,18 +60,23 @@ export default function FullGallery({ photos }: { photos: Promise<GalleryPhoto[]
 
   return (
     <>
-      <PageHead
-        title="The Gallery"
-        intro="Showcasing some of our favorite moments!"
-        admin={
-          <AdminWrapper
-            onEdit={() => setDraft({ is_homepage: false })}
-            label="Add"
-            variant="add"
-            position="header"
-          />
-        }
-      />
+      {/* Lower than a PageHead, so that the first screen is mostly photos. */}
+      <header className="life-gallery-head">
+        <div className="ui-wrap ui-halves ui-head">
+          <h1 id="page-title" className="ui-display">
+            The Gallery
+          </h1>
+          <div>
+            <p className="ui-lead">Showcasing some of our favorite moments!</p>
+            <AdminWrapper
+              onEdit={() => setDraft({ is_homepage: false })}
+              label="Add"
+              variant="add"
+              position="inline"
+            />
+          </div>
+        </div>
+      </header>
 
       <Section labelledBy="page-title" className="life-gallery">
         <div className="ui-wrap">
@@ -169,7 +173,7 @@ function Wall({
               </AdminWrapper>
               {(photo.caption || photo.url) && (
                 <figcaption>
-                  {photo.caption}
+                  {photo.caption && <p>{photo.caption}</p>}
                   {photo.url && (
                     <div>
                       <TextLink href={photo.url} about={photo.caption && `for: ${photo.caption}`}>

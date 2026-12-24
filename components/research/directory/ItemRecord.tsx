@@ -14,7 +14,7 @@ const CARD_AUTHORS = 3;
 
 type Props = {
   item: ResearchItem;
-  /** Just reached from the chart, so it is marked for a moment. */
+  /** Just reached from the wall, so it is marked for a moment. */
   found: boolean;
   onOpen: () => void;
   onEdit: () => void;
@@ -25,7 +25,12 @@ export default function ItemRecord({ view, ...props }: Props & { view: RecordsVi
 }
 
 const Title = ({ item, found }: Pick<Props, "item" | "found">) => (
-  <span id={item.id} className="directory-title" data-found={found || undefined}>
+  <span
+    id={item.id}
+    tabIndex={-1}
+    className="directory-title"
+    data-found={found || undefined}
+  >
     {item.title}
   </span>
 );

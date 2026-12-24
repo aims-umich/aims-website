@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
@@ -27,15 +28,20 @@ export function PullQuote({ by, children }: { by?: string; children: ReactNode }
   );
 }
 
-/** A member's own words. `portrait` is an Image with `fill`, in true color. */
+/**
+ * A member's own words. `portrait` is an Image with `fill`, in true color. With `href`,
+ * the portrait and the name are one link to the member's page.
+ */
 export function Testimonial({
   name,
   role,
+  href,
   portrait,
   children,
 }: {
   name: string;
   role?: string;
+  href?: string;
   portrait?: ReactNode;
   children: ReactNode;
 }) {
@@ -43,7 +49,15 @@ export function Testimonial({
     <figure className="ui-testimonial">
       {portrait && <div>{portrait}</div>}
       <figcaption>
-        <span>{name}</span>
+        <span>
+          {href ? (
+            <Link href={href} aria-label={`${name}'s profile`}>
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </span>
         {role && <span>{role}</span>}
       </figcaption>
       <blockquote>{children}</blockquote>

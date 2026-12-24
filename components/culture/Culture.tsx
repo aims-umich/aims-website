@@ -97,9 +97,10 @@ function Value({
           )}
           <div className="life-voices">
             <h3 className="ui-subheading">Student Testimonial{testimonials.length > 1 && "s"}</h3>
-            {testimonials.map(({ name, role, portrait, text }) => (
+            {testimonials.map(({ slug, name, role, portrait, text }) => (
               <Testimonial
-                key={name}
+                key={slug}
+                href={`/members/${slug}`}
                 name={name}
                 role={role}
                 portrait={<Image src={portrait} alt="" fill sizes="72px" />}

@@ -7,7 +7,8 @@
     "prebuild": "eslint --quiet .",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

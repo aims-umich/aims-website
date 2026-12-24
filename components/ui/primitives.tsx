@@ -85,22 +85,20 @@ const isInPage = (href: string): href is `#${string}` => href.startsWith("#");
 
 type SmartLinkProps = {
   href: string;
-  /** For a file on this site, which is not a page: the router must leave it alone. */
-  file?: boolean;
   className?: string;
   children: ReactNode;
   "data-small"?: boolean;
 };
 
 /** Picks the right kind of link: in this page, on this site, or in a new tab. */
-export function SmartLink({ href, file = false, children, ...props }: SmartLinkProps) {
+export function SmartLink({ href, children, ...props }: SmartLinkProps) {
   if (isInPage(href))
     return (
       <JumpLink href={href} {...props}>
         {children}
       </JumpLink>
     );
-  if (file || isExternal(href))
+  if (isExternal(href))
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
@@ -114,27 +112,19 @@ export function SmartLink({ href, file = false, children, ...props }: SmartLinkP
   );
 }
 
-/**
- * Underlined text link with an arrow. `about` finishes the name for screen readers.
- * `file` opens a file of this site, such as a full-size figure, in a new tab.
- */
+/** Underlined text link with an arrow. `about` finishes the name for screen readers. */
 export function TextLink({
   href,
   about,
-  file = false,
-  small = false,
   children,
 }: {
   href: string;
   about?: string;
-  file?: boolean;
-  /** 15px, for a link that belongs to a picture or a record. */
-  small?: boolean;
   children: ReactNode;
 }) {
-  const Arrow = file || isExternal(href) ? ArrowUpRight : ArrowRight;
+  const Arrow = isExternal(href) ? ArrowUpRight : ArrowRight;
   return (
-    <SmartLink href={href} file={file} className="ui-link" data-small={small || undefined}>
+    <SmartLink href={href} className="ui-link">
       <span>
         {children}
         {about && <span className="sr-only"> {about}</span>}
