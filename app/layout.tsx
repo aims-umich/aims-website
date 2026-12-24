@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mona_Sans, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 import "@/components/site/site.css";
+import "@/components/ui/ui.css";
 import { ThemeProvider } from "./provider";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";

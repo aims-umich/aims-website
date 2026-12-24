@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import NewsForm from "@/components/admin/forms/NewsForm";
 import { deleteNewsItem, getNews, upsertNewsItem } from "@/lib/supabase/actions/news";
-import Bone from "./Bone";
-import { ButtonLink, Frame, Section, TextLink } from "./ui";
+import Bone from "@/components/ui/Bone";
+import { ButtonLink, Frame, Section, TextLink } from "@/components/ui/primitives";
 import "./news.css";
 
 type NewsItem = {
@@ -98,7 +98,7 @@ export default function News() {
   return (
     <Section labelledBy="news-title" ground="deep" className="news" aria-busy={items === null}>
       <div className="ui-wrap">
-        <div className="news-head">
+        <div>
           <AdminWrapper onEdit={handleAdd} label="Add" variant="add" position="header">
             <h2 id="news-title" className="ui-heading">
               Recently in AIMS
@@ -128,17 +128,17 @@ export default function News() {
           <ul className="ui-rows news-rows">
             {rest.map((item) => (
               <li key={item.id}>
-                <AdminWrapper onEdit={() => handleEdit(item)} label="Edit News">
-                  <article className="ui-reveal news-row">
-                    <Meta item={item} />
-                    <div className="news-row-text">
-                      <h3>{item.title}</h3>
-                      {item.excerpt && <p>{item.excerpt}</p>}
-                    </div>
-                    <ReadMore item={item} />
-                    <Photo item={item} sizes="(min-width: 900px) 210px, 30vw" />
-                  </article>
-                </AdminWrapper>
+                <article className="ui-reveal news-row">
+                  <Meta item={item} />
+                  <div className="news-row-text">
+                    <h3>{item.title}</h3>
+                    {item.excerpt && <p>{item.excerpt}</p>}
+                  </div>
+                  <ReadMore item={item} />
+                  <Photo item={item} sizes="(min-width: 900px) 210px, 30vw">
+                    <AdminWrapper onEdit={() => handleEdit(item)} label="Edit News" />
+                  </Photo>
+                </article>
               </li>
             ))}
           </ul>
@@ -164,11 +164,12 @@ export default function News() {
   );
 }
 
-function Photo({ item, sizes }: { item: NewsItem; sizes: string }) {
+function Photo({ item, sizes, children }: { item: NewsItem; sizes: string; children?: ReactNode }) {
   return (
     <Frame className="news-photo">
       {/* The title beside it already names the story. */}
       {item.image_url && <Image src={item.image_url} alt="" fill sizes={sizes} />}
+      {children}
     </Frame>
   );
 }

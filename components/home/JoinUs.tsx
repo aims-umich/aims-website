@@ -2,7 +2,7 @@ import Image from "next/image";
 import { contact } from "@/components/site/nav";
 import JoinDraft from "./JoinDraft";
 import { orgData } from "./people-data";
-import { Section } from "./ui";
+import { Section } from "@/components/ui/primitives";
 import "./join.css";
 
 const [professor] = orgData.leaders;

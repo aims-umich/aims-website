@@ -14,7 +14,7 @@ import {
 } from "@/lib/supabase/actions/media";
 import GalleryViewer from "./GalleryViewer";
 import { rowHeight, splitIntoRows, type RowRules } from "./gallery-rows";
-import { ButtonLink, Section, TextLink } from "./ui";
+import { ButtonLink, Section, TextLink } from "@/components/ui/primitives";
 import "./gallery.css";
 
 type Item = { id: string; src: string; title: string | null; url?: string | null };

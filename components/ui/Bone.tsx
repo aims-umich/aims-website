@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import "./bone.css";
 
 /**
  * Placeholder block for content that is still loading. It fills its box, or
@@ -8,7 +7,7 @@ import "./bone.css";
 export default function Bone({ lines, className = "" }: { lines?: number; className?: string }) {
   return (
     <span
-      className={`bone ${className}`}
+      className={`ui-bone ${className}`}
       data-text={lines ? true : undefined}
       style={lines ? ({ "--lines": lines } as CSSProperties) : undefined}
       aria-hidden

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { Ledger, Section } from "./ui";
+import { Ledger, Section } from "@/components/ui/primitives";
 import "./sponsors.css";
 
 /**

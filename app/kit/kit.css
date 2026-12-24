@@ -1,0 +1,66 @@
+/* Only what the kit page needs to lay its examples out. */
+
+.kit-stack {
+  display: grid;
+  gap: 24px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.kit-note {
+  margin-top: 32px;
+}
+
+.kit-rule {
+  border-color: var(--color-navy-line);
+}
+
+.kit-figure {
+  align-self: start;
+  aspect-ratio: 16 / 9;
+}
+
+.kit-above {
+  padding-top: clamp(64px, 8vw, 120px);
+}
+
+.kit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+}
+
+.kit-bones {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+}
+
+.kit-fields {
+  display: grid;
+  gap: 24px;
+  max-width: 780px;
+}
+
+@media (min-width: 720px) {
+  .kit-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .kit-pair {
+    display: grid;
+    gap: 24px;
+  }
+}
+
+.kit-admin-photo {
+  position: relative;
+  max-width: 480px;
+
+  .ui-frame {
+    aspect-ratio: 3 / 2;
+  }
+}

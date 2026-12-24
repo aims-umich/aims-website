@@ -11,19 +11,6 @@
 .where-head {
   position: relative;
   z-index: 1;
-
-  /* The shared "Add" button is drawn for white ground. */
-  button {
-    flex: none;
-    border-color: var(--color-navy-line-strong);
-    background: var(--color-navy);
-    color: var(--color-white);
-
-    &:hover {
-      background: var(--color-maize);
-      color: var(--color-navy);
-    }
-  }
 }
 
 /* =================================================================== Globe */

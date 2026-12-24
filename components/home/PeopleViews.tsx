@@ -2,15 +2,16 @@
 
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { ListTree, Rows3 } from "lucide-react";
+import { ViewSwitch } from "@/components/ui/Choices";
 import PeopleStatus from "./PeopleStatus";
 import PeopleTree from "./PeopleTree";
 
 const VIEWS = [
-  { id: "status", label: "View By Status", Icon: Rows3 },
-  { id: "group", label: "View By Group", Icon: ListTree },
+  { value: "status", label: "View By Status", icon: <Rows3 size={18} strokeWidth={1.75} aria-hidden /> },
+  { value: "group", label: "View By Group", icon: <ListTree size={18} strokeWidth={1.75} aria-hidden /> },
 ] as const;
 
-type View = (typeof VIEWS)[number]["id"];
+type View = (typeof VIEWS)[number]["value"];
 
 const onScreen = (rect: DOMRect) => rect.bottom > 0 && rect.top < window.innerHeight;
 /** A portrait inside a folded section has no place to glide to or from. */
@@ -71,14 +72,7 @@ export default function PeopleViews({ directory }: { directory: ReactNode }) {
   return (
     <>
       <div className="ui-wrap people-bar">
-        <div className="people-switch" role="group" aria-label="Arrange people" data-view={view}>
-          {VIEWS.map(({ id, label, Icon }) => (
-            <button key={id} type="button" aria-pressed={view === id} onClick={() => show(id)}>
-              <Icon size={18} strokeWidth={1.75} aria-hidden />
-              {label}
-            </button>
-          ))}
-        </div>
+        <ViewSwitch label="Arrange people" options={VIEWS} value={view} onChange={show} />
         {directory}
       </div>
 

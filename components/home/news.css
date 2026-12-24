@@ -4,14 +4,6 @@
   padding-block: clamp(64px, 8vw, 120px);
 }
 
-/* The shared admin button is drawn for white pages; on navy it would vanish. */
-.news-head button {
-  flex: none;
-  border-color: var(--color-navy-line-strong);
-  background: transparent;
-  color: var(--color-white);
-}
-
 .news-empty {
   margin-top: 28px;
 }

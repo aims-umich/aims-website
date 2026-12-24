@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { hero } from "./content";
 import { rampGradient } from "./core-model";
 import { REST_ANGLE, createDrum } from "./drum";
-import { ButtonLink } from "./ui";
+import { ButtonLink } from "@/components/ui/primitives";
 
 const CoreCanvas = dynamic(() => import("./CoreCanvas"), { ssr: false });
 

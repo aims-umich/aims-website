@@ -4,7 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import { Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { preconnect } from "react-dom";
-import { Section } from "./ui";
+import { Section } from "@/components/ui/primitives";
 import "./video.css";
 
 /**

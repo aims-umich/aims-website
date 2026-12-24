@@ -1,5 +1,5 @@
 import ValuesWheel from "./ValuesWheel";
-import { ButtonLink, Section, SectionHead } from "./ui";
+import { ButtonLink, Section, SectionHead } from "@/components/ui/primitives";
 import "./values.css";
 
 export default function CoreValues() {

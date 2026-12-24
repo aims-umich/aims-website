@@ -1,5 +1,5 @@
 import PeopleViews from "./PeopleViews";
-import { ButtonLink, Section, SectionHead } from "./ui";
+import { ButtonLink, Section, SectionHead } from "@/components/ui/primitives";
 import "./people.css";
 
 export default function People() {

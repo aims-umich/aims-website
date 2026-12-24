@@ -4,22 +4,36 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import JumpLink from "./JumpLink";
 
 // Building blocks for the navy pages. Each one is a thin wrapper over a class in
-// home.css, so a section can use the class directly when it needs other markup.
+// ui.css, so a page can use the class directly when it needs other markup.
+
+/** The <main> of every navy page: ground, text color, font, focus ring, header offset. */
+export function Page({ className = "", ...props }: ComponentProps<"main">) {
+  return <main {...props} className={`ui-page ${className}`} />;
+}
 
 type SectionProps = Omit<ComponentProps<"section">, "aria-labelledby"> & {
   /** The id of the section's heading, which names the section. */
   labelledBy: string;
   /** Ground color: the page's navy, or one step darker. */
   ground?: "navy" | "deep";
+  /** The standard space above and below. Leave it off when the section sets its own. */
+  pad?: boolean;
 };
 
 /** A full-width navy band. Everything inside takes the navy text styles. */
-export function Section({ labelledBy, ground = "navy", className = "", ...props }: SectionProps) {
+export function Section({
+  labelledBy,
+  ground = "navy",
+  pad = false,
+  className = "",
+  ...props
+}: SectionProps) {
   return (
     <section
       {...props}
       aria-labelledby={labelledBy}
       data-ground={ground}
+      data-pad={pad || undefined}
       className={`ui-section ${className}`}
     />
   );
@@ -63,9 +77,15 @@ export function Ledger({ name, children }: { name: ReactNode; children: ReactNod
 const isExternal = (href: string) => /^https?:/.test(href);
 const isInPage = (href: string): href is `#${string}` => href.startsWith("#");
 
-type SmartLinkProps = { href: string; className?: string; children: ReactNode };
+type SmartLinkProps = {
+  href: string;
+  className?: string;
+  children: ReactNode;
+  "data-small"?: boolean;
+};
 
-function SmartLink({ href, children, ...props }: SmartLinkProps) {
+/** Picks the right kind of link: in this page, on this site, or elsewhere in a new tab. */
+export function SmartLink({ href, children, ...props }: SmartLinkProps) {
   if (isInPage(href))
     return (
       <JumpLink href={href} {...props}>
@@ -108,20 +128,55 @@ export function TextLink({
   );
 }
 
-/** Maize when `primary`, outlined otherwise. Use one primary per view. */
+type ButtonLook = {
+  /** Maize. Use one per view. */
+  primary?: boolean;
+  /** 44px tall, for a row of links on one record. */
+  small?: boolean;
+};
+
+const buttonClass = (primary: boolean, extra = "") =>
+  `ui-button ${primary ? "ui-button-primary" : ""} ${extra}`;
+
+/**
+ * A link that looks like a button: maize when `primary`, outlined otherwise.
+ * Put an icon before the words as a child, 18px. `about` finishes the name for
+ * screen readers when several links share the same words.
+ */
 export function ButtonLink({
   href,
   primary = false,
+  small = false,
+  about,
   children,
-}: {
-  href: string;
-  primary?: boolean;
-  children: ReactNode;
-}) {
+}: ButtonLook & { href: string; about?: string; children: ReactNode }) {
   return (
-    <SmartLink href={href} className={`ui-button ${primary ? "ui-button-primary" : ""}`}>
+    <SmartLink href={href} className={buttonClass(primary)} data-small={small || undefined}>
       {children}
+      {about && <span className="sr-only">{about}</span>}
     </SmartLink>
+  );
+}
+
+/** The same for something that happens on this page. `busy` blocks it while it works. */
+export function Button({
+  primary = false,
+  small = false,
+  danger = false,
+  busy = false,
+  disabled = false,
+  className = "",
+  ...props
+}: ButtonLook & { danger?: boolean; busy?: boolean } & ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      {...props}
+      className={buttonClass(primary, `${danger ? "ui-button-danger" : ""} ${className}`)}
+      data-small={small || undefined}
+      aria-busy={busy || undefined}
+      disabled={disabled || busy}
+    />
   );
 }
 
@@ -146,7 +201,10 @@ export function Frame({
   );
 }
 
-/** Light ground for artwork drawn for white paper, such as sponsor logos. */
+/**
+ * White sheet for a scientific figure or a logo, shown whole and untinted. Give it
+ * an aspect ratio and an Image with `fill`. Art made on a dark ground takes Frame.
+ */
 export function Plate({ className = "", children }: { className?: string; children: ReactNode }) {
   return <div className={`ui-plate ${className}`}>{children}</div>;
 }
