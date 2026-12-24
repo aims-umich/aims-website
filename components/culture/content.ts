@@ -17,6 +17,15 @@ import welcome2 from "./Welcome2.webp";
 
 type Photo = { photo: StaticImageData; alt: string };
 
+export type Testimonial = {
+  /** The address of the member's own page, /members/<slug>. */
+  slug: string;
+  name: string;
+  role: string;
+  portrait: StaticImageData;
+  text: string;
+};
+
 export type CoreValue = {
   id: string;
   title: string;
@@ -29,7 +38,7 @@ export type CoreValue = {
   link?: string;
   /** Prof. Radaideh's. */
   quote?: string;
-  testimonials: { name: string; role: string; portrait: StaticImageData; text: string }[];
+  testimonials: Testimonial[];
 };
 
 /** The photo that stands for a value here and on the home page. */
@@ -50,6 +59,7 @@ export const coreValues: CoreValue[] = [
     testimonials: [
       {
         text: "From the very first day in the AIMS lab, I felt like I belonged both professionally and socially. Prof. Radaideh met with me to discuss my research interests and how they aligned with the lab's goals and what I could do to contribute to the lab's overall mission. AIMS also encourages strong friendships outside the lab; my favorite event has to be AIMS cookout, where I had only recently joined but got to meet everyone in other groups and have an amazing time.",
+        slug: "jeremoon",
         name: "Jeremy Moon",
         role: "Undergraduate Student",
         portrait: jeremoon,
@@ -72,6 +82,7 @@ export const coreValues: CoreValue[] = [
     testimonials: [
       {
         text: "One of the most meaningful parts of my experience at AIMS has been witnessing the power of an open and collaborative research culture — whether it's sharing ideas, troubleshooting research challenges, or simply being there during tough times. Collaborating closely with my fellow lab members on research that led to shared publications has shown me the value of teamwork at AIMS. We succeed not just individually, but together — and that makes all the difference.",
+        slug: "unabila",
         name: "Umme Nabila",
         role: "PhD Student in Nuclear Engineering and Radiological Sciences",
         portrait: unabila,
@@ -91,12 +102,14 @@ export const coreValues: CoreValue[] = [
     testimonials: [
       {
         text: "In a research group, competition isn't about outshining your peers—it's about challenging each other to ask better questions, push boundaries, and raise the standard of discovery together.",
+        slug: "myerspat",
         name: "Patrick Myers",
         role: "PhD Student in Nuclear Engineering and Radiological Sciences",
         portrait: myerspat,
       },
       {
         text: "The culture at AIMS constantly challenged me to improve, both personally and professionally. Every interaction — whether during research discussions, project collaborations, or lab meetings — served as an opportunity to learn, grow, and push my limits. Being surrounded by such driven and brilliant people instilled in me a mindset of continuous growth, where excellence was the expectation, not the exception. In this environment, competition wasn't about beating others; it was about holding yourself to the highest standards and striving each day to become the best version of yourself. This spirit of healthy competition, coupled with strong mentorship and peer support, created a space where ambition, collaboration, and innovation naturally thrived.",
+        slug: "namanb",
         name: "Naman Bhargava",
         role: "MS Student in Data Science",
         portrait: namanb,
@@ -117,12 +130,14 @@ export const coreValues: CoreValue[] = [
     testimonials: [
       {
         text: "I don't regularly think about how my personal identity will impact the success of my research, which is a testament to the inclusive environment of the AIMS Lab. I'm hopeful for a day when this section becomes obsolete, as every lab exhibits such mutual respect for its members, regardless of their demographics.",
+        slug: "npanczyk",
         name: "Nataly Panczyk",
         role: "PhD Student in Nuclear Engineering and Radiological Sciences",
         portrait: npanczyk,
       },
       {
         text: "Joining the AIMS laboratory at the University of Michigan has been an enriching experience for me, where RESPECT is not just a value but a guiding principle. In this diverse and inclusive environment, I have learned that the strength of science lies not only in groundbreaking discoveries but in the mutual respect we share for each other's unique perspectives and backgrounds. This collective respect fuels both our professional growth and personal development, allowing us to truly thrive together. Personally, it has been a key factor in my scientific growth, helping me push boundaries and advance my research in a collaborative and supportive atmosphere.",
+        slug: "abkamal",
         name: "Dr. Kamal Abdulraheem",
         role: "Postdoctoral Scholar and Schmidt AI in Science Fellow",
         portrait: abkamal,
@@ -145,6 +160,7 @@ export const coreValues: CoreValue[] = [
     testimonials: [
       {
         text: "We chose Majdi as an advisor because we trust his judgement and want to learn from him. He tries not to betray this trust. When he gives feedback, it is specific and always with our growth in mind. Even as our group has increased in size, he makes sure that each and every one of us knows how we're doing through weekly one-on-ones and a holistic review each semester. If you can communicate your needs and reflect on how you can better develop as an independent researcher, you will be successful in this group.",
+        slug: "tunkleo",
         name: "Leo Tunkle",
         role: "PhD Student in Nuclear Engineering and Radiological Sciences",
         portrait: tunkleo,
