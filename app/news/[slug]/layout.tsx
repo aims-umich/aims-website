@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { newsItems } from "@/data/news";
-import { getNewsItemBySlug } from "@/lib/supabase/actions/news";
+import { getStory } from "@/components/news/load";
 import { pageMetadata, toDescription } from "@/lib/seo";
 
 interface NewsArticleLayoutProps {
@@ -14,10 +13,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-
-  // Mirror the page's own lookup: static news data first, then Supabase.
-  const staticItem = newsItems.find((item) => item.slug === slug);
-  const article = staticItem ?? (await getNewsItemBySlug(slug));
+  const article = await getStory(slug);
 
   if (!article) {
     return {
@@ -26,11 +22,11 @@ export async function generateMetadata({
     };
   }
 
-  const excerpt: string = (article.excerpt ?? article.content ?? "").toString().trim();
+  const excerpt = (article.excerpt || article.content || "").trim();
   const description = excerpt
     ? toDescription(excerpt)
     : `${article.title} - news from the AIMS Lab at the University of Michigan.`;
-  const image: string | undefined = article.imageUrl ?? article.image_url;
+  const image = article.image_url;
 
   return pageMetadata({
     title: article.title,

@@ -1,0 +1,442 @@
+/* The news page, its timeline, and one article. */
+
+.newsroom-dateline {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  line-height: 1.45;
+
+  > :first-child {
+    color: var(--color-white);
+  }
+
+  /* Categories are stored in lower case. */
+  > ::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+/* Heads are near the top of these photos, so what a 16:9 box cuts off is the foot. */
+.newsroom-photo img {
+  object-position: 50% 15%;
+}
+
+/* ==================================================================== Head */
+
+/* On one column the line under the title stands in for the first of the rows' own. */
+@media (max-width: 899.98px) {
+  .newsroom-years > :first-child {
+    border-top: 0;
+  }
+
+  .newsroom-years {
+    margin-top: -12px;
+  }
+}
+
+.newsroom-years button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 46px;
+  padding-block: 8px;
+  font-weight: 560;
+  text-align: left;
+
+  span {
+    color: var(--color-navy-soft);
+    font-weight: 400;
+  }
+
+  svg {
+    margin-left: auto;
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
+.newsroom-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--color-navy-deep);
+}
+
+/* The new picture fades in over the last one, which stays until it is covered. */
+.newsroom-layer {
+  position: absolute;
+  inset: 0;
+  /* Covers the last one also when this story has no picture. */
+  background: var(--color-navy-deep);
+  opacity: 0;
+
+  &[data-ready] {
+    opacity: 1;
+    transition: opacity var(--time-settle) ease;
+  }
+
+  > * {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Marks and thumb share one scale: 0 and 100% are the first and the last story. */
+.newsroom-scrub {
+  position: relative;
+  height: 44px;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--color-navy-line-strong);
+
+  i {
+    position: absolute;
+    bottom: 0;
+    left: var(--at);
+    width: 1px;
+    height: 9px;
+    background: var(--color-navy-line-strong);
+
+    &[data-featured] {
+      height: 18px;
+      background: var(--color-navy-soft);
+    }
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: calc(100% + 24px);
+    height: 100%;
+    margin: 0 -12px;
+    appearance: none;
+    background: transparent;
+    cursor: ew-resize;
+    touch-action: pan-y;
+
+    &:focus-visible {
+      outline-offset: 2px;
+    }
+  }
+
+  input::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 44px;
+    border: solid transparent;
+    border-width: 12px 10px 0;
+    border-radius: 0;
+    background: var(--color-maize) padding-box;
+  }
+
+  input::-moz-range-track {
+    height: 44px;
+  }
+
+  input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 24px;
+    height: 44px;
+    border: solid transparent;
+    border-width: 12px 10px 0;
+    border-radius: 0;
+    background: var(--color-maize) padding-box;
+  }
+}
+
+.newsroom-scrub-years {
+  position: relative;
+  height: 28px;
+  color: var(--color-navy-soft);
+  font-size: 14px;
+
+  span {
+    position: absolute;
+    top: 6px;
+    left: var(--at);
+
+    &[data-end] {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+/* Room for three lines, so that most titles change without moving the page. */
+.newsroom-now {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: calc(22px + 8px + 3 * 1.12 * clamp(1.5rem, 2vw, 1.9rem));
+  margin-top: 16px;
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+}
+
+/* ==================================================================== List */
+
+.newsroom-year {
+  /* Under the header and the toolbar, with room for the focus ring. */
+  scroll-margin-top: 160px;
+
+  & + & {
+    margin-top: 44px;
+  }
+
+  h3 {
+    width: fit-content;
+  }
+}
+
+.newsroom-year-name {
+  padding-bottom: 14px;
+
+  > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+  }
+}
+
+/*
+  The year takes the first column of the rows, which they leave empty. It covers
+  their hairlines there, all but the first, and stays while its stories pass.
+*/
+@media (min-width: 900px) {
+  .newsroom-year {
+    scroll-margin-top: 140px;
+    display: grid;
+    grid-template-columns: calc((100% - 32px) / 4 + 32px) minmax(0, 1fr);
+
+    > * {
+      grid-row: 1;
+    }
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+
+    & + & {
+      margin-top: -1px;
+    }
+  }
+
+  .newsroom-year-name {
+    z-index: 1;
+    grid-column: 1;
+    margin-block: 1px;
+    padding-block: 24px;
+    background: var(--ground);
+
+    > div {
+      display: block;
+    }
+
+    p {
+      margin-top: 8px;
+    }
+  }
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .newsroom-year-name > div {
+    position: sticky;
+    /* Under the header and the toolbar. */
+    top: 165px;
+  }
+}
+
+/* ================================================================= Article */
+
+.newsroom-words {
+  display: grid;
+  gap: 18px;
+}
+
+.newsroom-share {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  > :first-child {
+    margin-right: 6px;
+  }
+}
+
+/* A picture in its own shape, and never taller than the screen. */
+.newsroom-whole {
+  width: min(100%, var(--tallest) * var(--ratio));
+  --tallest: min(620px, 80svh);
+}
+
+.newsroom-whole-box {
+  aspect-ratio: var(--ratio);
+}
+
+.newsroom-read {
+  margin-top: 32px;
+}
+
+/* A row shares one height: each photo is as wide as its shape asks for. */
+.newsroom-photos {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.3vw, 32px);
+
+  &[data-after-text] {
+    margin-top: clamp(40px, 5vw, 80px);
+  }
+}
+
+.newsroom-steps {
+  display: grid;
+}
+
+.newsroom-step {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 12px 18px;
+  align-content: start;
+  padding-block: 22px;
+
+  & + & {
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  > :first-child {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 10px;
+
+    svg {
+      color: var(--color-maize);
+      transition: transform 220ms var(--ease-settle);
+    }
+  }
+
+  :is(.newsroom-photo, .newsroom-artwork) {
+    align-self: start;
+    aspect-ratio: 16 / 9;
+  }
+
+  &[data-side="newer"] > :first-child {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  /* No picture: the words take its column too. */
+  > :nth-child(2):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.newsroom-step-words {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+
+  > :first-child {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+}
+
+.newsroom-back {
+  padding-block: 14px;
+
+  &::before {
+    content: "";
+    display: block;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--color-navy-line);
+  }
+}
+
+.newsroom-related > h2 {
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+
+@media (min-width: 900px) {
+  /* The head keeps its height whatever the shape of the photo. */
+  .newsroom-lead {
+    aspect-ratio: 4 / 3;
+  }
+
+  .newsroom-photos {
+    flex-flow: row wrap;
+
+    .newsroom-whole {
+      flex: var(--ratio) 1 calc(var(--ratio) * 240px);
+      width: auto;
+      max-width: calc(var(--tallest) * var(--ratio));
+    }
+  }
+
+  .newsroom-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .newsroom-step {
+    grid-template-columns: clamp(150px, 15vw, 230px) minmax(0, 1fr);
+    column-gap: 24px;
+    padding-block: clamp(28px, 3.4vw, 48px);
+
+    & + & {
+      border-top: 0;
+    }
+
+    /* The newer story keeps its side when there is no older one. */
+    &[data-side="newer"] {
+      grid-column: 2;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .newsroom-years button:hover svg {
+    transform: translateY(4px);
+  }
+
+  .newsroom-now a:hover {
+    text-decoration-color: var(--color-maize);
+  }
+
+  .newsroom-step:hover {
+    .newsroom-step-words > :first-child {
+      text-decoration-color: var(--color-maize);
+    }
+
+    > :first-child svg {
+      transform: translateX(4px);
+    }
+
+    &[data-side="older"] > :first-child svg {
+      transform: translateX(-4px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsroom-layer[data-ready],
+  .newsroom-years svg,
+  .newsroom-step svg {
+    transition-duration: 1ms;
+  }
+}
