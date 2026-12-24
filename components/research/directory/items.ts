@@ -55,7 +55,7 @@ export const readingOf = (item: ResearchItem) => {
   return item.pdf_url ? { href: item.pdf_url, label: "View Paper" } : null;
 };
 
-export function matches(item: ResearchItem, group: GroupFilter, query: string) {
+function matches(item: ResearchItem, group: GroupFilter, query: string) {
   if (group !== "all" && item.group_name !== group) return false;
   const wanted = query.trim().toLowerCase();
   if (!wanted) return true;
@@ -71,6 +71,14 @@ export function matches(item: ResearchItem, group: GroupFilter, query: string) {
 
 /** "Showing 1 item" and "Showing 38 items" share this. */
 export const countOf = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
+
+export type Filters = { group: GroupFilter; query: string; year: number | null };
+export const NO_FILTERS: Filters = { group: "all", query: "", year: null };
+
+export const select = (items: ResearchItem[], { group, query, year }: Filters) =>
+  items.filter(
+    (item) => (year === null || yearOf(item) === year) && matches(item, group, query),
+  );
 
 /** Splits a list into its years, newest first; items without a year come last. */
 export function byYear(items: ResearchItem[]) {
