@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 
 export async function getResearch() {
@@ -70,17 +71,7 @@ export async function getRecentResearch(limit: number = 5) {
 export async function upsertResearchItem(item: any) {
   const supabase = await createClient()
   
-  // Admin check
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user || !user.email) throw new Error('Unauthorized')
-
-  const { data: admin } = await supabase
-    .from('admins')
-    .select('email')
-    .eq('email', user.email)
-    .single()
-
-  if (!admin) throw new Error('Unauthorized')
+  await requireAdmin(supabase)
 
   const { id, ...itemData } = item;
   const payload = id ? { id, ...itemData } : itemData;
@@ -106,6 +97,7 @@ import { deleteImage } from './upload'
 
 export async function deleteResearchItem(id: string) {
   const supabase = await createClient()
+  await requireAdmin(supabase)
 
   // Fetch data to get image URL before deletion
   const { data: item } = await supabase

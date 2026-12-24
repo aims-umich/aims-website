@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 
 export async function getMembers() {
@@ -37,17 +38,7 @@ export async function getMemberBySlug(slug: string) {
 export async function upsertMember(member: any) {
   const supabase = await createClient()
   
-  // Admin check
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Unauthorized')
-
-  const { data: admin } = await supabase
-    .from('admins')
-    .select('email')
-    .eq('email', user.email)
-    .single()
-
-  if (!admin) throw new Error('Unauthorized')
+  await requireAdmin(supabase)
 
   const { id, ...memberData } = member;
   const payload = id ? { id, ...memberData } : memberData;
@@ -71,6 +62,7 @@ import { deleteImage } from './upload'
 
 export async function deleteMember(id: string) {
   const supabase = await createClient()
+  await requireAdmin(supabase)
 
   // Fetch member data to get image URLs before deletion
   const { data: member } = await supabase
