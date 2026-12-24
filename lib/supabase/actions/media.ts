@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
 // Gallery Actions
@@ -23,19 +24,7 @@ export async function getGalleryItems(homepageOnly: boolean = false) {
 export async function upsertGalleryItem(item: any) {
   const supabase = await createClient();
 
-  // Admin check
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Unauthorized");
-
-  const { data: admin } = await supabase
-    .from("admins")
-    .select("email")
-    .eq("email", user.email)
-    .single();
-
-  if (!admin) throw new Error("Unauthorized");
+  await requireAdmin(supabase);
 
   const { id, ...itemData } = item;
   const payload = id ? { id, ...itemData } : itemData;
@@ -58,6 +47,7 @@ import { deleteImage } from './upload'
 
 export async function deleteGalleryItem(id: string) {
   const supabase = await createClient();
+  await requireAdmin(supabase);
 
   // Fetch data to get image URL before deletion
   const { data: item } = await supabase
@@ -100,6 +90,7 @@ export async function getMapConnections() {
 
 export async function addMapConnection(start: any, end: any) {
   const supabase = await createClient();
+  await requireAdmin(supabase);
 
   // 1. Ensure locations exist
   const { data: startLoc } = await supabase

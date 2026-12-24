@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 
 export async function getNews() {
@@ -78,17 +79,7 @@ async function generateUniqueSlug(dateString: string, id?: string) {
 export async function upsertNewsItem(item: any) {
   const supabase = await createClient()
   
-  // Check if admin
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Unauthorized')
-
-  const { data: admin } = await supabase
-    .from('admins')
-    .select('email')
-    .eq('email', user.email)
-    .single()
-
-  if (!admin) throw new Error('Unauthorized')
+  await requireAdmin(supabase)
 
   const payload = { ...item };
   
@@ -118,6 +109,7 @@ import { deleteImage } from './upload'
 
 export async function deleteNewsItem(id: string) {
   const supabase = await createClient()
+  await requireAdmin(supabase)
 
   // Fetch news data to get image URLs before deletion
   const { data: item } = await supabase

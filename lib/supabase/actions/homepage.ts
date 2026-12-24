@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
 export async function getHomepageRecentResearch() {
@@ -23,17 +24,7 @@ export async function getHomepageRecentResearch() {
 export async function upsertHomepageRecentResearch(item: any) {
   const supabase = await createClient();
   
-  // Admin check
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user || !user.email) throw new Error('Unauthorized')
-
-  const { data: admin } = await supabase
-    .from('admins')
-    .select('email')
-    .eq('email', user.email)
-    .single()
-
-  if (!admin) throw new Error('Unauthorized')
+  await requireAdmin(supabase);
 
   const payload: any = {
     title: item.title,

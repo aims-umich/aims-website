@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { isAdmin } from '@/lib/supabase/admin'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 
@@ -35,20 +36,5 @@ export async function logout() {
 
 export async function getAdminStatus() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-
-  if (!user || !user.email) return false
-
-  const { data: admin, error } = await supabase
-    .from('admins')
-    .select('email')
-    .eq('email', user.email)
-    .single()
-
-  if (error) {
-    console.error('Admin check error:', error)
-    return false
-  }
-
-  return !!admin
+  return isAdmin(supabase)
 }
