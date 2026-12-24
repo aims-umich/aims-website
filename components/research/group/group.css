@@ -1,0 +1,303 @@
+/* The three research group pages. The kit in components/ui does the rest. */
+
+/* =============================================================== Page head */
+
+/* The five focus areas as links to their place further down the page. */
+.groups-index {
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 46px;
+    padding-block: 8px;
+    font-weight: 560;
+    line-height: 1.3;
+  }
+
+  svg {
+    flex: none;
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
+/* MechanismCanvas fills whatever box it is given. */
+.groups-schematic {
+  canvas {
+    display: block;
+    width: 100%;
+    height: min(102vw, 520px);
+  }
+
+  .ui-caption {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    margin-top: 16px;
+
+    span {
+      opacity: 0.8;
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .groups-schematic {
+    /* Up into the space above the title, so the head and the tabs fit one screen. */
+    --lift: clamp(32px, 4.4vw, 64px);
+    margin-top: calc(var(--lift) * -1);
+
+    canvas {
+      height: clamp(430px, 100svh - 300px, 820px);
+    }
+  }
+}
+
+/* ============================================================ Group tabs */
+
+.groups-tabs {
+  border-block: 1px solid var(--color-navy-line);
+  background: var(--color-navy-abyss);
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    color: var(--color-navy-soft);
+    font-size: 15.5px;
+    font-weight: 520;
+    line-height: 1.3;
+    transition: color var(--time-quick) ease;
+
+    &:focus-visible {
+      outline-offset: -5px;
+    }
+
+    &[aria-current] {
+      color: var(--color-white);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: var(--color-maize);
+      }
+
+      svg {
+        color: var(--color-maize);
+      }
+    }
+  }
+
+  svg {
+    flex: none;
+  }
+
+  li:nth-child(odd) a {
+    padding-left: 0;
+  }
+
+  li:nth-child(even) {
+    border-left: 1px solid var(--color-navy-line);
+  }
+
+  li:nth-child(n + 3) {
+    border-top: 1px solid var(--color-navy-line);
+  }
+}
+
+@media (min-width: 720px) {
+  .groups-tabs {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    a,
+    li:nth-child(odd) a {
+      padding-inline: 20px;
+    }
+
+    li:first-child a {
+      padding-left: 0;
+    }
+
+    li:nth-child(n + 2) {
+      border-top: 0;
+      border-left: 1px solid var(--color-navy-line);
+    }
+  }
+}
+
+/* ============================================================ Focus areas */
+
+.groups-areas {
+  margin-top: clamp(36px, 4.4vw, 64px);
+}
+
+.groups-area {
+  position: relative;
+  align-items: start;
+  padding-block: clamp(32px, 3.4vw, 48px) clamp(20px, 2.2vw, 32px);
+  scroll-margin-top: var(--site-bar);
+
+  /* A hairline that keeps to the gutters. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--site-gutter) auto;
+    height: 1px;
+    background: var(--color-navy-line);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  h3 + p {
+    max-width: 34em;
+    margin-top: 14px;
+    color: var(--color-navy-soft);
+    text-wrap: pretty;
+  }
+}
+
+.groups-figure {
+  min-width: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  .ui-link {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+}
+
+/* Phones: the figures run to the edges of the screen, where every pixel helps. */
+@media (max-width: 719.98px) {
+  .groups-figure > :first-child {
+    margin-inline: calc(var(--site-gutter) * -1);
+    border-inline: 0;
+  }
+}
+
+/* ================================================= Publications, projects */
+
+.groups-list {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.groups-list-foot {
+  margin-top: 32px;
+}
+
+.groups-project {
+  display: grid;
+  gap: 2px 32px;
+  justify-items: start;
+  padding-block: 18px 12px;
+
+  > :first-child {
+    justify-self: stretch;
+  }
+}
+
+.groups-project-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 44px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+
+  .ui-link {
+    color: var(--color-white);
+  }
+}
+
+@media (min-width: 900px) {
+  /* The start of a record's text, a quarter of the way across. */
+  .groups-list-foot {
+    margin-left: calc((100% - 32px) / 4 + 32px);
+  }
+
+  /* The notes line up with the figures of the publications; an Edit button adds a column. */
+  .groups-project {
+    grid-auto-flow: column;
+    grid-template-columns: minmax(0, 1fr) clamp(262px, 23vw, 340px);
+    align-items: first baseline;
+    padding-block: 10px;
+
+    /* Placeholders have no text to line up by. */
+    &[data-loading] {
+      align-items: start;
+    }
+
+    > :first-child {
+      padding-block: 8px;
+    }
+  }
+}
+
+/* ============================================================ Other groups */
+
+.groups-others {
+  li + li {
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 18px;
+    min-height: 96px;
+    padding-block: 22px;
+  }
+
+  svg {
+    color: var(--color-maize);
+
+    &:last-child {
+      grid-area: 1 / 3 / span 2;
+      transition: transform 220ms var(--ease-settle);
+    }
+  }
+
+  a > svg:first-child {
+    grid-row: 1 / span 2;
+  }
+}
+
+.groups-others-line {
+  grid-column: 2;
+  color: var(--color-navy-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .groups-index a:hover svg {
+    transform: translateY(4px);
+  }
+
+  .groups-tabs a:hover {
+    color: var(--color-white);
+  }
+
+  .groups-others a:hover svg:last-child {
+    transform: translateX(4px);
+  }
+}
