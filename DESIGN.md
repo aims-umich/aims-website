@@ -165,9 +165,8 @@ components:
 The page is a dark Michigan navy field where the lab's own subject matter is the picture: a reactor core the visitor can operate, schematics of real methods, a globe of where members come from, and photos of the people.
 Everything around those pictures stays quiet: white and blue-tinted text, one-pixel rules, square-edged pictures, and very little maize.
 
-The home page (`app/page.tsx`), the site header and footer (`components/site/`), the 404 page and the failed sign-in page are built this way.
+Every page is built this way, and so are the site header and footer (`components/site/`) and the admin's dialogs.
 What they share is one kit in `components/ui/`, and `/kit` shows every part of it in every state.
-The inner pages (`/culture`, `/news`, `/research`, `/members`, `/teaching`, `/gallery`) still use the old white design and are to be rebuilt on this system.
 
 It refuses the pale lab template of centered headings on white.
 
@@ -208,7 +207,7 @@ The tokens are in the `@theme static` block of `app/globals.css`, so each exists
 
 ### Data and picture colors
 
-- Relative power uses one ramp from dark blue to white: `RAMP`, `ramp(v)` and `rampGradient` in `components/home/core-model.ts` (rgb(9 48 92), rgb(14 84 158), rgb(47 134 219), rgb(150 203 250), white).
+- Relative power uses one ramp from dark blue to white: `RAMP`, `ramp(v)` and `rampGradient` in `components/research/schematics/core-model.ts` (rgb(9 48 92), rgb(14 84 158), rgb(47 134 219), rgb(150 203 250), white).
   The hero, its legend, and the schematics share it.
 - The picture tint is #cfe1f5, or #eaf3fd for diagrams on white, multiplied over the image by `Frame`.
 - Light sheets for artwork are true white (`Plate`, `.sponsors-wall`, `.paper-plate`), so a figure drawn on white melts into its sheet.
@@ -245,7 +244,8 @@ Headings are set slightly wide (`font-stretch` 112% to 114%) with tight tracking
 - **Label** (`.ui-label`, 15px, 560): a section name in the name column, or the name under a photo.
 - **Caption** (`.ui-caption`, 14px, 1.45): schematic captions, hints and counts.
 
-Numbers that change or line up use `font-variant-numeric: tabular-nums`.
+Numbers that change in place or line up in a column use `font-variant-numeric: tabular-nums`.
+Dates in `Facts` do not, because it gives Mona Sans a slashed zero.
 
 ### Named Rules
 
@@ -269,7 +269,10 @@ Two grids start the content of every section head:
 The names `control`, `column-gap` and `section-block` in this file's frontmatter are labels for values written out in the stylesheets, not CSS variables.
 
 Both grids have a 32px column gap when split, collapse to one column below their breakpoint, and align the first lines of text (`.ui-head`).
-Large photos and videos leave the gutter and run to the page edge on small screens; the group photo does so at every width.
+
+**The Page Edge Rule.** Photos may run to the page edge, and figures stay inside the gutters.
+In a page head that is `photo` against `visual`.
+The one exception is a phone, where a wide figure runs from edge to edge because every pixel helps.
 
 Shared breakpoints are 720px, 900px and 1080px, with 1200px and 1360px for the widest sponsor and people layouts.
 The header switches from the menu button to the full navigation at 1080px.
@@ -284,7 +287,9 @@ The header switches from the menu button to the full navigation at 1080px.
 - A page's own classes go in a stylesheet beside the page or its components, under a prefix of their own, and are not in a cascade layer, so they win over Tailwind utilities that set the same property on the same element.
 - A stylesheet of one page never restyles a `ui-` part to make it look different there.
   If a part does not fit, change the part.
-- Use the navy tokens, not the older `blue-michigan` and `yellow-maize` utilities or the shadcn variables, which belong to the white pages.
+- Use the navy tokens, not the older `blue-michigan` and `yellow-maize` utilities or the shadcn variables in `app/globals.css`, which no page uses any more.
+- A module that a second page needs moves out of the first page's folder: into `components/ui/` when it is a part, or into the folder of the page whose subject it is.
+- Research groups always come in the order Reactors, Computing, Controls, Software and Datasets, as in `components/site/nav.ts`.
 
 ## Elevation & Depth
 
@@ -317,7 +322,7 @@ Icons are Lucide outlines (stroke mostly 1.5 to 2) or the lab's own 24px marks i
 ## Components
 
 Everything named here without a path is in `components/ui/`, and `/kit` shows it.
-The home page's own parts are in `components/home/`.
+The home page's own parts are in `components/home/`, and each inner page has a folder of its own.
 
 ### Page head
 
@@ -325,17 +330,26 @@ The home page's own parts are in `components/home/`.
 A title and an intro are enough; a hairline runs under the title and the intro starts at the middle of the page.
 
 - `actions` go under the intro, and `meta` (`Facts`, a date) under the title on the left.
-- `visual` puts a `Frame` or `Plate` in the right half; `behind` runs a wide picture behind the words, or below them on phones.
+- `visual` puts a `Frame` or `Plate` in the right half, inside the gutter.
+- `photo` fills the right half to the page edge and the whole height of the head, or the width of a phone under the words.
+- `behind` runs a wide picture behind the words, or below them on phones.
 - `back` takes a `BackLink`, which sits in the space above the title and does not move it.
-- `long` is for a headline, and `admin` for the Add button.
+- `long` is for a headline.
+- `admin` takes the Add or Edit button, on a line of its own under the title.
+- A list of the page's parts, as links or buttons that jump there, goes in `meta` as `ui-rows ui-index`.
 
 ### Directory
 
 `Directory` is a searchable list: a bar with a `SearchField`, one or two `Choices` and a `RecordsViewSwitch`, then a count, then the results.
 
 - The bar sticks under the header while its results are on screen.
-  Below 1200px it has two lines, and only the filters stay; the search line comes back when it has the focus.
-- On phones the filters are one line that scrolls sideways and fades at the edge.
+  Below 1200px it has more than one line, and the search line leaves first; it comes back when it has the focus.
+  Below 720px one row of filters stays, so the first of two leaves with the search line.
+- `--under-bar` on the `Directory` is where the bar ends, measured as it wraps, for whatever sticks among the results.
+  Never write that height down anywhere else.
+- On phones the filters are one line that scrolls sideways and fades at the edge, without icons, so a choice is cut there and shows that more follow.
+- The count is in sentence case with "Showing" first, and a hairline follows it.
+- With no results, `EmptyState` offers one full-size button, "Reset filters".
 - A change of filter or search returns to the start of the results.
 
 ### Records
@@ -346,6 +360,16 @@ A title and an intro are enough; a hairline runs under the title and the intro s
 - `shape` is the box the pictures share: `figure` (16:9), `photo` (3:2) or `portrait` (square).
 - `href` makes the title a link that covers the record; links inside it still work.
 - `RecordBones` holds their place while they load, and `EmptyState` says that there are none.
+- Actions stand at the top of a row.
+  In portrait rows they are up to three quiet icons at the right edge, in a column of fixed width, so the words start on one line in every row.
+- The publications on a research group page are the short form: no abstract and no DOI, which the directory has.
+
+`RecordGroup` puts records under the name of their year or career stage, with the count on a line of its own in caption size.
+The name stays in view beside its records while they scroll past.
+
+- `layout="column"` puts a short name, such as a year, in the empty first column of the rows.
+- `layout="beside"` puts a longer name in the name column of a `Ledger`, for rows or a grid.
+- `layout="line"` is one line for a group that is not on the page, with the button that shows it.
 
 ### Prose
 
@@ -356,11 +380,21 @@ Neither has quotation marks, a colored bar or a dash before the name.
 ### Tabs
 
 `TabSet` is a row of names on a hairline with a maize edge under the active one; arrow keys, Home and End move between them.
-`components/ui/Tabs.tsx` is the old white one, kept until `/culture` and `/teaching` are rebuilt.
+`GroupTabs` (`components/research/GroupNav.tsx`) looks alike but holds links between the four group pages, so it is a `<nav>`.
+
+### Wheel
+
+`Wheel` sets names 24 degrees apart on the rim of a wheel, with a maize arc that marks the chosen one.
+The page gives `--rim`, `--index`, `--name` and a height, and decides what each name is: a tab on the home page, a link on the culture page.
 
 ### Small parts
 
-`Tags` (keywords, never pressable), `Facts` and `Fact` (label and value rows), `More` (text that opens in place), `Pagination`, `IconButton`, `IconLink` and `BackLink`.
+- `Tags` are keywords and can never be pressed.
+- `Facts` and `Fact` are label and value rows.
+- `More` is text that opens in place; `Disclosure` is its label alone, in a row of buttons, for text that opens under the whole row.
+- `IconButton` and `IconLink` are 48px with a border, 44px when `small`, and 44px without a border when `quiet`, for a list where a bordered one on every record would shout.
+- `BackLink` and `Pagination` lead back and onward.
+- Every one that repeats in a list takes `about`, which finishes its name for screen readers.
 
 ### Dialog
 
@@ -371,10 +405,20 @@ The main button is last, and one that deletes stands apart on the left (`data-st
 
 ### Admin controls
 
-`AdminWrapper` adds one button, navy abyss with a maize icon, in three places: `header` beside a heading, `top-right` over a picture, and `inline`.
-In a `Record` it goes in the `admin` slot, without children.
-`AdminModal` puts a form in a `Dialog` with Save Changes, Cancel and a confirmed Delete.
-Until the forms are rebuilt from `Fields.tsx`, it lays them on a white sheet (`.ui-admin-sheet`).
+`AdminWrapper` adds one button, navy abyss with a maize icon.
+Its `position` says where:
+
+- `header`: always on a line of its own under the heading, so a heading of any length has room.
+- `top-right`: over a large picture.
+- `row`: after the words of a story, whose picture it then leaves alone.
+- `inline`: wherever it is put.
+
+In a `Record` it goes in the `admin` slot, without children, and the record decides where it stands, so that it never covers a face or a small picture.
+In a grid it is at the foot of the picture, and on a portrait only its pencil is left, in the corner.
+In rows it follows the words, or has the top corner of a large picture.
+
+`AdminModal` puts a form in a `Dialog`, on the same navy as the page, with Save Changes, Cancel and a confirmed Delete.
+The forms (`components/admin/forms/`) are built from `Fields.tsx`: a `FieldStack` of fields, a `FieldPair` where two belong side by side, and a `FieldGroup` with a heading where a form has parts.
 
 ### Buttons
 
@@ -394,7 +438,12 @@ Compact and square-shouldered.
 
 `TextLink` renders `.ui-link`: weight 560, at least 44px tall, underlined in navy line strong, with a maize arrow.
 On hover the underline turns maize and the arrow moves 4px.
+`small` sets it at 15px, for a link that belongs to a picture or a record.
 Links that leave the site get a diagonal arrow, open in a new tab, and say so to screen readers; `about` completes the name of repeated links such as "Read more".
+`file` does the same for a file of this site, such as a full-size figure.
+
+`TextButton` looks the same without an arrow, for something that happens on the page.
+`GlyphLink` is a quieter link that an icon or a group's glyph begins, in the type of the text around it.
 
 ### Rows
 
@@ -417,9 +466,10 @@ Logos are never recolored to match a section.
 
 ### Inputs
 
-- **Fields** (`Fields.tsx`): `TextField`, `SearchField`, `TextArea`, `SelectField`, `CheckboxField` and `FileField`.
+- **Fields** (`Fields.tsx`): `TextField`, `SearchField`, `TextArea`, `SelectField`, `CheckboxField`, `FileField` and `ImageField`.
   A 48px box with a navy line strong border, the label above it, and a hint below that an error replaces.
   On focus the border turns maize and doubles.
+- **Image field** (`ImageField`): a picture that is uploaded or given by its address, with the picture beside the address and buttons to upload and remove it.
 - **Name field** (`.join-name`): the join form's one large bare field with a bottom rule; it is not a pattern for other forms.
 - **Choices** (`Choices`, and `.join-open fieldset label`): 44px radio labels with a navy line strong border; the chosen one has a maize border on navy raised.
 - **View switch** (`ViewSwitch`): two or three joined buttons; a navy raised plate with a maize bottom edge slides under the active one.
@@ -441,9 +491,22 @@ Logos are never recolored to match a section.
   A still image (`HeroPoster`) is served first and stays if WebGL is missing.
 - **Research Focus** (`ResearchFocus.tsx`, `mechanisms.ts`): from 1080px wide and 620px tall, the section pins and scrolling steps through four groups; one set of cells rearranges into each schematic, and a maize line under each tab shows progress.
   Elsewhere the groups are a plain stack.
-- **Values wheel** (`ValuesWheel.tsx`): a vertical tab list on the rim of a wheel, with a maize arc marking the chosen name.
+- **Group schematics** (`components/research/schematics/`): the same drawings, one in the head of each group page and of Software and Datasets, with `SchematicCaption` under it.
+  `MechanismCanvas` reads its ground color from `--ground`, which `Section` and `PageHead` set, and its labels grow with its width.
+- **Values wheel** (`ValuesWheel.tsx`, `components/culture/ValuesNav.tsx`): a `Wheel` as a vertical tab list on the home page, and as the way to each value on the culture page.
 - **People** (`PeopleViews.tsx`): one person row used in two views, by status and as a tree; pointing at a person lights the path above them in maize.
 - **Globe** (`WhereGlobe.tsx`): places and connections, always paired with a full text list of the same places.
+- **Year chart** (`components/research/directory/YearChart.tsx`): the research directory as one cell per item, each showing its own figure, stacked by year.
+  A year is a filter, and a filter sinks its matches to the foot of the columns.
+- **Photo timeline** (`components/news/Timeline.tsx`): every story as a mark on one line of time; dragging along it goes through their pictures.
+- **Photo wall** (`components/gallery/`): photos in rows, each as wide as its shape asks for, and `PhotoViewer` with keys, swipes and the neighbours loaded ahead.
+
+One such device opens a page, it is made from the page's own content, and the same content is always there as text or as a list.
+
+### Back to top
+
+`Page` ends with `BackToTop` (`components/site/`), a tab on the right edge with the lab's atom.
+It appears after 300px, and where the margin is too narrow for it, only while the visitor scrolls up.
 
 ### Loading
 

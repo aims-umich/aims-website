@@ -18,13 +18,18 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 
 ## Layout
 
-- `app/` - App Router routes: `research/` (`computing`, `controls`, `reactors`, `software-datasets`), `members/[slug]`, `news/[slug]`, `gallery/` (with `ui/`), `culture/`, `teaching/`, and `auth/` (`callback`, `auth-code-error`).
-- `components/` - React components: `site/` (header, footer, logo, shared by every page), `ui/` (the shared kit every page is built from, styled by `ui/ui.css`, shown in full at `/kit`), `home/` (the home page sections, each with its own stylesheet), `admin/`, `research/`, and `ui/`.
+- `app/` - App Router routes: `research/` (`computing`, `controls`, `reactors`, `software-datasets`), `members/[slug]`, `news/[slug]`, `gallery/`, `culture/`, `teaching/`, `kit/` (every part of the shared kit, not indexed), `media/` (stored images), and `auth/` (`callback`, `auth-code-error`).
+- `components/` - React components:
+  - `ui/` - the shared kit every page is built from, styled by `ui/ui.css` and shown in full at `/kit`.
+  - `site/` - the header, footer, logo, group glyphs and back-to-top tab, which every page has.
+  - `home/` - the home page and nothing else.
+    What another page needs too lives in that page's folder.
+  - `research/` (`directory/`, `group/`, `software/`, `schematics/`), `members/`, `news/`, `culture/`, `teaching/`, `gallery/` - one folder per page, each with its own stylesheets.
+  - `admin/` - the edit buttons, their dialog and the forms.
 - `data/` - typed content sources: `members.ts`, `news.ts`, `research.ts`, `software-datasets.ts`.
-- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `seo.ts`, `utils.ts`.
+- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `images/` (`media.ts`, `optimize.ts`), `seo.ts`.
 - `proxy.ts` - Supabase session refresh on each request (Next 16's name for `middleware.ts`).
 - `app/globals.css` - Tailwind 4 theme and config; there is no `tailwind.config.ts`.
-- `app/hero.mjs` - registers the HeroUI 2 theme with Tailwind.
 
 ## Setup and run
 
@@ -46,7 +51,7 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 - Site content lives in `data/*.ts`, not hardcoded in components.
 - The service-role key is server-only. Never import it into client components or expose it to the browser.
 - Next.js docs for the installed version are in `node_modules/next/dist/docs/`; check them before using an API from memory.
-- Held back on purpose: `eslint` 9 and `typescript` 6 (limits of `eslint-config-next`), `@types/node` 24 (match the deployed Node version), and `@heroui/react` 2 (version 3 is a rewrite; decide during the UI redesign).
+- Held back on purpose: `eslint` 9 and `typescript` 6 (limits of `eslint-config-next`), and `@types/node` 24 (match the deployed Node version).
 - If `package.json` or `package-lock.json` is missing from the working tree, restore them with `git checkout -- package.json package-lock.json` before installing. They are tracked in git.
 
 ## Inherited guidelines
