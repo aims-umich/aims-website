@@ -343,6 +343,7 @@ Loading layouts keep the size of the finished ones so nothing moves when content
 
 - **Do** build new pages from `Section`, `SectionHead`, `Ledger`, `TextLink`, `ButtonLink` and `Frame` before writing new classes.
 - **Do** keep every existing image when a page is rebuilt.
+  Its treatment is free: re-encode, resize, crop, frame or tint it to fit the design.
 - **Do** show photos of people in true color at all times.
 - **Do** tint stock art and diagrams at rest, and show their true color on hover or focus.
 - **Do** show logos, and figures whose colors are data, untinted on a light plate, or on their own dark ground when the file was made on one.

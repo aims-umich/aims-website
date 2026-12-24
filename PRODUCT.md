@@ -37,8 +37,10 @@ It runs physics simulations of complex systems such as nuclear reactors, trains 
 
 - Home page copy was decided by the PI and stays verbatim.
   New text is limited to short functional labels: navigation labels, button text, filter names, stat labels, image captions.
-- Every existing home page image stays, including the two stock Research Focus images.
+- Every existing image stays in use, including the two stock Research Focus images.
+  The pictures themselves are kept, but their treatment is free: they may be re-encoded, resized, cropped, framed, tinted or re-lit to fit the design (owner, 2026-12-24).
   Additional imagery, including 3D elements, may be added.
+- The same copy rule applies to the inner pages (Culture, News, Research, Members, Teaching, Gallery): existing headings and paragraphs stay word for word, while their order, grouping and presentation are free (owner, 2026-12-24).
 - Every existing home page section stays present; presentation may change.
 - The admin edit controls on News, Recent Research, Where We Come From, and Gallery must keep working.
 - Stored images are linked as `/media/<path>` and never by Supabase URL (see `AGENTS.md`).
