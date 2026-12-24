@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { GroupGlyph } from "@/components/site/Glyphs";
 import { research } from "./content";
 import MechanismCanvas from "./MechanismCanvas";
-import { Frame, Section, SectionHead, TextLink } from "./ui";
+import { Frame, Section, SectionHead, TextLink } from "@/components/ui/primitives";
 
 const groups = research.groups;
 const TINT = { data: false, art: true, diagram: "light" } as const;

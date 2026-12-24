@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { affiliations } from "./content";
-import { Ledger, Section } from "./ui";
+import { Ledger, Section } from "@/components/ui/primitives";
 
 export default function Affiliations() {
   return (

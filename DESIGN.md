@@ -11,6 +11,7 @@ colors:
   navy-soft: "#c3d7ec"
   maize: "#ffcb05"
   maize-bright: "#ffd94a"
+  alert: "#ffab9b"
   white: "#ffffff"
 typography:
   display:
@@ -48,6 +49,25 @@ typography:
     lineHeight: 1.12
     letterSpacing: "-0.018em"
     fontVariation: "'wdth' 112"
+  display-long:
+    fontFamily: "Mona Sans, sans-serif"
+    fontSize: "clamp(2.1rem, 3.95vw, 4.3rem)"
+    fontWeight: 560
+    lineHeight: 1.05
+    letterSpacing: "-0.028em"
+    fontVariation: "'wdth' 112"
+  row-title:
+    fontFamily: "Mona Sans, sans-serif"
+    fontSize: "clamp(1.1rem, 1.55vw, 1.4rem)"
+    fontWeight: 560
+    lineHeight: 1.25
+    letterSpacing: "-0.012em"
+    fontVariation: "'wdth' 106"
+  prose:
+    fontFamily: "Mona Sans, sans-serif"
+    fontSize: "clamp(1.06rem, 1.25vw, 1.19rem)"
+    fontWeight: 400
+    lineHeight: 1.62
   lead:
     fontFamily: "Mona Sans, sans-serif"
     fontSize: "clamp(1.2rem, 1.75vw, 1.65rem)"
@@ -104,6 +124,22 @@ components:
     height: "50px"
   button-primary-hover:
     backgroundColor: "{colors.maize-bright}"
+  button-danger:
+    textColor: "{colors.alert}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    height: "50px"
+  button-danger-confirm:
+    backgroundColor: "{colors.alert}"
+    textColor: "{colors.navy}"
+  field:
+    backgroundColor: "rgb(0 21 43 / 0.55)"
+    textColor: "{colors.white}"
+    rounded: "{rounded.control}"
+    padding: "10px 14px"
+    height: "48px"
+  plate:
+    backgroundColor: "{colors.white}"
   view-switch-active:
     backgroundColor: "{colors.navy-raised}"
     textColor: "{colors.white}"
@@ -129,7 +165,8 @@ components:
 The page is a dark Michigan navy field where the lab's own subject matter is the picture: a reactor core the visitor can operate, schematics of real methods, a globe of where members come from, and photos of the people.
 Everything around those pictures stays quiet: white and blue-tinted text, one-pixel rules, square-edged pictures, and very little maize.
 
-The home page (`app/page.tsx`) and the site header and footer (`components/site/`) are built this way.
+The home page (`app/page.tsx`), the site header and footer (`components/site/`), the 404 page and the failed sign-in page are built this way.
+What they share is one kit in `components/ui/`, and `/kit` shows every part of it in every state.
 The inner pages (`/culture`, `/news`, `/research`, `/members`, `/teaching`, `/gallery`) still use the old white design and are to be rebuilt on this system.
 
 It refuses the pale lab template of centered headings on white.
@@ -155,7 +192,7 @@ The tokens are in the `@theme static` block of `app/globals.css`, so each exists
 
 ### Neutral
 
-- **Navy Abyss** (`navy-abyss`, #00152b): header, footer, hero, gallery viewer, and the ground behind the page.
+- **Navy Abyss** (`navy-abyss`, #00152b): header, footer, hero, page heads, gallery viewer, and the ground behind the page.
 - **Navy Deep** (`navy-deep`, #001a35): the darker of the two section grounds (`ground="deep"`), and the backing of photos still loading.
 - **Navy** (`navy`, #00274c): Michigan blue, the default section ground, and the text color on maize.
 - **Navy Raised** (`navy-raised`, #0a3a6c): the selected plate in a switch or chip, hover on the lab app links, and loading placeholders.
@@ -164,13 +201,17 @@ The tokens are in the `@theme static` block of `app/globals.css`, so each exists
 - **Navy Soft** (`navy-soft`, #c3d7ec): paragraphs, captions, and inactive navigation (at least 10:1 on all three grounds).
 - **White** (`white`, #ffffff): headings, names, and active text.
 
+### Feedback
+
+- **Alert** (`alert`, #ffab9b): the border and text of a field with an error, and buttons that delete.
+  Nothing else uses it.
+
 ### Data and picture colors
 
 - Relative power uses one ramp from dark blue to white: `RAMP`, `ramp(v)` and `rampGradient` in `components/home/core-model.ts` (rgb(9 48 92), rgb(14 84 158), rgb(47 134 219), rgb(150 203 250), white).
   The hero, its legend, and the schematics share it.
 - The picture tint is #cfe1f5, or #eaf3fd for diagrams on white, multiplied over the image by `Frame`.
-- Light sheets for artwork are white (`.sponsors-wall`, `.paper-plate`).
-  A general `Plate` wrapper (`.ui-plate`, #f4f8fc) is defined in `components/home/ui.tsx`, but no section uses it yet.
+- Light sheets for artwork are true white (`Plate`, `.sponsors-wall`, `.paper-plate`), so a figure drawn on white melts into its sheet.
 
 ### Named Rules
 
@@ -178,7 +219,7 @@ The tokens are in the `@theme static` block of `app/globals.css`, so each exists
 The other standing uses are the focus ring, text selection, hover and progress highlights (link underlines, portrait borders, the lit path in the people tree, the line under the Research Focus tabs), small arrows and icons, the slider thumb, the skip link, the video play key, and the open place and prompt in the join form.
 It is never a section ground, a heading color, or decoration.
 
-**The Alternating Grounds Rule.** Consecutive sections switch between `ground="navy"` and `ground="deep"`; navy abyss is kept for the hero, the header and the footer.
+**The Alternating Grounds Rule.** Consecutive sections switch between `ground="navy"` and `ground="deep"`; navy abyss is kept for the hero, the page head, the header and the footer.
 
 ## Typography
 
@@ -192,12 +233,15 @@ Headings are set slightly wide (`font-stretch` 112% to 114%) with tight tracking
 
 - **Display** (`.ui-display`, 560, 0.98): the page title, once per page, at most 11.2em wide.
   It takes the `display` size from 1080px, and from 720px in landscape; below that it takes `display-stacked`.
+  A title that is a sentence, such as a news headline, takes `data-long` (`display-long`, at most 21em); on that page an h2 is `.ui-title` or smaller.
 - **Heading** (`.ui-heading`, 560, 1.02): a section's h2 when it spans the page or heads a `SectionHead`, at most 17em wide.
 - **Title** (`.ui-title`, 560, 1.04): a section's h2 in the narrow name column of a `Ledger`, and large h3s such as research group names and course codes.
 - **Subheading** (`.ui-subheading`, 560, 1.12): h3 for a story, paper, or list.
+- **Row title** (`.ui-row-title`, 560, 1.25): the name of one record in a list of many.
 - **Lead** (`.ui-lead`, 400, 1.42): the opening statement of a section, in navy soft, at most 34em wide.
 - **Body** (`.ui-body`, 400, 1.5): section intros and descriptions, in navy soft, at most 36em wide.
-- **Base** (`.ui-section`, 17px, 1.55): the default for everything inside a section.
+- **Prose** (`.ui-prose`, 400, 1.62): long text, at most 30em wide, which keeps every line under 75 characters.
+- **Base** (`.ui-page`, 17px, 1.55): the default for everything on a navy page.
 - **Label** (`.ui-label`, 15px, 560): a section name in the name column, or the name under a photo.
 - **Caption** (`.ui-caption`, 14px, 1.45): schematic captions, hints and counts.
 
@@ -207,13 +251,13 @@ Numbers that change or line up use `font-variant-numeric: tabular-nums`.
 
 **The Title Is Largest Rule.** No h2 is larger than `.ui-display` at any width: use `.ui-heading` across the page and `.ui-title` in the name column, and add no other h2 size.
 
-**The Lab's Own Words Rule.** Headings and paragraphs on the home page are the principal investigator's wording and stay verbatim; only short functional labels (buttons, alt text, captions, filter names) may be added.
+**The Lab's Own Words Rule.** Headings and paragraphs on every page are the principal investigator's wording and stay verbatim; only short functional labels (buttons, alt text, captions, filter names) may be added.
 
 ## Layout
 
-Sections are full-width bands (`Section` in `components/home/ui.tsx`), and `.ui-wrap` gives their content the page gutter.
+Sections are full-width bands (`Section` in `components/ui/primitives.tsx`), and `.ui-wrap` gives their content the page gutter.
 The gutter (`--site-gutter`) grows with the window and caps content at 1760px.
-Most sections use `padding-block: clamp(64px, 8vw, 120px)`; the compact Affiliations band uses `clamp(48px, 5vw, 80px)`.
+Most sections use `padding-block: clamp(64px, 8vw, 120px)`, which `pad` on `Section` sets; the compact Affiliations band uses `clamp(48px, 5vw, 80px)`.
 
 Two grids start the content of every section head:
 
@@ -232,13 +276,14 @@ The header switches from the menu button to the full navigation at 1080px.
 
 ### Starting a new page
 
-- The primitives live in `components/home/ui.tsx` and `components/home/home.css`, and today only `app/page.tsx` imports that stylesheet.
-  A new navy page imports `@/components/home/home.css` itself.
-- Give the page's `<main>` the class `home`.
-  It clears the fixed 72px header (`--site-bar`), sets the abyss ground behind the page, and removes the margin above the footer.
-- Put everything inside `Section`.
-  The navy text color, font, focus ring and selection color are set on `.ui-section`, not on the page.
-- These stylesheets are not in a cascade layer, so they win over Tailwind utilities that set the same property on the same element.
+- Wrap the page in `Page` (`components/ui/primitives.tsx`), which renders `<main class="ui-page">`.
+  It clears the fixed 72px header (`--site-bar`), sets the abyss ground, the navy text color, the font, the focus ring and the selection color, and removes the margin above the footer.
+- Open with `PageHead`, then put everything else inside `Section`, or `Directory` inside a `Section` without `pad`.
+- `components/ui/ui.css` is loaded once by `app/layout.tsx`, before every page's own stylesheet.
+  Never import it again, and add to it only what more than one page needs.
+- A page's own classes go in a stylesheet beside the page or its components, under a prefix of their own, and are not in a cascade layer, so they win over Tailwind utilities that set the same property on the same element.
+- A stylesheet of one page never restyles a `ui-` part to make it look different there.
+  If a part does not fit, change the part.
 - Use the navy tokens, not the older `blue-michigan` and `yellow-maize` utilities or the shadcn variables, which belong to the white pages.
 
 ## Elevation & Depth
@@ -248,7 +293,8 @@ Depth is tonal: abyss, deep, navy, raised, each one step lighter.
 
 ### Shadow Vocabulary
 
-- **Submenu** (`box-shadow: 0 24px 48px -12px rgb(0 8 18 / 0.7)`): the Research menu in the header, the only surface that floats over content.
+- **Submenu** (`box-shadow: 0 24px 48px -12px rgb(0 8 18 / 0.7)`): the Research menu in the header, the only surface that casts a shadow.
+  A dialog is set off by its backdrop (rgb(0 8 18 / 0.76)) and a navy line strong border instead.
 - **Active edge** (`box-shadow: inset 0 -2px 0 var(--color-maize)`): the maize line under the current header link and the active view in a switch.
   It is a mark, not depth.
 
@@ -270,13 +316,76 @@ Icons are Lucide outlines (stroke mostly 1.5 to 2) or the lab's own 24px marks i
 
 ## Components
 
+Everything named here without a path is in `components/ui/`, and `/kit` shows it.
+The home page's own parts are in `components/home/`.
+
+### Page head
+
+`PageHead` opens every inner page on navy abyss, with the title at the same height on all of them.
+A title and an intro are enough; a hairline runs under the title and the intro starts at the middle of the page.
+
+- `actions` go under the intro, and `meta` (`Facts`, a date) under the title on the left.
+- `visual` puts a `Frame` or `Plate` in the right half; `behind` runs a wide picture behind the words, or below them on phones.
+- `back` takes a `BackLink`, which sits in the space above the title and does not move it.
+- `long` is for a headline, and `admin` for the Add button.
+
+### Directory
+
+`Directory` is a searchable list: a bar with a `SearchField`, one or two `Choices` and a `RecordsViewSwitch`, then a count, then the results.
+
+- The bar sticks under the header while its results are on screen.
+  Below 1200px it has two lines, and only the filters stay; the search line comes back when it has the focus.
+- On phones the filters are one line that scrolls sideways and fades at the edge.
+- A change of filter or search returns to the start of the results.
+
+### Records
+
+`Records` and `Record` show publications, software, datasets, news and people with the same parts: `media`, `meta`, `title`, text, `actions`.
+
+- `view="rows"` sets them between hairlines on the columns of a `Ledger`; `view="grid"` stacks them, with the parts lined up across each row.
+- `shape` is the box the pictures share: `figure` (16:9), `photo` (3:2) or `portrait` (square).
+- `href` makes the title a link that covers the record; links inside it still work.
+- `RecordBones` holds their place while they load, and `EmptyState` says that there are none.
+
+### Prose
+
+`Prose` styles plain paragraphs, headings, lists and links, and splits stored text at blank lines.
+`PullQuote` sets the professor's words large between hairlines, and `Testimonial` puts a member's portrait and name beside their words.
+Neither has quotation marks, a colored bar or a dash before the name.
+
+### Tabs
+
+`TabSet` is a row of names on a hairline with a maize edge under the active one; arrow keys, Home and End move between them.
+`components/ui/Tabs.tsx` is the old white one, kept until `/culture` and `/teaching` are rebuilt.
+
+### Small parts
+
+`Tags` (keywords, never pressable), `Facts` and `Fact` (label and value rows), `More` (text that opens in place), `Pagination`, `IconButton`, `IconLink` and `BackLink`.
+
+### Dialog
+
+`Dialog` is a native `<dialog>` with a fixed title and foot and a body that scrolls between them; it fills a phone's screen unless it is `small`.
+Opening it focuses the title, and Escape, Close and a press outside close it.
+The main button is last, and one that deletes stands apart on the left (`data-start`).
+`DialogShell` is the same behavior without the layout, as in the gallery viewer.
+
+### Admin controls
+
+`AdminWrapper` adds one button, navy abyss with a maize icon, in three places: `header` beside a heading, `top-right` over a picture, and `inline`.
+In a `Record` it goes in the `admin` slot, without children.
+`AdminModal` puts a form in a `Dialog` with Save Changes, Cancel and a confirmed Delete.
+Until the forms are rebuilt from `Fields.tsx`, it lays them on a white sheet (`.ui-admin-sheet`).
+
 ### Buttons
 
 Compact and square-shouldered.
-`ButtonLink` renders `.ui-button`: at least 50px tall, 3px radius, 16px text at weight 580.
+`ButtonLink` goes somewhere and `Button` does something; both render `.ui-button`: at least 50px tall, 3px radius, 16px text at weight 580.
 
 - **Secondary** (default): translucent abyss with a navy line strong border; on hover the border turns white and the fill turns navy.
 - **Primary** (`primary`): maize with navy text; on hover maize bright.
+- **Danger** (`danger` on `Button`): alert border and text where a deletion is offered, filled with alert where it is confirmed.
+- **Small** (`small`): 44px, for the links of one record or beside other 44px controls.
+- **Busy or disabled:** transparent, navy line border, navy soft text.
 - **Focus:** 2px maize outline, offset 3px, as everywhere on navy.
 - **Active:** scales to 0.98.
 - **Not ready** (`aria-disabled`, in `JoinDraft`): transparent with a navy line border and navy soft text; pressing it moves focus to the missing field.
@@ -301,15 +410,19 @@ The news list, the affiliations, the paper record and the folding people groups 
 - Screens without hover always show true color.
 - Without `tint` the picture is shown as it is, as in the news photos.
 
-Artwork drawn for white paper sits on a light sheet, whole and untinted: sponsor logos on `.sponsors-wall` and the paper figure on `.paper-plate`.
+Artwork drawn for white paper sits on a white sheet, whole and untinted: `Plate` everywhere, and on the home page the sponsor logos on `.sponsors-wall` and the paper figure on `.paper-plate`.
+A logo that stands in for a photo, as in some news stories, takes `Plate` too, because a transparent file disappears on navy.
 Artwork made on a dark ground keeps that ground: the Reactors core map sits on black, and the department marks sit on a navy plate (`.home-affiliations-plate`) inside their deep section.
 Logos are never recolored to match a section.
 
 ### Inputs
 
-- **Text field** (`.join-name`): a bare 44px field with a bottom rule; on focus the rule turns maize and thickens.
-- **Choice chips** (`.join-open fieldset label`): 44px radio labels with a navy line strong border; the chosen one has a maize border on navy raised.
-- **View switch** (`.people-switch`): two joined buttons; a navy raised plate with a maize bottom edge slides under the active one.
+- **Fields** (`Fields.tsx`): `TextField`, `SearchField`, `TextArea`, `SelectField`, `CheckboxField` and `FileField`.
+  A 48px box with a navy line strong border, the label above it, and a hint below that an error replaces.
+  On focus the border turns maize and doubles.
+- **Name field** (`.join-name`): the join form's one large bare field with a bottom rule; it is not a pattern for other forms.
+- **Choices** (`Choices`, and `.join-open fieldset label`): 44px radio labels with a navy line strong border; the chosen one has a maize border on navy raised.
+- **View switch** (`ViewSwitch`): two or three joined buttons; a navy raised plate with a maize bottom edge slides under the active one.
 - **Slider** (`.home-drum`): a ruled track with a narrow maize thumb and a small dial that shows the drum turning.
 
 ### Navigation
@@ -341,7 +454,8 @@ Loading layouts keep the size of the finished ones so nothing moves when content
 
 ### Do:
 
-- **Do** build new pages from `Section`, `SectionHead`, `Ledger`, `TextLink`, `ButtonLink` and `Frame` before writing new classes.
+- **Do** build new pages from the kit in `components/ui/` before writing new classes, and look at `/kit` first.
+- **Do** add a part or a state to `/kit` when you add it to the kit.
 - **Do** keep every existing image when a page is rebuilt.
   Its treatment is free: re-encode, resize, crop, frame or tint it to fit the design.
 - **Do** show photos of people in true color at all times.

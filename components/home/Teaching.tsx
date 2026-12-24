@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Section, TextLink } from "./ui";
+import { Section, TextLink } from "@/components/ui/primitives";
 import "./teaching.css";
 
 const courses = [

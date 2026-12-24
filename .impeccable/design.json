@@ -139,6 +139,21 @@
           "#fbefc5"
         ]
       },
+      "alert": {
+        "role": "error",
+        "displayName": "Alert",
+        "canonical": "#ffab9b",
+        "tonalRamp": [
+          "#1e0000",
+          "#4a0400",
+          "#6e281d",
+          "#944a3e",
+          "#bc6e5f",
+          "#e49383",
+          "#ffbbae",
+          "#ffe8e4"
+        ]
+      },
       "white": {
         "role": "neutral-text",
         "displayName": "White",
@@ -164,6 +179,10 @@
         "displayName": "Display Stacked",
         "purpose": "The page title on narrow and portrait screens."
       },
+      "display-long": {
+        "displayName": "Display Long",
+        "purpose": "A page title that is a sentence, such as a news headline."
+      },
       "heading": {
         "displayName": "Heading",
         "purpose": "A section's h2 across the page or in a SectionHead."
@@ -176,6 +195,14 @@
         "displayName": "Subheading",
         "purpose": "h3 for a story, paper, or list."
       },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "The name of one record in a list of many."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Long text, at most 30em wide."
+      },
       "lead": {
         "displayName": "Lead",
         "purpose": "Opening statement of a section."
@@ -186,7 +213,7 @@
       },
       "base": {
         "displayName": "Base",
-        "purpose": "Default text inside a section."
+        "purpose": "Default text on a navy page."
       },
       "button": {
         "displayName": "Button",
@@ -289,7 +316,7 @@
       "name": "View Switch",
       "kind": "custom",
       "refersTo": "view-switch-active",
-      "description": "Two views of the same content (.people-switch).",
+      "description": "Two or three views of the same content (ViewSwitch).",
       "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Arrange people\"><button class=\"ds-switch-item\" aria-pressed=\"true\">View By Status</button><button class=\"ds-switch-item\" aria-pressed=\"false\">View By Group</button></div>",
       "css": ".ds-switch { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-navy-line-strong); border-radius: 3px; } .ds-switch-item { min-height: 48px; padding: 0 22px; border: 0; background: transparent; color: var(--color-navy-soft); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 16px; font-weight: 560; white-space: nowrap; cursor: pointer; transition: color 160ms ease; } .ds-switch-item:hover, .ds-switch-item:active { color: var(--color-white); } .ds-switch-item[aria-pressed=true] { background: var(--color-navy-raised); color: var(--color-white); box-shadow: inset 0 -2px 0 var(--color-maize); } .ds-switch-item:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; }"
     },
@@ -297,16 +324,46 @@
       "name": "Choice Chip",
       "kind": "chip",
       "refersTo": "choice-chip",
-      "description": "Radio choice in the join form.",
+      "description": "Radio choice in a filter (Choices) and in the join form.",
       "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input class=\"ds-chip-input\" type=\"radio\" name=\"ds-status\" checked>PhD student</label><label class=\"ds-chip\"><input class=\"ds-chip-input\" type=\"radio\" name=\"ds-status\">MS student</label></div>",
       "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--color-navy-line-strong); border-radius: 3px; color: var(--color-white); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 15.5px; font-weight: 520; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; } .ds-chip-input { position: absolute; opacity: 0; pointer-events: none; } .ds-chip:hover, .ds-chip:active { border-color: var(--color-white); } .ds-chip:has(:checked) { border-color: var(--color-maize); background: var(--color-navy-raised); } .ds-chip:has(:focus-visible) { outline: 2px solid var(--color-maize); outline-offset: 3px; }"
     },
     {
-      "name": "Text Field",
+      "name": "Name Field",
       "kind": "input",
-      "description": "Bare field on a rule that turns maize on focus (.join-name).",
+      "description": "The join form's one large bare field, on a rule that turns maize on focus (.join-name).",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your name</span><input class=\"ds-field-input\" type=\"text\"></label>",
       "css": ".ds-field { display: grid; max-width: 420px; font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; } .ds-field-label { color: var(--color-navy-soft); font-size: 14px; line-height: 1.3; } .ds-field-input { width: 100%; height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--color-navy-line-strong); border-radius: 0; background: transparent; color: var(--color-white); caret-color: var(--color-maize); font: inherit; font-size: 22px; font-weight: 560; letter-spacing: -0.012em; } .ds-field-input:focus, .ds-field-input:focus-visible { outline: none; border-bottom-color: var(--color-maize); box-shadow: 0 1px 0 var(--color-maize); }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Offers a deletion; filled with alert where it is confirmed (Button danger).",
+      "html": "<button class=\"ds-btn-danger\">Delete</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 1px solid; border-radius: 3px; border-color: var(--color-alert); background: rgb(0 21 43 / 0.72); color: var(--color-alert); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 16px; font-weight: 580; line-height: 1.55; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-danger:hover { border-color: var(--color-white); background: var(--color-navy); } .ds-btn-danger:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; } .ds-btn-danger:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Label above, box, hint below that an error replaces (Fields.tsx).",
+      "html": "<label class=\"ds-form\"><span class=\"ds-form-label\">Title</span><input class=\"ds-form-input\" type=\"text\"><span class=\"ds-form-hint\">Shown in the list</span></label>",
+      "css": ".ds-form { display: grid; gap: 7px; max-width: 420px; font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; } .ds-form-label { color: var(--color-white); font-size: 15px; font-weight: 560; } .ds-form-input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--color-navy-line-strong); border-radius: 3px; background: rgb(0 21 43 / 0.55); color: var(--color-white); caret-color: var(--color-maize); font: inherit; font-size: 16.5px; } .ds-form-input:focus, .ds-form-input:focus-visible { border-color: var(--color-maize); outline: 1px solid var(--color-maize); outline-offset: 0; } .ds-form-hint { color: var(--color-navy-soft); font-size: 14px; }"
+    },
+    {
+      "name": "Record Row",
+      "kind": "custom",
+      "description": "One publication, dataset, story or person between hairlines (Records and Record).",
+      "html": "<article class=\"ds-record\"><span class=\"ds-record-meta\">2025</span><div><h3 class=\"ds-record-title\">A record in a list of many</h3><p class=\"ds-record-text\">Its authors or a short description.</p></div></article>",
+      "css": ".ds-record { display: grid; grid-template-columns: 88px 1fr; gap: 16px; padding-block: 20px; border-block: 1px solid var(--color-navy-line); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; } .ds-record-meta { color: var(--color-navy-soft); font-size: 15px; } .ds-record-title { margin: 0; color: var(--color-white); font-size: clamp(1.1rem, 1.55vw, 1.4rem); font-weight: 560; line-height: 1.25; letter-spacing: -0.012em; } .ds-record-text { margin: 6px 0 0; color: var(--color-navy-soft); font-size: 16px; line-height: 1.45; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "custom",
+      "description": "Names on a hairline with a maize edge under the active one (TabSet).",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Values</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Mentoring</button></div>",
+      "css": ".ds-tabs { display: flex; border-bottom: 1px solid var(--color-navy-line); } .ds-tab { min-height: 56px; padding: 0 clamp(14px, 1.7vw, 24px); border: 0; background: transparent; color: var(--color-navy-soft); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 17px; font-weight: 540; cursor: pointer; } .ds-tab:hover { color: var(--color-white); } .ds-tab[aria-selected=true] { color: var(--color-white); box-shadow: inset 0 -2px 0 var(--color-maize); } .ds-tab:focus-visible { outline: 2px solid var(--color-maize); outline-offset: -5px; }"
     },
     {
       "name": "Ruled Rows",
@@ -332,7 +389,7 @@
   ],
   "narrative": {
     "northStar": "Deep Navy Cinematic",
-    "overview": "The page is a dark Michigan navy field where the lab's own subject matter is the picture: a reactor core the visitor can operate, schematics of real methods, a globe of where members come from, and photos of the people.\nEverything around those pictures stays quiet: white and blue-tinted text, one-pixel rules, square-edged pictures, and very little maize.\n\nThe home page (`app/page.tsx`) and the site header and footer (`components/site/`) are built this way.\nThe inner pages (`/culture`, `/news`, `/research`, `/members`, `/teaching`, `/gallery`) still use the old white design and are to be rebuilt on this system.\n\nIt refuses the pale lab template of centered headings on white.",
+    "overview": "The page is a dark Michigan navy field where the lab's own subject matter is the picture: a reactor core the visitor can operate, schematics of real methods, a globe of where members come from, and photos of the people.\nEverything around those pictures stays quiet: white and blue-tinted text, one-pixel rules, square-edged pictures, and very little maize.\n\nThe home page (`app/page.tsx`), the site header and footer (`components/site/`), the 404 page and the failed sign-in page are built this way.\nWhat they share is one kit in `components/ui/`, and `/kit` shows every part of it in every state.\nThe inner pages (`/culture`, `/news`, `/research`, `/members`, `/teaching`, `/gallery`) still use the old white design and are to be rebuilt on this system.\n\nIt refuses the pale lab template of centered headings on white.",
     "keyCharacteristics": [
       "Full-width navy bands that alternate between two grounds, separated by hairlines.",
       "Left-aligned headings in one wide-set sans family, with the page title always the largest.",
@@ -349,7 +406,7 @@
       },
       {
         "name": "The Alternating Grounds Rule",
-        "body": "Consecutive sections switch between `ground=\"navy\"` and `ground=\"deep\"`; navy abyss is kept for the hero, the header and the footer.",
+        "body": "Consecutive sections switch between `ground=\"navy\"` and `ground=\"deep\"`; navy abyss is kept for the hero, the page head, the header and the footer.",
         "section": "colors"
       },
       {
@@ -359,12 +416,13 @@
       },
       {
         "name": "The Lab's Own Words Rule",
-        "body": "Headings and paragraphs on the home page are the principal investigator's wording and stay verbatim; only short functional labels (buttons, alt text, captions, filter names) may be added.",
+        "body": "Headings and paragraphs on every page are the principal investigator's wording and stay verbatim; only short functional labels (buttons, alt text, captions, filter names) may be added.",
         "section": "typography"
       }
     ],
     "dos": [
-      "Do build new pages from `Section`, `SectionHead`, `Ledger`, `TextLink`, `ButtonLink` and `Frame` before writing new classes.",
+      "Do build new pages from the kit in `components/ui/` before writing new classes, and look at `/kit` first.",
+      "Do add a part or a state to `/kit` when you add it to the kit.",
       "Do keep every existing image when a page is rebuilt.",
       "Do show photos of people in true color at all times.",
       "Do tint stock art and diagrams at rest, and show their true color on hover or focus.",

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 
 /** How long a jump keeps correcting itself while sections above are still loading. */
 const SETTLE_MS = 6000;
@@ -36,17 +36,13 @@ function follow(target: Element) {
 /** An in-page link that still lands on its section when content above it loads late. */
 export default function JumpLink({
   href,
-  className,
   children,
-}: {
-  href: `#${string}`;
-  className?: string;
-  children: ReactNode;
-}) {
+  ...props
+}: Omit<ComponentProps<"a">, "href" | "onClick"> & { href: `#${string}` }) {
   return (
     <a
+      {...props}
       href={href}
-      className={className}
       onClick={() => {
         const target = document.getElementById(href.slice(1));
         if (target) follow(target);

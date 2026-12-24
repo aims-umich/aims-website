@@ -13,19 +13,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px 32px;
-
-  /* The shared "Add" button is drawn for white ground. */
-  button {
-    flex: none;
-    border-color: var(--color-navy-line-strong);
-    background: var(--color-navy-deep);
-    color: var(--color-white);
-
-    &:hover {
-      background: var(--color-maize);
-      color: var(--color-navy);
-    }
-  }
 }
 
 .gallery-wall {
@@ -99,9 +86,7 @@
   margin: 0;
   padding: 12px var(--site-gutter) max(20px, env(safe-area-inset-bottom));
   overflow: hidden auto;
-  overscroll-behavior: contain;
   background: var(--color-navy-abyss);
-  color: var(--color-white);
 
   &[open] {
     display: grid;
@@ -112,10 +97,6 @@
   &::backdrop {
     background: var(--color-navy-abyss);
   }
-}
-
-html:has(.gallery-viewer[open]) {
-  overflow: hidden;
 }
 
 .gallery-viewer-close {
@@ -169,17 +150,6 @@ html:has(.gallery-viewer[open]) {
   font-size: 15px;
   font-variant-numeric: tabular-nums;
 
-  button {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--color-navy-line-strong);
-    border-radius: 3px;
-    color: var(--color-white);
-    transition: border-color var(--time-quick) ease;
-  }
-
   span {
     min-width: 4.4em;
     text-align: center;
@@ -197,19 +167,6 @@ html:has(.gallery-viewer[open]) {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-viewer {
-    transition:
-      opacity 200ms var(--ease-settle),
-      transform 240ms var(--ease-settle);
-
-    @starting-style {
-      opacity: 0;
-      transform: scale(0.985);
-    }
-  }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .gallery-open-mark {
     opacity: 0;
@@ -218,10 +175,6 @@ html:has(.gallery-viewer[open]) {
 
   .gallery-open:is(:hover, :focus-visible) .gallery-open-mark {
     opacity: 1;
-  }
-
-  .gallery-viewer-steps button:hover {
-    border-color: var(--color-white);
   }
 
   .gallery-viewer-close:hover {

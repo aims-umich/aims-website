@@ -548,6 +548,18 @@ html:has(.site-header[data-menu-open]) {
   }
 }
 
+/* Side by side, the two apps are as wide as the smallest phones allow. */
+@media (max-width: 359.98px) {
+  .site-footer-bar .site-apps a {
+    gap: 9px;
+    padding-inline: 10px;
+  }
+
+  .site-footer-bar .site-app-text {
+    white-space: normal;
+  }
+}
+
 @media (min-width: 720px) {
   .site-footer-facts {
     grid-template-columns: 1fr 1fr;

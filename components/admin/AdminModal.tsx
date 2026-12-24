@@ -1,16 +1,10 @@
 "use client";
 
-import React from "react";
-import {
-  Modal,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  Button,
-  useDisclosure,
-} from "@heroui/react";
+import React, { useRef, useState } from "react";
+import { UNSAFE_PortalProvider } from "@react-aria/overlays";
 import { Trash2 } from "lucide-react";
+import Dialog from "@/components/ui/Dialog";
+import { Button } from "@/components/ui/primitives";
 
 interface AdminModalProps {
   isOpen: boolean;
@@ -24,6 +18,7 @@ interface AdminModalProps {
   deleteConfirmMessage?: string;
 }
 
+/** The window around every admin form: save, cancel, and delete after a confirmation. */
 export default function AdminModal({
   isOpen,
   onClose,
@@ -35,136 +30,70 @@ export default function AdminModal({
   isDeleting = false,
   deleteConfirmMessage = "Are you sure you want to delete this item? This action cannot be undone.",
 }: AdminModalProps) {
-  const {
-    isOpen: isDeleteOpen,
-    onOpen: onDeleteOpen,
-    onClose: onDeleteClose,
-  } = useDisclosure();
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const handleDelete = () => {
-    if (onDelete) {
-      onDelete();
-      onDeleteClose();
-    }
+    onDelete?.();
+    setIsDeleteOpen(false);
   };
 
   return (
     <>
-      <Modal
-        isOpen={isOpen}
+      <Dialog
+        open={isOpen}
         onClose={onClose}
-        size="3xl"
-        scrollBehavior="inside"
-        backdrop="opaque"
-        classNames={{
-          backdrop: "bg-black/60",
-          base: "bg-white border border-gray-200 shadow-2xl max-h-[90vh]",
-          header: "border-b border-gray-100 bg-gray-50/50",
-          body: "bg-white py-6 min-h-[50vh]",
-          footer: "border-t border-gray-100 bg-gray-50/50",
-        }}
-        motionProps={{
-          variants: {
-            enter: {
-              y: 0,
-              opacity: 1,
-              transition: { duration: 0.2, ease: "easeOut" },
-            },
-            exit: {
-              y: -10,
-              opacity: 0,
-              transition: { duration: 0.15, ease: "easeIn" },
-            },
-          },
-        }}
+        title={title}
+        footer={
+          <>
+            {onDelete && (
+              <Button danger data-start busy={isDeleting} onClick={() => setIsDeleteOpen(true)}>
+                <Trash2 size={18} strokeWidth={1.75} aria-hidden />
+                {isDeleting ? "Deleting..." : "Delete"}
+              </Button>
+            )}
+            <Button onClick={onClose}>Cancel</Button>
+            <Button primary busy={isSaving} onClick={onSave}>
+              {isSaving ? "Saving..." : "Save Changes"}
+            </Button>
+          </>
+        }
       >
-        <ModalContent>
-          {(onCloseModal) => (
-            <>
-              <ModalHeader className="flex items-center justify-between px-6 py-4">
-                <h2 className="text-xl font-bold text-blue-michigan">
-                  {title}
-                </h2>
-              </ModalHeader>
-              <ModalBody className="px-6 overflow-y-auto">
-                <div className="space-y-6">{children}</div>
-              </ModalBody>
-              <ModalFooter className="px-6 py-4 gap-3">
-                <div className="flex items-center justify-between w-full">
-                  {onDelete ? (
-                    <Button
-                      color="danger"
-                      variant="flat"
-                      onPress={onDeleteOpen}
-                      className="font-medium text-red-600 hover:text-red-700 hover:bg-red-50"
-                      startContent={<Trash2 size={16} />}
-                    >
-                      Delete
-                    </Button>
-                  ) : (
-                    <div />
-                  )}
-                  <div className="flex gap-3 ml-auto">
-                    <Button
-                      variant="flat"
-                      onPress={onCloseModal}
-                      className="font-medium text-gray-600 hover:text-gray-800"
-                    >
-                      Cancel
-                    </Button>
-                    <Button
-                      className="bg-blue-michigan text-yellow-maize font-bold px-6 hover:bg-blue-michigan/90 transition-colors"
-                      onPress={onSave}
-                      isLoading={isSaving}
-                    >
-                      {isSaving ? "Saving..." : "Save Changes"}
-                    </Button>
-                  </div>
-                </div>
-              </ModalFooter>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
+        <HeroUiSheet>{children}</HeroUiSheet>
+      </Dialog>
 
-      {/* Delete Confirmation Modal */}
-      <Modal 
-        isOpen={isDeleteOpen} 
-        onClose={onDeleteClose} 
-        size="md"
-        backdrop="blur"
-        classNames={{
-          wrapper: "z-100",
-          backdrop: "z-90"
-        }}
+      <Dialog
+        open={isOpen && isDeleteOpen}
+        onClose={() => setIsDeleteOpen(false)}
+        title="Confirm Delete"
+        size="small"
+        footer={
+          <>
+            <Button onClick={() => setIsDeleteOpen(false)}>Cancel</Button>
+            <Button danger primary busy={isDeleting} onClick={handleDelete}>
+              {isDeleting ? "Deleting..." : "Delete"}
+            </Button>
+          </>
+        }
       >
-        <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalHeader className="flex flex-col gap-1">
-                <h2 className="text-xl font-bold text-red-600">
-                  Confirm Delete
-                </h2>
-              </ModalHeader>
-              <ModalBody>
-                <p className="text-gray-700">{deleteConfirmMessage}</p>
-              </ModalBody>
-              <ModalFooter>
-                <Button variant="flat" onPress={onClose}>
-                  Cancel
-                </Button>
-                <Button
-                  color="danger"
-                  onPress={handleDelete}
-                  isLoading={isDeleting}
-                >
-                  {isDeleting ? "Deleting..." : "Delete"}
-                </Button>
-              </ModalFooter>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
+        <p>{deleteConfirmMessage}</p>
+      </Dialog>
     </>
+  );
+}
+
+/**
+ * Temporary, until the forms are rebuilt on components/ui/Fields.tsx: then replace
+ * it with its children and delete `.ui-admin-sheet`. The HeroUI forms are drawn for
+ * white, and their menus must open inside the dialog, since the page behind a modal
+ * dialog cannot be pressed.
+ */
+function HeroUiSheet({ children }: { children: React.ReactNode }) {
+  const sheet = useRef<HTMLDivElement>(null);
+  return (
+    <UNSAFE_PortalProvider getContainer={() => sheet.current?.closest("dialog") ?? null}>
+      <div ref={sheet} className="ui-admin-sheet">
+        {children}
+      </div>
+    </UNSAFE_PortalProvider>
   );
 }

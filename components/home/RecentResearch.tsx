@@ -12,8 +12,9 @@ import {
   getHomepageRecentResearch,
   upsertHomepageRecentResearch,
 } from "@/lib/supabase/actions/homepage";
-import Bone from "./Bone";
-import { ButtonLink, Section, SectionHead } from "./ui";
+import Bone from "@/components/ui/Bone";
+import { Fact, Facts } from "@/components/ui/parts";
+import { ButtonLink, Section, SectionHead } from "@/components/ui/primitives";
 import "./recent-research.css";
 
 type Paper = {
@@ -75,7 +76,6 @@ export default function RecentResearch() {
   return (
     <Section labelledBy="recent-research-title" className="paper" aria-busy={isLoading}>
       <SectionHead
-        className="paper-head"
         heading={
           <AdminWrapper onEdit={handleEdit} label="Edit" position="header">
             <h2 id="recent-research-title" className="ui-heading">
@@ -135,7 +135,7 @@ function Record({ paper }: { paper: Paper }) {
         )}
         <div className="paper-record">
           <h3 className="ui-subheading">{paper.title}</h3>
-          <dl>
+          <Facts>
             <Fact name="Authors">{authors || "AIMS Lab"}</Fact>
             <Fact name="Journal">{paper.journal}</Fact>
             <Fact name="Year">{paper.year}</Fact>
@@ -160,7 +160,7 @@ function Record({ paper }: { paper: Paper }) {
                 </span>
               )}
             </Fact>
-          </dl>
+          </Facts>
           {paper.pdf_url && (
             <a
               href={paper.pdf_url}
@@ -177,16 +177,6 @@ function Record({ paper }: { paper: Paper }) {
       </div>
       {paper.abstract && <Abstract text={paper.abstract} />}
     </article>
-  );
-}
-
-function Fact({ name, children }: { name: string; children: React.ReactNode }) {
-  if (!children) return null;
-  return (
-    <div>
-      <dt>{name}</dt>
-      <dd>{children}</dd>
-    </div>
   );
 }
 

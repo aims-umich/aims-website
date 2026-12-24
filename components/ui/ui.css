@@ -1,0 +1,2119 @@
+/*
+  The shared kit. Loaded once, by the root layout, before any page's own styles, so
+  a page may adjust a kit class from its own stylesheet at equal weight.
+
+  The old white pages load this file too, so every rule stays under a "ui-" class.
+  The components that wrap these classes are in this folder; /kit shows them all.
+  Colors and easing come from the tokens in app/globals.css.
+*/
+
+/* ==================================================================== Page */
+
+/* Only the ground behind the page; it shows when scrolling past either end. */
+html:has(.ui-page) {
+  background: var(--color-navy-abyss);
+  scrollbar-color: #2c5c90 var(--color-navy-abyss);
+
+  body {
+    background: var(--color-navy-abyss);
+  }
+
+  .site-footer {
+    margin-top: 0;
+  }
+}
+
+.ui-page {
+  padding-top: var(--site-bar);
+  overflow-x: clip;
+}
+
+/* A dialog may open from a page that is still white, so it brings these along. */
+.ui-page,
+.ui-dialog {
+  color: var(--color-white);
+  color-scheme: dark;
+  font-family: var(--font-mona), sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+
+  ::selection {
+    background: var(--color-maize);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-maize);
+    outline-offset: 3px;
+  }
+}
+
+/* ================================================================ Sections */
+
+/* --ground lets a part that must hide what scrolls behind it match its section. */
+.ui-section {
+  --ground: var(--color-navy);
+  position: relative;
+  background: var(--ground);
+  scroll-margin-top: var(--site-bar);
+
+  &[data-ground="deep"] {
+    --ground: var(--color-navy-deep);
+  }
+
+  &[data-pad] {
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+}
+
+/* Hairline between two navy bands. */
+:is(.ui-section, .ui-page-head) + .ui-section {
+  border-top: 1px solid var(--color-navy-line);
+}
+
+.ui-wrap {
+  width: 100%;
+  padding-inline: var(--site-gutter);
+}
+
+.ui-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+/*
+  The two grids of a section head. Its second column starts either beside the
+  narrow name column (ui-ledger) or at the middle of the page (ui-halves).
+  Content under a head that keeps its start takes ui-halves too; the stacked gap
+  is weak, so a section may set its own.
+*/
+:where(.ui-halves) {
+  display: grid;
+  row-gap: 24px;
+}
+
+/* Words beside a heading share its first line. */
+.ui-head {
+  align-items: first baseline;
+}
+
+/*
+  Type, largest to smallest. ui-display is the page title. A section's h2 is
+  ui-heading across the page, or ui-title in the narrow name column; both stay
+  smaller than ui-display at every width.
+*/
+.ui-display,
+.ui-heading,
+.ui-title,
+.ui-subheading {
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.ui-display {
+  max-width: 11.2em;
+  font-size: clamp(2.3rem, 10.4vw, 3.6rem);
+  font-stretch: 114%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.ui-heading {
+  max-width: 17em;
+  font-size: clamp(2.05rem, 4.7vw, 4.5rem);
+}
+
+.ui-title {
+  font-size: clamp(2rem, 3.7vw, 3.6rem);
+  line-height: 1.04;
+}
+
+.ui-subheading {
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+}
+
+/* The name of one record in a list of many. */
+.ui-row-title {
+  font-size: clamp(1.1rem, 1.55vw, 1.4rem);
+  font-stretch: 106%;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.ui-lead {
+  max-width: 34em;
+  color: var(--color-navy-soft);
+  font-size: clamp(1.2rem, 1.75vw, 1.65rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.ui-body {
+  max-width: 36em;
+  color: var(--color-navy-soft);
+  font-size: clamp(1.06rem, 1.3vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ui-label {
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  font-weight: 560;
+}
+
+.ui-caption {
+  color: var(--color-navy-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Rows of links or facts, separated by hairlines. */
+.ui-rows > li {
+  border-top: 1px solid var(--color-navy-line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-navy-line);
+  }
+}
+
+/* A whole row as one link, with an arrow at its end. */
+.ui-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding-block: 14px;
+
+  svg {
+    flex: none;
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 560;
+
+  > span {
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+
+  svg {
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding-inline: clamp(15px, 1.6vw, 22px);
+  border: 1px solid var(--color-navy-line-strong);
+  border-radius: 3px;
+  background: rgb(0 21 43 / 0.72);
+  font-size: 16px;
+  font-weight: 580;
+  white-space: nowrap;
+  transition:
+    background-color var(--time-quick) ease,
+    border-color var(--time-quick) ease,
+    transform 140ms var(--ease-settle);
+
+  svg {
+    flex: none;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  /* For a row of links on one record, or beside a 44px control. */
+  &[data-small] {
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+}
+
+.ui-button-primary {
+  border-color: var(--color-maize);
+  background: var(--color-maize);
+  color: var(--color-navy);
+}
+
+/* Deletes something. Outlined where it is offered, filled where it is confirmed. */
+.ui-button-danger {
+  border-color: var(--color-alert);
+  color: var(--color-alert);
+
+  &.ui-button-primary {
+    background: var(--color-alert);
+    color: var(--color-navy);
+  }
+}
+
+.ui-button:disabled {
+  border-color: var(--color-navy-line);
+  background: transparent;
+  color: var(--color-navy-soft);
+  cursor: default;
+
+  &[aria-busy="true"] {
+    cursor: progress;
+  }
+}
+
+.ui-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-navy-line);
+
+  img {
+    object-fit: cover;
+  }
+
+  &[data-tint] {
+    img {
+      transition: filter var(--time-settle) ease;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #cfe1f5;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      transition: opacity var(--time-settle) ease;
+    }
+
+    /* For a diagram on white, whose own colors turn muddy under the full tint. */
+    &[data-tint="light"]::after {
+      background: #eaf3fd;
+    }
+  }
+}
+
+/* Cooled until looked at. Screens without hover always show true color. */
+@media (hover: hover) {
+  .ui-frame[data-tint="full"] img {
+    filter: saturate(0.88);
+  }
+
+  :is(.ui-reveal, .ui-frame):is(:hover, :focus-within) {
+    &.ui-frame[data-tint] img,
+    .ui-frame[data-tint] img {
+      filter: none;
+    }
+
+    &.ui-frame[data-tint]::after,
+    .ui-frame[data-tint]::after {
+      opacity: 0;
+    }
+  }
+}
+
+@media (hover: none) {
+  .ui-frame[data-tint]::after {
+    display: none;
+  }
+}
+
+/* A picture and the link under it, acting as one target. */
+.ui-reveal {
+  position: relative;
+
+  .ui-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/*
+  Figures and logos are drawn for white paper, so the plate is true white and they
+  melt into it. An Image with `fill` is shown whole; anything else is centered.
+*/
+.ui-plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-white);
+  color: var(--color-navy);
+
+  img {
+    padding: clamp(10px, 1.2vw, 20px);
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 900px) {
+  .ui-halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .ui-ledger {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 32px;
+
+    /* The name column on the right, for a picture that starts at the left edge. */
+    &[data-side="left"] {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+    }
+  }
+}
+
+/* Beside the core rather than under it, so it is sized by the width it shares. */
+@media (min-width: 1080px), (min-width: 720px) and (min-aspect-ratio: 95/100) {
+  .ui-display {
+    font-size: clamp(2.8rem, 5.25vw, 6rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-link:hover > span {
+    text-decoration-color: var(--color-maize);
+  }
+
+  .ui-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  .ui-row-link:hover svg {
+    transform: translateX(-6px);
+  }
+
+  .ui-button:hover:where(:not(:disabled)) {
+    border-color: var(--color-white);
+    background: var(--color-navy);
+  }
+
+  .ui-button-primary:hover:where(:not(:disabled)) {
+    border-color: var(--color-maize-bright);
+    background: var(--color-maize-bright);
+  }
+
+  .ui-button-danger:hover:where(:not(:disabled)) {
+    border-color: var(--color-white);
+
+    &.ui-button-primary {
+      border-color: var(--color-white);
+      background: var(--color-white);
+    }
+  }
+}
+
+/* ================================================================= Loading */
+
+.ui-bone {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-navy-raised);
+  opacity: 0.55;
+
+  /* One bar per line of text, at the line height of the text it stands for. */
+  &[data-text] {
+    height: calc(var(--lines) * 1lh);
+    background: repeating-linear-gradient(
+      transparent 0 0.24lh,
+      var(--color-navy-raised) 0.24lh 0.76lh,
+      transparent 0.76lh 1lh
+    );
+  }
+}
+
+/* A date or a category rather than a line of text. */
+.ui-bone-short {
+  width: 7em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-bone {
+    animation: ui-bone-breathe 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ui-bone-breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+/* ================================================================ Page head */
+
+/*
+  Every inner page opens with this, so the title sits at one height on all of
+  them. The way back lives in the space above the title and never moves it.
+*/
+.ui-page-head {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(76px, 8vw, 120px) clamp(44px, 5vw, 80px);
+  background: var(--color-navy-abyss);
+}
+
+.ui-page-head-back {
+  position: absolute;
+  top: clamp(14px, 2vw, 36px);
+}
+
+.ui-page-head-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 0;
+}
+
+.ui-page-head-words {
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(28px, 4vw, 60px);
+  padding-top: clamp(20px, 2vw, 28px);
+  border-top: 1px solid var(--color-navy-line);
+}
+
+.ui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ui-page-head-words .ui-actions {
+  margin-top: 28px;
+}
+
+/* The line across the page stands in for the first of the facts' own. */
+.ui-page-head:not([data-visual], [data-behind]) .ui-page-head-words .ui-facts > :first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ui-page-head-visual {
+  margin-top: 36px;
+}
+
+/* On small screens the picture follows the words; there is no room for both. */
+.ui-page-head-behind {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 40px 0 calc(clamp(44px, 5vw, 80px) * -1);
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 900px) {
+  /* The intro starts at the middle of the page, as in a SectionHead. */
+  .ui-page-head-words {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+
+    > :first-child {
+      grid-area: 1 / 2;
+    }
+
+    > :nth-child(2) {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .ui-page-head[data-visual] > .ui-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+
+    > * {
+      grid-column: 1;
+    }
+
+    .ui-page-head-visual {
+      grid-area: 1 / 2 / span 2;
+      margin-top: 0;
+    }
+  }
+
+  .ui-page-head[data-visual] .ui-page-head-words,
+  .ui-page-head[data-behind] .ui-page-head-words {
+    display: block;
+    border-top: 0;
+    padding-top: 0;
+
+    > :nth-child(2) {
+      margin-top: 28px;
+    }
+  }
+
+  .ui-page-head[data-behind] {
+    display: flex;
+    align-items: flex-start;
+    min-height: clamp(460px, 44vw, 720px);
+
+    .ui-page-head-words {
+      max-width: 50%;
+    }
+  }
+
+  .ui-page-head-behind {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    aspect-ratio: auto;
+    margin: 0;
+
+    /* Dark where the words are, clear where the picture is. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgb(0 21 43 / 0.96) 0%,
+        rgb(0 21 43 / 0.88) 42%,
+        rgb(0 21 43 / 0.3) 68%,
+        rgb(0 21 43 / 0) 86%
+      );
+    }
+  }
+}
+
+/* A sentence for a title, such as a news headline. Still above every h2 it may meet. */
+.ui-display[data-long] {
+  max-width: 21em;
+  font-size: clamp(2.1rem, 3.95vw, 4.3rem);
+  font-stretch: 112%;
+  letter-spacing: -0.028em;
+  line-height: 1.05;
+}
+
+/* ================================================== Choices and view switch */
+
+.ui-choices {
+  min-width: 0;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 1px solid var(--color-navy-line-strong);
+    border-radius: 3px;
+    font-size: 15.5px;
+    font-weight: 520;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--time-quick) ease,
+      border-color var(--time-quick) ease;
+
+    &:has(:checked) {
+      border-color: var(--color-maize);
+      background: var(--color-navy-raised);
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-maize);
+      outline-offset: 3px;
+    }
+  }
+
+  /* Over the whole label, so moving with the arrow keys scrolls it into view. */
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  svg {
+    color: var(--color-navy-soft);
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-choices label:has(:checked) {
+    border-width: 3px;
+  }
+}
+
+.ui-switch {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  border: 1px solid var(--color-navy-line-strong);
+  border-radius: 3px;
+
+  /* The plate under the active view. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% / var(--views));
+    background: var(--color-navy-raised);
+    box-shadow: inset 0 -2px 0 var(--color-maize);
+    transform: translateX(calc(100% * var(--active)));
+    transition: transform var(--time-settle) var(--ease-settle);
+  }
+
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-inline: clamp(14px, 1.6vw, 22px);
+    color: var(--color-navy-soft);
+    font-size: 16px;
+    font-weight: 560;
+    white-space: nowrap;
+    transition: color var(--time-quick) ease;
+
+    &[aria-pressed="true"] {
+      color: var(--color-white);
+    }
+  }
+
+  &[data-icons] button {
+    min-width: 46px;
+    padding-inline: 0;
+  }
+}
+
+/* The smallest phones, and text zoomed to twice its size. */
+@media (max-width: 359.98px) {
+  .ui-switch:not([data-icons]) button {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+}
+
+/* ================================================================ Directory */
+
+/*
+  The bar sticks under the header. Until there is room for one line it has two,
+  and only the second one stays: the first slides behind the header. It comes
+  back whenever something in it has the focus.
+*/
+.ui-directory {
+  --bar-first: 56px;
+  --bar-top: calc(var(--site-bar) - var(--bar-first));
+  padding-block: 12px clamp(64px, 8vw, 120px);
+
+  &:has(.ui-directory-search :focus, .ui-directory-view :focus-visible) {
+    --bar-top: var(--site-bar);
+  }
+}
+
+.ui-directory-start {
+  scroll-margin-top: var(--bar-top);
+}
+
+.ui-directory-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-navy-line);
+  background: var(--ground);
+
+  .ui-input {
+    height: 44px;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .ui-switch button {
+    min-height: 42px;
+  }
+}
+
+.ui-directory-search {
+  max-width: 420px;
+
+  &:last-child,
+  &:has(+ .ui-directory-filters:last-child) {
+    grid-column: 1 / -1;
+  }
+}
+
+.ui-directory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: 2 / 1 / auto / -1;
+  gap: 8px 32px;
+  min-width: 0;
+}
+
+.ui-directory-view {
+  grid-area: 1 / 2;
+}
+
+.ui-directory-count {
+  padding-block: 18px 16px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+}
+
+@media (min-height: 560px) {
+  .ui-directory-bar[data-sticky] {
+    position: sticky;
+    top: var(--bar-top);
+    /* Over the records and their edit buttons, under the header. */
+    z-index: 45;
+  }
+}
+
+/* One line of choices that scrolls sideways, cut off by a fade where more follow. */
+@media (max-width: 719.98px) {
+  .ui-directory-search {
+    max-width: none;
+  }
+
+  .ui-directory-filters {
+    flex-flow: column nowrap;
+    margin-inline: calc(var(--site-gutter) * -1);
+  }
+
+  .ui-directory .ui-choices > div {
+    flex-wrap: nowrap;
+    margin-block: -6px;
+    padding: 6px 48px 6px var(--site-gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--site-gutter) 48px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to left, transparent, #000 44px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .ui-directory {
+    --bar-first: 0px;
+  }
+
+  .ui-directory-bar {
+    display: flex;
+    gap: 32px;
+  }
+
+  .ui-directory-search {
+    flex: 0 1 272px;
+  }
+
+  .ui-directory-view {
+    margin-left: auto;
+  }
+}
+
+/* ================================================================== Records */
+
+/*
+  One record, two arrangements. In rows the parts sit side by side between
+  hairlines, on the columns of a Ledger; in a grid they stack, and subgrid lines
+  them up across the row. Only the order of the parts changes, never the markup.
+*/
+.ui-record {
+  position: relative;
+  display: grid;
+}
+
+.ui-record-media {
+  grid-area: media;
+  align-self: start;
+
+  > * {
+    width: 100%;
+    aspect-ratio: var(--shape);
+  }
+
+  .ui-frame {
+    background: rgb(0 21 43 / 0.5);
+  }
+}
+
+.ui-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: meta;
+  column-gap: 16px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  line-height: 1.45;
+
+  > :first-child {
+    color: var(--color-white);
+  }
+
+  /* Groups and categories are stored in lower case. */
+  > ::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.ui-record-title {
+  grid-area: title;
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--time-quick) ease;
+
+    /* The title's link takes the whole record; links below stay above it. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+}
+
+.ui-record-text {
+  grid-area: text;
+  color: var(--color-navy-soft);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+
+  > * + * {
+    margin-top: 10px;
+  }
+}
+
+/* An opener has room of its own under it. */
+.ui-records .ui-record-text:has(> .ui-more:last-child) + .ui-record-actions {
+  margin-top: 4px;
+}
+
+.ui-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: actions;
+  gap: 8px;
+}
+
+:is(.ui-record-text, .ui-record-actions) :is(a, button, details) {
+  position: relative;
+}
+
+.ui-records[data-shape="figure"] {
+  --shape: 16 / 9;
+}
+
+.ui-records[data-shape="photo"] {
+  --shape: 3 / 2;
+}
+
+.ui-records[data-shape="portrait"] {
+  --shape: 1;
+}
+
+/* Rows */
+
+.ui-records[data-view="rows"] {
+  > .ui-record {
+    grid-template:
+      "meta media" auto
+      "title media" 1fr
+      "text text" auto
+      "actions actions" auto / minmax(0, 1fr) 124px;
+    column-gap: 18px;
+    padding-block: 20px;
+    border-top: 1px solid var(--color-navy-line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--color-navy-line);
+    }
+
+    &[data-bare] {
+      grid-template:
+        "meta" auto
+        "title" auto
+        "text" auto
+        "actions" auto / minmax(0, 1fr);
+    }
+  }
+
+  .ui-record-meta + .ui-record-title {
+    margin-top: 6px;
+  }
+
+  .ui-record-text {
+    margin-top: 10px;
+  }
+
+  .ui-record-actions {
+    margin-top: 16px;
+  }
+
+  &[data-shape="portrait"] > .ui-record {
+    grid-template:
+      "media title" auto
+      "media meta" auto
+      "media text" 1fr
+      "media actions" auto / 76px minmax(0, 1fr);
+    padding-block: 14px;
+
+    .ui-record-title,
+    .ui-record-meta {
+      margin-top: 0;
+    }
+
+    .ui-record-meta > :first-child {
+      color: inherit;
+    }
+
+    .ui-record-text {
+      margin-top: 2px;
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .ui-records[data-view="rows"] {
+    > .ui-record {
+      grid-template:
+        "meta title media" auto
+        "meta text media" auto
+        "meta actions media" 1fr /
+        calc((100% - 32px) / 4) minmax(0, 1fr) clamp(202px, 23vw, 340px);
+      column-gap: 32px;
+      padding-block: 24px;
+
+      &[data-bare] {
+        grid-template:
+          "meta title" auto
+          "meta text" auto
+          "meta actions" 1fr / calc((100% - 32px) / 4) minmax(0, 1fr);
+      }
+    }
+
+    .ui-record-meta {
+      display: block;
+
+      > * {
+        display: block;
+      }
+    }
+
+    .ui-record-meta + .ui-record-title {
+      margin-top: -3px;
+    }
+
+    .ui-record-title {
+      max-width: 44rem;
+    }
+
+    .ui-record-text {
+      max-width: 32em;
+    }
+
+    .ui-record-actions {
+      align-content: start;
+    }
+
+    /* A person: the name beside the portrait, the words about them after it. */
+    &[data-shape="portrait"] > .ui-record {
+      grid-template:
+        "media title text actions" auto
+        "media meta text actions" 1fr / 88px minmax(0, 3fr) minmax(0, 5fr) auto;
+
+      .ui-record-text,
+      .ui-record-actions {
+        margin-top: 0;
+      }
+
+      .ui-record-actions {
+        align-self: center;
+      }
+    }
+  }
+}
+
+/* Grid */
+
+.ui-records[data-view="grid"] {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: clamp(16px, 2.3vw, 32px);
+  --columns: 1;
+
+  &[data-shape="portrait"] {
+    --columns: 2;
+  }
+
+  > .ui-record {
+    grid-row: span 5;
+    grid-template: subgrid / minmax(0, 1fr);
+    grid-template-areas: "media" "meta" "title" "text" "actions";
+    align-content: start;
+    row-gap: 0;
+    padding-bottom: clamp(40px, 4.4vw, 64px);
+  }
+
+  .ui-record-meta {
+    margin-top: 14px;
+  }
+
+  .ui-record-title {
+    margin-top: 4px;
+  }
+
+  .ui-record-text {
+    margin-top: 8px;
+  }
+
+  .ui-record-actions {
+    align-self: end;
+    margin-top: 16px;
+  }
+
+  /* A person is named first, and the role stays close under a name of any length. */
+  &[data-shape="portrait"] > .ui-record {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-areas: "media" "title" "meta" "text" "actions";
+
+    .ui-record-title {
+      margin-top: 12px;
+    }
+
+    .ui-record-meta {
+      margin-top: 2px;
+
+      > :first-child {
+        color: inherit;
+      }
+    }
+
+    .ui-record-text {
+      margin-top: 2px;
+    }
+  }
+}
+
+@media (min-width: 720px) {
+  .ui-records[data-view="grid"] {
+    --columns: 2;
+
+    &[data-shape="portrait"] {
+      --columns: 3;
+    }
+  }
+}
+
+@media (min-width: 1080px) {
+  .ui-records[data-view="grid"] {
+    --columns: 3;
+
+    &[data-shape="portrait"] {
+      --columns: 4;
+    }
+  }
+}
+
+/* ============================================================== Small parts */
+
+.ui-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* States something; it cannot be pressed, so it has no control border. */
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--color-navy-line);
+  border-radius: 3px;
+  color: var(--color-navy-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Label and value rows. The labels share one column, as wide as the longest. */
+.ui-facts {
+  display: grid;
+  grid-template-columns: minmax(88px, max-content) minmax(0, 1fr);
+  column-gap: 16px;
+  border-bottom: 1px solid var(--color-navy-line);
+
+  > div {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    padding-block: 11px;
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  dt {
+    color: var(--color-navy-soft);
+  }
+
+  dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd a {
+    /* Taller target without a taller row. */
+    padding-block: 11px;
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+}
+
+/* Text that opens in place, such as an abstract. */
+.ui-more {
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 560;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    svg {
+      color: var(--color-maize);
+      transition: transform 200ms var(--ease-settle);
+    }
+  }
+
+  &[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  > div {
+    max-width: 30em;
+    padding-block: 4px 10px;
+  }
+}
+
+.ui-icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-navy-line-strong);
+  border-radius: 3px;
+  color: var(--color-white);
+  transition: border-color var(--time-quick) ease;
+
+  &[data-small] {
+    width: 44px;
+    height: 44px;
+  }
+
+  &:disabled {
+    border-color: var(--color-navy-line);
+    color: var(--color-navy-line-strong);
+    cursor: default;
+  }
+}
+
+.ui-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  font-size: 16px;
+
+  ol {
+    display: none;
+    gap: 4px;
+  }
+
+  li {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+  }
+
+  li button {
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    color: var(--color-navy-soft);
+    font-weight: 520;
+    transition: color var(--time-quick) ease;
+
+    &[aria-current="page"] {
+      background: var(--color-navy-raised);
+      box-shadow: inset 0 -2px 0 var(--color-maize);
+      color: var(--color-white);
+    }
+  }
+}
+
+.ui-pages-now {
+  min-width: 7em;
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .ui-pages ol {
+    display: flex;
+  }
+
+  .ui-pages-now {
+    display: none;
+  }
+}
+
+.ui-empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-block: clamp(40px, 5vw, 72px);
+  border-block: 1px solid var(--color-navy-line);
+
+  .ui-button {
+    margin-top: 12px;
+  }
+}
+
+/* ==================================================================== Prose */
+
+/* Long text, at most 74 characters wide, with headings one step under the page's. */
+.ui-prose {
+  max-width: 30em;
+  color: var(--color-navy-soft);
+  font-size: clamp(1.06rem, 1.25vw, 1.19rem);
+  line-height: 1.62;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+
+  > * + * {
+    margin-top: 1.1em;
+  }
+
+  :is(h2, h3, h4) {
+    color: var(--color-white);
+    font-stretch: 108%;
+    font-weight: 560;
+    letter-spacing: -0.014em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2vw, 1.9rem);
+  }
+
+  h3 {
+    font-size: 1.22em;
+  }
+
+  h4 {
+    font-size: 1em;
+  }
+
+  > * + h2 {
+    margin-top: 1.7em;
+  }
+
+  > * + :is(h3, h4) {
+    margin-top: 1.5em;
+  }
+
+  > :is(h2, h3, h4) + * {
+    margin-top: 0.6em;
+  }
+
+  :is(strong, b) {
+    color: var(--color-white);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--color-white);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+
+  :is(ul, ol) {
+    display: grid;
+    gap: 0.45em;
+    padding-left: 1.35em;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li::marker {
+    color: var(--color-navy-line-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ol li::marker {
+    color: var(--color-navy-soft);
+  }
+}
+
+/* The professor's words, set large. */
+.ui-pull-quote {
+  max-width: 44rem;
+  padding-block: clamp(24px, 2.6vw, 36px);
+  border-block: 1px solid var(--color-navy-line);
+  color: var(--color-white);
+
+  blockquote {
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    font-stretch: 104%;
+    font-weight: 480;
+    letter-spacing: -0.012em;
+    line-height: 1.34;
+    text-wrap: pretty;
+  }
+
+  figcaption {
+    margin-top: 16px;
+    color: var(--color-navy-soft);
+    font-size: 16px;
+  }
+}
+
+.ui-prose > * + .ui-pull-quote,
+.ui-prose > .ui-pull-quote + * {
+  margin-top: 2em;
+}
+
+.ui-testimonial {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px 18px;
+  max-width: 41rem;
+
+  > div {
+    position: relative;
+    height: 72px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--color-navy-raised);
+
+    img {
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+  }
+
+  figcaption {
+    align-self: center;
+    line-height: 1.4;
+
+    span {
+      display: block;
+    }
+
+    span:first-child {
+      color: var(--color-white);
+      font-weight: 560;
+    }
+
+    span + span {
+      color: var(--color-navy-soft);
+      font-size: 15px;
+    }
+  }
+
+  blockquote {
+    grid-column: 1 / -1;
+    color: var(--color-navy-soft);
+    font-size: clamp(1.06rem, 1.25vw, 1.19rem);
+    line-height: 1.58;
+    text-wrap: pretty;
+  }
+
+  &:not(:has(> div)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 720px) {
+  .ui-testimonial {
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+
+    > div {
+      grid-row: 1 / 3;
+    }
+
+    figcaption {
+      align-self: start;
+    }
+
+    blockquote {
+      grid-column: -2 / -1;
+    }
+  }
+}
+
+/* ===================================================================== Tabs */
+
+.ui-tabs-list {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--color-navy-line);
+
+  button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding-inline: clamp(14px, 1.7vw, 24px);
+    color: var(--color-navy-soft);
+    font-size: 17px;
+    font-weight: 540;
+    text-align: left;
+    transition: color var(--time-quick) ease;
+
+    &:focus-visible {
+      outline-offset: -5px;
+    }
+
+    &[aria-selected="true"] {
+      box-shadow: inset 0 -2px 0 var(--color-maize);
+      color: var(--color-white);
+
+      svg {
+        color: var(--color-maize);
+      }
+    }
+  }
+}
+
+.ui-tabs-panel {
+  padding-top: clamp(28px, 3.4vw, 52px);
+
+  &:focus-visible {
+    outline-offset: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-tabs-panel:not([hidden]) {
+    animation: ui-fade 200ms ease;
+  }
+}
+
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .ui-tabs-list {
+    margin-inline: calc(var(--site-gutter) * -1);
+    padding-inline: calc(var(--site-gutter) - 14px);
+    scroll-padding-inline: var(--site-gutter);
+  }
+}
+
+/* ============================================================== Form fields */
+
+.ui-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  min-width: 0;
+
+  > label,
+  > .ui-field-label {
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 560;
+    line-height: 1.4;
+
+    span {
+      color: var(--color-navy-soft);
+      font-weight: 400;
+    }
+  }
+}
+
+.ui-field-hint,
+.ui-field-error {
+  color: var(--color-navy-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ui-field-error {
+  display: flex;
+  gap: 7px;
+  color: var(--color-alert);
+
+  svg {
+    flex: none;
+    margin-top: 2px;
+  }
+}
+
+.ui-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-navy-line-strong);
+  border-radius: 3px;
+  background-color: rgb(0 21 43 / 0.55);
+  color: var(--color-white);
+  caret-color: var(--color-maize);
+  /* At least 16px, or iOS zooms the page in on focus. */
+  font-size: 16.5px;
+  line-height: 1.5;
+  transition: border-color var(--time-quick) ease;
+
+  &::placeholder {
+    color: var(--color-navy-soft);
+    opacity: 0.8;
+  }
+
+  &:focus-visible {
+    border-color: var(--color-maize);
+    outline: 1px solid var(--color-maize);
+    outline-offset: 0;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-alert);
+  }
+
+  &:disabled {
+    border-color: var(--color-navy-line);
+    color: var(--color-navy-soft);
+    cursor: not-allowed;
+  }
+}
+
+textarea.ui-input {
+  display: block;
+  min-height: 112px;
+  resize: vertical;
+  overscroll-behavior: contain;
+}
+
+/* The box behind the control holds its icon. */
+.ui-input-box {
+  position: relative;
+
+  svg {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    color: var(--color-navy-soft);
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  select {
+    padding-right: 42px;
+    appearance: none;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  option {
+    background: var(--color-navy-deep);
+    color: var(--color-white);
+  }
+
+  &[data-search] {
+    svg {
+      right: auto;
+      left: 13px;
+    }
+
+    input {
+      padding-left: 41px;
+    }
+  }
+}
+
+.ui-check {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 12px;
+  min-height: 44px;
+  align-content: center;
+
+  input {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1px solid var(--color-navy-line-strong);
+    border-radius: 3px;
+    appearance: none;
+    background: rgb(0 21 43 / 0.55);
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      width: 12px;
+      height: 7px;
+      border: solid var(--color-navy);
+      border-width: 0 0 2.5px 2.5px;
+      opacity: 0;
+      transform: translateY(-2px) rotate(-45deg);
+    }
+
+    &:checked {
+      border-color: var(--color-maize);
+      background: var(--color-maize);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  label {
+    font-size: 16.5px;
+    line-height: 24px;
+    cursor: pointer;
+  }
+
+  > :not(input, label) {
+    grid-column: 2;
+    margin-top: 2px;
+  }
+}
+
+.ui-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px dashed var(--color-navy-line-strong);
+  border-radius: 3px;
+
+  img {
+    width: 120px;
+    height: 80px;
+    background: var(--color-navy-deep);
+    object-fit: cover;
+  }
+
+  input {
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--color-navy-soft);
+    font-size: 15px;
+    cursor: pointer;
+
+    &::file-selector-button {
+      min-height: 44px;
+      margin-right: 14px;
+      padding-inline: 14px;
+      border: 1px solid var(--color-navy-line-strong);
+      border-radius: 3px;
+      background: rgb(0 21 43 / 0.72);
+      color: var(--color-white);
+      font: inherit;
+      font-weight: 580;
+      cursor: pointer;
+      transition: border-color var(--time-quick) ease;
+    }
+  }
+
+  &[data-invalid] {
+    border-color: var(--color-alert);
+  }
+}
+
+/* =================================================================== Dialog */
+
+html:has(.ui-dialog[open]) {
+  overflow: hidden;
+  /* Keeps the page from widening where the scrollbar takes up space. */
+  scrollbar-gutter: stable;
+}
+
+/* The shell. It sits inside its section, so it takes nothing from it. */
+.ui-dialog {
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--color-navy);
+  letter-spacing: normal;
+  text-align: left;
+  white-space: normal;
+
+  &::backdrop {
+    background: rgb(0 8 18 / 0.76);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-dialog {
+    transition:
+      opacity 200ms var(--ease-settle),
+      transform 240ms var(--ease-settle);
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+}
+
+/* The window: a fixed title and foot with the body scrolling between them. */
+.ui-window {
+  --inset: clamp(18px, 2.6vw, 32px);
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+
+.ui-window-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 10px calc(var(--inset) - 12px) 10px var(--inset);
+  border-bottom: 1px solid var(--color-navy-line);
+
+  h2 {
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    letter-spacing: -0.014em;
+    line-height: 1.2;
+
+    /* Focused on opening, so the title is read first; it is not a control. */
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 16px;
+    font-weight: 560;
+  }
+}
+
+.ui-window-body {
+  padding: var(--inset);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-navy-line-strong) transparent;
+}
+
+.ui-window-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px var(--inset) max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-navy-line);
+
+  > [data-start] {
+    margin-right: auto;
+  }
+}
+
+/* Three buttons on one line of a phone. */
+@media (max-width: 479.98px) {
+  .ui-window-foot {
+    gap: 8px;
+
+    .ui-button {
+      padding-inline: 14px;
+    }
+  }
+}
+
+@media (min-width: 720px) {
+  .ui-window {
+    width: min(100vw - 64px, var(--window));
+    height: fit-content;
+    max-height: min(100dvh - 64px, 960px);
+    margin: auto;
+    border: 1px solid var(--color-navy-line-strong);
+  }
+}
+
+.ui-window[data-size="small"] {
+  --window: 480px;
+  width: min(100vw - 40px, var(--window));
+  height: fit-content;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  border: 1px solid var(--color-navy-line-strong);
+}
+
+.ui-window[data-size="normal"] {
+  --window: 780px;
+}
+
+.ui-window[data-size="wide"] {
+  --window: 1120px;
+}
+
+/* =========================================================== Admin controls */
+
+/*
+  Edit and Add, for signed-in admins. Its own ground and font, because it also
+  sits on photos and, until they are rebuilt, on white pages.
+*/
+.ui-admin {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 13px 15px;
+  border: 1px solid var(--color-navy-line-strong);
+  border-radius: 3px;
+  background: var(--color-navy-abyss);
+  color: var(--color-white);
+  font-family: var(--font-mona), sans-serif;
+  font-size: 14.5px;
+  font-stretch: 100%;
+  font-weight: 580;
+  letter-spacing: normal;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--time-quick) ease,
+    border-color var(--time-quick) ease;
+
+  svg {
+    flex: none;
+    color: var(--color-maize);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-maize);
+    outline-offset: 3px;
+  }
+
+  &[data-position="header"] {
+    margin-left: 16px;
+  }
+
+  /* Over a photo or a row: smaller to look at, the same to press. */
+  &[data-position="top-right"] {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 40;
+    min-height: 34px;
+    padding-inline: 10px 12px;
+    font-size: 14px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+    }
+  }
+}
+
+/* Temporary: white paper under the HeroUI forms. See HeroUiSheet in AdminModal.tsx. */
+.ui-admin-sheet {
+  margin: calc(var(--inset) * -1);
+  padding: var(--inset);
+  background: var(--color-white);
+  color: var(--color-navy);
+  color-scheme: light;
+  font-size: 16px;
+
+  :focus-visible {
+    outline-color: var(--color-navy);
+  }
+}
+
+/* Their menus are white too, but open outside the paper. */
+.ui-dialog:has(.ui-admin-sheet) [role="listbox"] {
+  color: var(--color-navy);
+}
+
+/*
+  In a Record the button belongs to the picture. Where there is none, or it is a
+  small portrait, the button takes a place of its own at the end of the row.
+*/
+.ui-record > .ui-admin[data-position="top-right"] {
+  .ui-records[data-view="rows"] & {
+    top: 28px;
+  }
+
+  .ui-records[data-view="rows"][data-shape="portrait"] &,
+  .ui-records[data-view="rows"] [data-bare] > & {
+    position: relative;
+    inset: auto;
+    grid-row: 5;
+    grid-column: -2 / -1;
+    justify-self: start;
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .ui-record > .ui-admin[data-position="top-right"] {
+    .ui-records[data-view="rows"] & {
+      top: 34px;
+    }
+
+    .ui-records[data-view="rows"][data-shape="portrait"] &,
+    .ui-records[data-view="rows"] [data-bare] > & {
+      grid-row: 1 / 3;
+      grid-column: 5;
+      align-self: center;
+      margin-top: 0;
+    }
+
+    .ui-records[data-view="rows"] [data-bare] > & {
+      grid-column: 3;
+      align-self: start;
+    }
+  }
+}
+
+/* ==================================================================== Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-choices label:hover,
+  .ui-icon-button:hover:not(:disabled),
+  .ui-file ::file-selector-button:hover,
+  .ui-input:hover:where(:not(:focus, :disabled, [aria-invalid="true"])) {
+    border-color: var(--color-white);
+  }
+
+  .ui-choices label:hover:has(:checked) {
+    border-color: var(--color-maize);
+  }
+
+  .ui-switch button:hover,
+  .ui-tabs-list button:hover,
+  .ui-pages li button:hover {
+    color: var(--color-white);
+  }
+
+  .ui-record-title a:hover,
+  .ui-facts dd a:hover,
+  .ui-prose a:hover {
+    text-decoration-color: var(--color-maize);
+  }
+
+  .ui-link[data-back]:hover svg {
+    transform: translateX(-4px);
+  }
+
+  .ui-window-head button:hover,
+  .ui-more summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .ui-admin:hover {
+    border-color: var(--color-white);
+    background: var(--color-navy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-page, .ui-dialog) *,
+  :is(.ui-page, .ui-dialog) *::before,
+  :is(.ui-page, .ui-dialog) *::after {
+    transition-duration: 1ms !important;
+  }
+}

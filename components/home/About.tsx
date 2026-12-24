@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { about } from "./content";
-import { Ledger, Section } from "./ui";
+import { Ledger, Section } from "@/components/ui/primitives";
 
 export default function About() {
   return (

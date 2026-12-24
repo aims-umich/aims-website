@@ -7,7 +7,7 @@ import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import MapConnectionForm from "@/components/admin/forms/MapConnectionForm";
 import { addMapConnection, getMapConnections } from "@/lib/supabase/actions/media";
-import { Section } from "./ui";
+import { Section } from "@/components/ui/primitives";
 import WherePoster from "./WherePoster";
 import { buildAtlas, type Connection, type Place } from "./where-places";
 import "./where.css";

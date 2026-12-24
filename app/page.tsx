@@ -15,6 +15,7 @@ import ResearchFocus from "@/components/home/ResearchFocus";
 import Sponsors from "@/components/home/Sponsors";
 import Teaching from "@/components/home/Teaching";
 import WhereWeComeFrom from "@/components/home/WhereWeComeFrom";
+import { Page } from "@/components/ui/primitives";
 import "@/components/home/home.css";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/seo";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="home">
+    <Page>
       {/* Server-rendered summary so crawlers see what the lab is. */}
       <p className="sr-only">
         The Artificial Intelligence and Multiphysics Simulations (AIMS) Lab is a
@@ -57,6 +58,6 @@ export default function Home() {
       <Gallery />
       <JoinUs />
       <BackToTop />
-    </main>
+    </Page>
   );
 }

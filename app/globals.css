@@ -66,6 +66,8 @@
   --color-navy-soft: #c3d7ec;
   --color-maize: #ffcb05;
   --color-maize-bright: #ffd94a;
+  /* Errors and deletion only. */
+  --color-alert: #ffab9b;
 
   --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
 }
