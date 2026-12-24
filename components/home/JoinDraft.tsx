@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 /** The career stages the section speaks to. */
-const STATUSES = ["PhD student", "MS student", "Bachelor's student", "Postdoc"];
+const STATUSES = ["PhD student", "MS student", "Undergrad", "Postdoc"];
 
 const BLANK_STATUS = "[Your academic status]";
 const BLANK_NAME = "[Your name]";
