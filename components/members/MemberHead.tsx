@@ -8,7 +8,7 @@ import PageHead from "@/components/ui/PageHead";
 import { BackLink } from "@/components/ui/parts";
 import { ButtonLink, Plate } from "@/components/ui/primitives";
 import { contactsOf, leadOf, type Member } from "./member";
-import { Portrait } from "./MemberParts";
+import { Credit, Portrait } from "./MemberParts";
 import { useMemberEditor } from "./useMemberEditor";
 
 /**
@@ -52,6 +52,7 @@ export default function MemberHead({ member }: { member: Member }) {
                 {leadOf(member) && <span>{leadOf(member)}</span>}
                 {member.joined_date && <span>Joined {member.joined_date}</span>}
               </p>
+              <Credit member={member} />
               <div className="ui-actions">
                 {contactsOf(member).map(({ kind, label, href }) => (
                   <ButtonLink key={kind} small primary={kind === "email"} href={href}>

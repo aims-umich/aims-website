@@ -34,6 +34,9 @@ const STATUS_LEVEL: Record<string, Level> = {
 const graduateRank = ({ status }: TeamMember) =>
   status.startsWith("PhD") ? 0 : status === "Group Lead" ? 2 : 1;
 
+/** What a person leads, as the tree puts it in their role: "PhD student (Controls Lead)". */
+export const leadTitle = ({ role }: TeamMember) => role.match(/\((.+ Lead)\)/)?.[1];
+
 /** Compute nodes sit in the tree beside the people who run them. */
 export const isMachine = (member: TeamMember) => member.status.endsWith(" Machine");
 

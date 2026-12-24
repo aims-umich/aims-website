@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { FieldGroup, FieldPair, FieldStack, TextArea, TextField } from "@/components/ui/Fields";
 import {
   type FormProps,
@@ -22,7 +23,16 @@ const STATUSES = {
 const LISTS = { interests: ",", education: "\n", degrees: "\n" } as const;
 const isList = (key: string): key is keyof typeof LISTS => key in LISTS;
 
+/** The columns that supabase/migrations/member_profile_fields.sql adds. */
+const NEW_FIELDS = ["tagline", "hometown", "github", "scholar"] as const;
+
 export default function MemberForm({ initialData = {}, onChange }: FormProps) {
+  // Saving a column that the table does not have fails, and until that SQL has been run it
+  // has none of the new ones. A stored member shows which it has: a new field goes out
+  // only when the member came with it, or when it is filled in. Looked up once, because
+  // `initialData` is the draft that this form writes to.
+  const [stored] = useState(() => NEW_FIELDS.filter((key) => key in initialData));
+
   const [data, change] = useFields(
     () => ({
       id: initialData.id || "",
@@ -47,11 +57,19 @@ export default function MemberForm({ initialData = {}, onChange }: FormProps) {
       linkedin: initialData.linkedin || "",
       website: initialData.website || "",
       slug: initialData.slug || "",
+      tagline: initialData.tagline || "",
+      hometown: initialData.hometown || "",
+      github: initialData.github || "",
+      scholar: initialData.scholar || "",
     }),
-    // Only the list being edited goes out as a list. The pages that save a member
-    // turn the others, still text here, into lists themselves.
-    (fields, key) =>
-      onChange(isList(key) ? { ...fields, [key]: splitList(fields[key], LISTS[key]) } : fields),
+    (fields, key) => {
+      const sent: Partial<typeof fields> = { ...fields };
+      for (const field of NEW_FIELDS)
+        if (!stored.includes(field) && !fields[field].trim()) delete sent[field];
+      // Only the list being edited goes out as a list. The pages that save a member
+      // turn the others, still text here, into lists themselves.
+      onChange(isList(key) ? { ...sent, [key]: splitList(fields[key], LISTS[key]) } : sent);
+    },
   );
   const required = useRequired(data);
 
@@ -92,6 +110,13 @@ export default function MemberForm({ initialData = {}, onChange }: FormProps) {
             {...required("role", "Enter a role.")}
           />
         </FieldPair>
+        <TextField
+          label="Tagline"
+          hint="One short line about them, shown on the profile."
+          placeholder="e.g. Teaching reactors to run themselves"
+          value={data.tagline}
+          onChange={(event) => change("tagline", event.target.value)}
+        />
         <FieldPair>
           <TextField
             label="Joined Date"
@@ -108,6 +133,13 @@ export default function MemberForm({ initialData = {}, onChange }: FormProps) {
             {...required("department", "Enter a department.")}
           />
         </FieldPair>
+        <TextField
+          label="Hometown"
+          hint="City and state, or city and country."
+          placeholder="e.g. Ann Arbor, Michigan"
+          value={data.hometown}
+          onChange={(event) => change("hometown", event.target.value)}
+        />
         <TextField
           label="Slug"
           hint={`The address of the profile: /members/${data.slug || "jeremoon"}`}
@@ -188,6 +220,24 @@ export default function MemberForm({ initialData = {}, onChange }: FormProps) {
             inputMode="url"
             value={data.website}
             onChange={(event) => change("website", event.target.value)}
+          />
+        </FieldPair>
+        <FieldPair>
+          <TextField
+            label="GitHub URL"
+            hint="The full address, starting with https://"
+            placeholder="https://github.com/..."
+            inputMode="url"
+            value={data.github}
+            onChange={(event) => change("github", event.target.value)}
+          />
+          <TextField
+            label="Google Scholar URL"
+            hint="The full address, starting with https://"
+            placeholder="https://scholar.google.com/citations?user=..."
+            inputMode="url"
+            value={data.scholar}
+            onChange={(event) => change("scholar", event.target.value)}
           />
         </FieldPair>
       </FieldGroup>

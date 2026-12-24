@@ -11,7 +11,81 @@
   }
 }
 
+/* ================================================================== Credit */
+
+/* A maker's plate: a maize seal, and a few words on one or two lines beside it. */
+.members-credit {
+  display: grid;
+  grid-template-columns: 32px minmax(0, max-content);
+  align-items: center;
+  column-gap: 10px;
+  width: fit-content;
+  min-height: 32px;
+  padding-right: 12px;
+  background: var(--color-navy-abyss);
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.25;
+  text-wrap: balance;
+
+  > :first-child {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    background: var(--color-maize);
+    color: var(--color-navy);
+  }
+
+  > :last-child {
+    padding-block: 5px;
+  }
+
+  /* The last of the facts under a name. Two lines, so that it ends with its words. */
+  .members-meta & {
+    max-width: 172px;
+    margin-block: 7px 4px;
+  }
+
+  .members-quick & {
+    margin-top: 10px;
+  }
+
+  .members-since + & {
+    margin-top: 16px;
+    border: 1px solid var(--color-navy-line);
+
+    @media (max-width: 719.98px) {
+      max-width: 172px;
+    }
+  }
+}
+
 /* =============================================================== Directory */
+
+.members-photo {
+  position: relative;
+
+  .members-credit {
+    position: absolute;
+    inset: auto 0 0;
+    width: auto;
+  }
+
+  /* Room for an admin's pencil, which has the corner of the photo. */
+  li:has(> button) & .members-credit {
+    column-gap: 8px;
+    padding-right: 42px;
+
+    @media (max-width: 719.98px) {
+      font-size: 13px;
+
+      > :last-child {
+        padding-block: 2px;
+      }
+    }
+  }
+}
 
 /* The icons start at the edge of the photo, not at the edge of their target. */
 .members-icons {
