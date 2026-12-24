@@ -4,7 +4,10 @@ import { createClient } from '@/lib/supabase/server'
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
-  const next = searchParams.get('next') ?? '/'
+  // Only a path on this site may follow sign-in. Without the check,
+  // "?next=@other.example" would send the visitor to another host.
+  const requested = searchParams.get('next') ?? '/'
+  const next = /^\/(?![/\\])/.test(requested) ? requested : '/'
 
   if (code) {
     const supabase = await createClient()
