@@ -3,7 +3,7 @@ import { ArrowDown } from "lucide-react";
 import JumpLink from "@/components/ui/JumpLink";
 import PageHead from "@/components/ui/PageHead";
 import { Tags } from "@/components/ui/parts";
-import { Frame, Page, Plate, Section, SectionHead, TextLink } from "@/components/ui/primitives";
+import { Frame, Page, Plate, Section, SectionHead } from "@/components/ui/primitives";
 import { Prose, PullQuote } from "@/components/ui/Prose";
 import classroom from "./1_Majdi-opening-figure.webp";
 import approach from "./2_integrated_teaching_style.webp";
@@ -75,7 +75,6 @@ export default function Teaching() {
               sizes="92vw"
             />
           </Plate>
-          <FullSize href="/teaching/2_integrated_teaching_style.jpg" of="teaching approach" />
         </div>
       </Section>
     </Page>
@@ -108,7 +107,7 @@ function Glance({ course: { id, code, title, tools, topics } }: { course: Course
 }
 
 function InFull({ course }: { course: Course }) {
-  const { id, code, title, paragraphs, figures, original, dark } = course;
+  const { id, code, title, paragraphs, figures, dark } = course;
   const Sheet = dark ? Frame : Plate;
   return (
     <article id={id} aria-labelledby={`${id}-title`} className="ui-wrap ui-halves life-course">
@@ -124,23 +123,12 @@ function InFull({ course }: { course: Course }) {
         </Prose>
       </div>
       <div className="life-figure">
-        <div>
-          {figures.map(({ image, alt }) => (
-            <Sheet key={alt}>
-              <Image src={image} alt={alt} sizes="(min-width: 900px) 48vw, 100vw" />
-            </Sheet>
-          ))}
-        </div>
-        <FullSize href={original} of={code} />
+        {figures.map(({ image, alt }) => (
+          <Sheet key={alt}>
+            <Image src={image} alt={alt} sizes="(min-width: 900px) 48vw, 100vw" />
+          </Sheet>
+        ))}
       </div>
     </article>
-  );
-}
-
-function FullSize({ href, of }: { href: string; of: string }) {
-  return (
-    <TextLink file small href={href} about={`for ${of}`}>
-      Open full size
-    </TextLink>
   );
 }

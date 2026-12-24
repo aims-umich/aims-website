@@ -16,8 +16,6 @@ export type Course = {
   paragraphs: string[];
   /** Side by side when there are two, as in the original file. */
   figures: { image: StaticImageData; alt: string }[];
-  /** The file at its full size. */
-  original: string;
   /** Drawn on black rather than on white. */
   dark?: boolean;
 };
@@ -36,7 +34,6 @@ export const courses: Course[] = [
       { image: coreFull, alt: "Map of a round reactor core from above, brightest at its center" },
       { image: coreSmall, alt: "Map of a smaller core, with two dark fuel assemblies among the bright ones" },
     ],
-    original: "/teaching/3_NERS-442.jpg",
     dark: true,
     tools: ["CASMO4", "SIMULATE3", "OpenMC"],
     topics: ["Reactor Physics", "Core Design", "Fuel Management", "Reactivity Control", "Reactor Kinetics"],
@@ -56,7 +53,6 @@ export const courses: Course[] = [
         alt: "Diagram of a reactor cooling loop with a break in the cold leg, beside a fault tree that leads up to a radiation release",
       },
     ],
-    original: "/teaching/5_NERS_462.jpg",
     tools: ["TRACE", "RELAP5", "PARCS", "SIMULATE-3K", "SAPHIRE"],
     topics: [
       "Probabilistic Risk Assessment",
@@ -81,7 +77,6 @@ export const courses: Course[] = [
         alt: "Course slide with diagrams of recurrent, convolutional and reinforcement learning networks around reactor pictures",
       },
     ],
-    original: "/teaching/4_NERS-590.jpg",
     tools: ["PyTorch", "TensorFlow", "Keras", "Scikit-Learn", "Pandas", "NumPy"],
     topics: [
       "Deep Learning",

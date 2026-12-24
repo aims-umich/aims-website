@@ -27,7 +27,7 @@
 .groups-area {
   position: relative;
   align-items: start;
-  padding-block: clamp(32px, 3.4vw, 48px) clamp(20px, 2.2vw, 32px);
+  padding-block: clamp(32px, 3.4vw, 48px);
   scroll-margin-top: var(--site-bar);
 
   /* A hairline that keeps to the gutters. */
@@ -57,10 +57,6 @@
   img {
     width: 100%;
     height: auto;
-  }
-
-  .ui-link {
-    margin-top: 6px;
   }
 }
 
