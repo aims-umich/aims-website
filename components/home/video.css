@@ -1,0 +1,169 @@
+/* The two films: Meet Professor Majdi and Meet the Team. */
+
+.video {
+  padding-block: clamp(64px, 8vw, 120px);
+  transition: background-color 600ms ease;
+
+  /* House lights down. */
+  &[data-playing] {
+    background: var(--color-navy-abyss);
+  }
+}
+
+.video-layout {
+  position: relative;
+
+  h2 {
+    transition: opacity 600ms ease;
+  }
+
+  [data-playing] > & h2 {
+    opacity: 0.72;
+  }
+}
+
+.video-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-inline: calc(var(--site-gutter) * -1);
+  overflow: hidden;
+  background: #000;
+
+  iframe,
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    pointer-events: none;
+    transition: opacity var(--time-settle) ease;
+  }
+
+  /* The still holds the frame while the player starts, then makes way for it. */
+  [data-playing] & img {
+    opacity: 0;
+    transition-delay: 900ms;
+  }
+}
+
+/* The whole screen is the target; the key sits in the corner, clear of the title cards. */
+.video-play {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-offset: -6px;
+  }
+
+  span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: var(--color-maize);
+    color: var(--color-navy);
+    transform-origin: 0 100%;
+    transition:
+      transform 220ms var(--ease-settle),
+      background-color var(--time-quick) ease;
+  }
+
+  &:active span {
+    transform: scale(0.96);
+  }
+}
+
+.video-close {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: var(--site-gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--color-navy-soft);
+  font-size: 16px;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+@media (min-width: 1080px) {
+  .video-layout h2 {
+    grid-area: 1 / 1;
+    /* Kept to its own height, off the close button at the foot of the column. */
+    align-self: start;
+  }
+
+  .video-screen {
+    grid-area: 1 / 2;
+    margin-inline: 0;
+  }
+
+  .video-play span {
+    width: 88px;
+    height: 88px;
+
+    svg {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  .video-close {
+    position: static;
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: start;
+  }
+
+  .video-layout[data-side="left"] {
+    h2,
+    .video-close {
+      grid-area: 1 / 2;
+    }
+
+    .video-screen {
+      grid-area: 1 / 1;
+    }
+  }
+}
+
+/* The still settles back inside its fixed frame as the frame comes into view. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 1080px) and (prefers-reduced-motion: no-preference) {
+    .video-screen {
+      view-timeline: --video-screen;
+
+      img {
+        animation: video-settle linear both;
+        animation-timeline: --video-screen;
+        animation-range: entry 0% cover 42%;
+      }
+    }
+  }
+}
+
+@keyframes video-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-play:hover span {
+    background: var(--color-maize-bright);
+    transform: scale(1.12);
+  }
+
+  .video-close:hover {
+    color: var(--color-white);
+  }
+}

@@ -42,3 +42,8 @@ next-env.d.ts
 
 # output of scripts/optimize_media.ts
 /.media-migration/
+
+# design review captures and working briefs (local only)
+.impeccable/review/
+.impeccable/baseline/
+.impeccable/prototypes/

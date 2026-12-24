@@ -1,0 +1,79 @@
+/*
+  Back to top: a tab on the right edge, narrow enough to stay in the page margin
+  on wide screens. It is the last thing in <main> and sticks to the bottom of
+  the window, so it comes to rest above the footer and never covers it.
+*/
+
+.to-top {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  height: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(12px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms var(--ease-settle),
+    visibility 0s 180ms;
+
+  &[data-shown] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  button {
+    position: absolute;
+    right: 0;
+    bottom: 24px;
+    display: grid;
+    justify-items: center;
+    width: 46px;
+    padding: 5px 0 7px;
+    border: 1px solid var(--color-navy-line-strong);
+    border-right: 0;
+    border-radius: 3px 0 0 3px;
+    background: #000;
+    color: var(--color-white);
+    font-family: var(--font-mona), sans-serif;
+    font-size: 13px;
+    font-weight: 560;
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+    transition: border-color var(--time-quick) ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-maize);
+      outline-offset: 3px;
+    }
+  }
+
+  img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Without a wide margin the tab would cover words, so it waits for an upward scroll. */
+@media (max-width: 1359px) {
+  .to-top[data-shown][data-reading]:not(:focus-within) {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(12px);
+    transition-delay: 0s, 0s, 180ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .to-top button:hover {
+    border-color: var(--color-maize);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top {
+    transition: none;
+  }
+}

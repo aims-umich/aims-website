@@ -1,0 +1,414 @@
+/*
+  Where We Come From. The globe holds still beside (or, on small screens, above)
+  the list of places while the list scrolls past, so a choice is always seen.
+*/
+
+.where-layout {
+  position: relative;
+  padding-block: clamp(56px, 7vw, 96px) 40px;
+}
+
+.where-head {
+  position: relative;
+  z-index: 1;
+
+  /* The shared "Add" button is drawn for white ground. */
+  button {
+    flex: none;
+    border-color: var(--color-navy-line-strong);
+    background: var(--color-navy);
+    color: var(--color-white);
+
+    &:hover {
+      background: var(--color-maize);
+      color: var(--color-navy);
+    }
+  }
+}
+
+/* =================================================================== Globe */
+
+.where-stage {
+  position: sticky;
+  top: var(--site-bar);
+  z-index: 1;
+  margin: 16px calc(-1 * var(--site-gutter)) 32px;
+  border-bottom: 1px solid var(--color-navy-line);
+  background: var(--color-navy-deep);
+  overflow: hidden;
+}
+
+.where-view {
+  /* Header, globe and readout together leave at least half the screen for the list. */
+  --orb: min(82vw, 28svh, 50svh - 181px);
+  display: grid;
+  place-items: center;
+  height: calc(var(--orb) + 20px);
+}
+
+.where-orb {
+  width: var(--orb);
+  height: var(--orb);
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-navy-line);
+  stroke-width: 0.3;
+  transition: opacity 500ms ease;
+
+  .where-stage:has(canvas[data-ready]) & {
+    opacity: 0;
+  }
+}
+
+.where-orb-edge {
+  stroke-width: 0.5;
+}
+
+.where-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  transition: opacity 500ms ease;
+
+  &[data-ready] {
+    opacity: 1;
+  }
+
+  &[data-over="place"] {
+    cursor: pointer;
+  }
+
+  &[data-over="drag"] {
+    cursor: grabbing;
+  }
+}
+
+.where-tags {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgb(0 21 43 / 0.82);
+    font-size: 14px;
+    font-weight: 520;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  [data-chosen] {
+    background: var(--color-maize);
+    color: var(--color-navy);
+    font-weight: 620;
+  }
+}
+
+.where-readout {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  /* A name and two lines of connections fit, so choosing one rarely moves the list below. */
+  min-height: 88px;
+  padding: 10px var(--site-gutter);
+  background: var(--color-navy-deep);
+}
+
+.where-chosen {
+  margin-bottom: 4px;
+  font-size: 19px;
+  font-stretch: 108%;
+  font-weight: 580;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+
+.where-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -12px 0 0;
+  color: var(--color-navy-soft);
+}
+
+/* ==================================================================== List */
+
+.where-list {
+  position: relative;
+}
+
+.where-groups {
+  margin-top: 20px;
+
+  > li {
+    display: grid;
+    grid-template-columns: 7.4em 1fr;
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 22px;
+  }
+
+  button {
+    min-height: 44px;
+    text-align: left;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition:
+      color var(--time-quick) ease,
+      text-decoration-color var(--time-quick) ease;
+
+    &[data-linked] {
+      text-decoration-color: var(--color-maize);
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--color-maize);
+      font-weight: 580;
+    }
+  }
+}
+
+.where-group {
+  padding-top: 11px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.where-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-navy-line);
+}
+
+.where-toggle {
+  gap: 10px;
+
+  svg {
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+
+  &[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+}
+
+/* Ruled lines where the rows will be, at about the height they will need. */
+.where-loading {
+  height: 900px;
+  margin-top: 20px;
+  background: repeating-linear-gradient(
+    var(--color-navy-line) 0 1px,
+    transparent 1px 45px
+  );
+}
+
+.where-empty {
+  margin-top: 20px;
+}
+
+@media (min-width: 900px) {
+  .where-layout {
+    --where-gap: clamp(28px, 4vw, 72px);
+    /* The part of the row that the words take. */
+    --where-share: 0.417;
+    --stage: min(calc(100svh - var(--site-bar)), 940px);
+    display: grid;
+    grid-template-columns: calc((100% - var(--where-gap)) * var(--where-share)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--where-gap);
+    min-height: var(--stage);
+    padding-block: 0;
+  }
+
+  .where-head {
+    grid-area: 1 / 1;
+    padding-top: clamp(56px, 6vw, 88px);
+  }
+
+  .where-list {
+    grid-area: 2 / 1;
+    z-index: 1;
+    padding-block: clamp(28px, 3vw, 44px) clamp(48px, 5vw, 72px);
+  }
+
+  .where-stage {
+    display: grid;
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template-columns: subgrid;
+    align-self: start;
+    height: var(--stage);
+    z-index: 0;
+    margin-block: 0;
+    padding-inline: var(--site-gutter);
+    border-bottom: 0;
+  }
+
+  .where-view {
+    --orb: min(100%, var(--stage) * 0.84);
+    grid-column: 2;
+    height: 100%;
+    container-type: size;
+  }
+
+  .where-orb {
+    width: min(100cqw, 88cqh);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  /* Close views run past the globe's outline; they fade before they reach the words. */
+  .where-canvas {
+    --words: calc(
+      var(--site-gutter) + (100% - 2 * var(--site-gutter) - var(--where-gap)) * var(--where-share)
+    );
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent calc(var(--words) - 12px),
+        #000 calc(var(--words) + var(--where-gap) * 1.2)
+      ),
+      linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+    mask-composite: intersect;
+    /* The hidden part must not catch the pointer: that would hold the globe still. */
+    clip-path: inset(0 0 0 calc(var(--words) - 12px));
+  }
+
+  .where-readout {
+    position: absolute;
+    right: calc(var(--site-gutter) + 12px);
+    bottom: 32px;
+    width: min(312px, 27vw);
+    min-height: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--color-navy-line);
+    background: rgb(0 21 43 / 0.86);
+  }
+
+  .where-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+
+    > li {
+      grid-template-columns: clamp(88px, 7.8vw, 7em) 1fr;
+    }
+
+    button {
+      white-space: nowrap;
+    }
+
+    [data-wide] {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .where-loading {
+    height: 560px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .where-layout {
+    --where-share: 0.462;
+  }
+
+  .where-groups {
+    column-gap: 20px;
+    font-size: 16px;
+
+    > li {
+      grid-template-columns: 94px 1fr;
+    }
+
+    ul {
+      column-gap: 16px;
+    }
+  }
+
+  .where-group {
+    font-size: 14px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .where-groups button {
+    min-height: 38px;
+  }
+
+  .where-group {
+    padding-top: 8px;
+  }
+
+  .where-groups button:hover {
+    text-decoration-color: var(--color-white);
+  }
+
+  .where-clear:hover {
+    color: var(--color-white);
+  }
+}
+
+/* Without WebGL: the words about the choice, then the list across the full width. */
+.where-layout[data-flat] {
+  display: block;
+  min-height: 0;
+
+  .where-stage {
+    display: block;
+    z-index: 2;
+    height: auto;
+    margin-block: 12px 24px;
+    padding-inline: 0;
+    border-bottom: 1px solid var(--color-navy-line);
+  }
+
+  .where-readout {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-height: 84px;
+    padding: 12px var(--site-gutter) 14px;
+    border: 0;
+    background: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .where-layout[data-flat] .where-groups {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* A phone on its side has no room for both, so the globe scrolls away. */
+@media (max-width: 899px) and (max-height: 560px) {
+  .where-stage {
+    position: relative;
+    top: auto;
+  }
+}

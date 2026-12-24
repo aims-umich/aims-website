@@ -1,0 +1,1029 @@
+/*
+  The navy pages. Two parts: "ui-" classes are the shared building blocks (see
+  ui.tsx for components that wrap them), and "home-" classes belong to one
+  section of the home page. Colors and easing come from the tokens in
+  app/globals.css.
+
+  Text styles are set on .ui-section, never on the page, because the home page
+  still holds white sections that keep their own.
+*/
+
+/* Only the ground behind the page; it shows when scrolling past either end. */
+html:has(.home) {
+  background: var(--color-navy-abyss);
+  scrollbar-color: #2c5c90 var(--color-navy-abyss);
+
+  body {
+    background: var(--color-navy-abyss);
+  }
+
+  .site-footer {
+    margin-top: 0;
+  }
+}
+
+.home {
+  padding-top: var(--site-bar);
+  overflow-x: clip;
+}
+
+/* ========================================================= Building blocks */
+
+.ui-section {
+  position: relative;
+  background: var(--color-navy);
+  color: var(--color-white);
+  color-scheme: dark;
+  font-family: var(--font-mona), sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scroll-margin-top: var(--site-bar);
+
+  &[data-ground="deep"] {
+    background: var(--color-navy-deep);
+  }
+
+  ::selection {
+    background: var(--color-maize);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-maize);
+    outline-offset: 3px;
+  }
+}
+
+/* Hairline between two navy bands. */
+.ui-section + .ui-section {
+  border-top: 1px solid var(--color-navy-line);
+}
+
+.ui-wrap {
+  width: 100%;
+  padding-inline: var(--site-gutter);
+}
+
+.ui-ledger {
+  display: grid;
+  gap: 28px;
+}
+
+/*
+  The two grids of a section head. Its second column starts either beside the
+  narrow name column (ui-ledger) or at the middle of the page (ui-halves).
+  Content under a head that keeps its start takes ui-halves too; the stacked gap
+  is weak, so a section may set its own.
+*/
+:where(.ui-halves) {
+  display: grid;
+  row-gap: 24px;
+}
+
+/* Words beside a heading share its first line. */
+.ui-head {
+  align-items: first baseline;
+}
+
+/*
+  Type, largest to smallest. ui-display is the page title. A section's h2 is
+  ui-heading across the page, or ui-title in the narrow name column; both stay
+  smaller than ui-display at every width.
+*/
+.ui-display,
+.ui-heading,
+.ui-title,
+.ui-subheading {
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.ui-display {
+  max-width: 11.2em;
+  font-size: clamp(2.3rem, 10.4vw, 3.6rem);
+  font-stretch: 114%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.ui-heading {
+  max-width: 17em;
+  font-size: clamp(2.05rem, 4.7vw, 4.5rem);
+}
+
+.ui-title {
+  font-size: clamp(2rem, 3.7vw, 3.6rem);
+  line-height: 1.04;
+}
+
+.ui-subheading {
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+}
+
+.ui-lead {
+  max-width: 34em;
+  color: var(--color-navy-soft);
+  font-size: clamp(1.2rem, 1.75vw, 1.65rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.ui-body {
+  max-width: 36em;
+  color: var(--color-navy-soft);
+  font-size: clamp(1.06rem, 1.3vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ui-label {
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  font-weight: 560;
+}
+
+.ui-caption {
+  color: var(--color-navy-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Rows of links or facts, separated by hairlines. */
+.ui-rows > li {
+  border-top: 1px solid var(--color-navy-line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--color-navy-line);
+  }
+}
+
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 560;
+
+  > span {
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+
+  svg {
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding-inline: clamp(15px, 1.6vw, 22px);
+  border: 1px solid var(--color-navy-line-strong);
+  border-radius: 3px;
+  background: rgb(0 21 43 / 0.72);
+  font-size: 16px;
+  font-weight: 580;
+  white-space: nowrap;
+  transition:
+    background-color var(--time-quick) ease,
+    border-color var(--time-quick) ease,
+    transform 140ms var(--ease-settle);
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.ui-button-primary {
+  border-color: var(--color-maize);
+  background: var(--color-maize);
+  color: var(--color-navy);
+}
+
+.ui-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-navy-line);
+
+  img {
+    object-fit: cover;
+  }
+
+  &[data-tint] {
+    img {
+      transition: filter var(--time-settle) ease;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #cfe1f5;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      transition: opacity var(--time-settle) ease;
+    }
+
+    /* For a diagram on white, whose own colors turn muddy under the full tint. */
+    &[data-tint="light"]::after {
+      background: #eaf3fd;
+    }
+  }
+}
+
+/* Cooled until looked at. Screens without hover always show true color. */
+@media (hover: hover) {
+  .ui-frame[data-tint="full"] img {
+    filter: saturate(0.88);
+  }
+
+  :is(.ui-reveal, .ui-frame):is(:hover, :focus-within) {
+    &.ui-frame[data-tint] img,
+    .ui-frame[data-tint] img {
+      filter: none;
+    }
+
+    &.ui-frame[data-tint]::after,
+    .ui-frame[data-tint]::after {
+      opacity: 0;
+    }
+  }
+}
+
+@media (hover: none) {
+  .ui-frame[data-tint]::after {
+    display: none;
+  }
+}
+
+/* A picture and the link under it, acting as one target. */
+.ui-reveal {
+  position: relative;
+
+  .ui-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.ui-plate {
+  display: grid;
+  place-items: center;
+  padding: 20px 24px;
+  border-radius: 3px;
+  background: #f4f8fc;
+  color: var(--color-navy);
+}
+
+@media (min-width: 900px) {
+  .ui-halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .ui-ledger {
+    grid-template-columns: 3fr 9fr;
+    gap: 32px;
+
+    /* The name column on the right, for a picture that starts at the left edge. */
+    &[data-side="left"] {
+      grid-template-columns: 9fr 3fr;
+    }
+  }
+}
+
+/* Beside the core rather than under it, so it is sized by the width it shares. */
+@media (min-width: 1080px), (min-width: 720px) and (min-aspect-ratio: 95/100) {
+  .ui-display {
+    font-size: clamp(2.8rem, 5.25vw, 6rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-link:hover > span {
+    text-decoration-color: var(--color-maize);
+  }
+
+  .ui-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  .ui-button:hover {
+    border-color: var(--color-white);
+    background: var(--color-navy);
+  }
+
+  .ui-button-primary:hover {
+    border-color: var(--color-maize-bright);
+    background: var(--color-maize-bright);
+  }
+}
+
+/* ==================================================================== Hero */
+
+.home-hero {
+  display: flex;
+  min-height: max(620px, calc(100svh - var(--site-bar)));
+  overflow: hidden;
+  background: var(--color-navy-abyss);
+  isolation: isolate;
+}
+
+.home-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+
+  img,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+}
+
+.home-core-canvas {
+  opacity: 0;
+  transition: opacity 600ms ease;
+
+  &[data-ready] {
+    opacity: 1;
+  }
+}
+
+/*
+  Darkens the ground behind the words. It must stay clear of the fuel, whose
+  colors are read against the legend. On tall screens the core is in the upper
+  part and the words are under it; the fuel ends 61% of the way up.
+*/
+.home-scene-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(0 21 43 / 0.98) 0%,
+    rgb(0 21 43 / 0.94) 50%,
+    rgb(0 21 43 / 0.8) 56%,
+    rgb(0 21 43 / 0) 61%
+  );
+}
+
+.home-hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 32px;
+  padding-bottom: 28px;
+  pointer-events: none;
+
+  a,
+  .home-readout {
+    pointer-events: auto;
+  }
+}
+
+.home-hero-welcome {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 480;
+  line-height: 1.35;
+
+  span {
+    display: block;
+    color: var(--color-navy-soft);
+    font-weight: 400;
+  }
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.home-readout {
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.home-drum {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  column-gap: 14px;
+  align-items: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  label {
+    align-self: end;
+    font-weight: 560;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-maize);
+    outline-offset: 10px;
+
+    input {
+      outline: none;
+    }
+  }
+}
+
+.home-drum-dial {
+  grid-row: 1 / 4;
+  align-self: start;
+  width: 60px;
+  fill: none;
+  stroke: var(--color-navy-line-strong);
+  stroke-width: 1.5;
+}
+
+.home-drum-core {
+  stroke: var(--color-white);
+  stroke-width: 2;
+}
+
+.home-drum-absorber {
+  stroke: var(--color-maize);
+  stroke-width: 4;
+  transform: rotate(calc(var(--drum-angle) * 1deg));
+}
+
+.home-drum-value {
+  align-self: end;
+  justify-self: end;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-drum-track {
+  position: relative;
+  grid-column: 2 / 4;
+  height: 30px;
+
+  svg {
+    position: absolute;
+    inset: 11px 0 auto;
+    width: 100%;
+    height: 10px;
+    overflow: visible;
+    stroke: var(--color-navy-line-strong);
+    stroke-width: 1;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: calc(100% + 12px);
+    height: 100%;
+    margin: 0 -6px;
+    appearance: none;
+    background: transparent;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  input::-webkit-slider-runnable-track {
+    height: 30px;
+    background: linear-gradient(var(--color-navy-line-strong), var(--color-navy-line-strong)) 6px 20px /
+      calc(100% - 12px) 1px no-repeat;
+  }
+
+  input::-moz-range-track {
+    height: 1px;
+    background: var(--color-navy-line-strong);
+  }
+
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 24px;
+    margin-top: 3px;
+    border: 4px solid transparent;
+    border-radius: 0;
+    background: var(--color-maize) padding-box;
+  }
+
+  input::-moz-range-thumb {
+    width: 4px;
+    height: 24px;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-maize);
+  }
+}
+
+.home-drum-ends {
+  display: flex;
+  grid-column: 2 / 4;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-navy-soft);
+  font-size: 13px;
+}
+
+.home-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-navy-line);
+  color: var(--color-navy-soft);
+  font-size: 13px;
+
+  > span:first-child {
+    color: var(--color-white);
+    font-weight: 560;
+  }
+}
+
+.home-legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  i {
+    width: 72px;
+    height: 8px;
+  }
+}
+
+.home-legend-note {
+  margin-left: auto;
+}
+
+/*
+  The core to the right of the words. The shape is the one at which the scene and
+  its still change to the wide view (core-scene.ts, HeroPoster.tsx).
+*/
+@media (min-width: 720px) and (min-aspect-ratio: 95/100) {
+  .home-scene {
+    container-type: size;
+
+    /*
+      The core ends above the readout at any height, so the readout's shade never
+      falls on the fuel, where it would read as lower power.
+    */
+    img,
+    canvas {
+      --core-height: min(100cqh, 131.6cqh - 263px);
+      height: var(--core-height);
+      mask-image: linear-gradient(to top, transparent, #000 max(0px, (200px - 24%) * 2));
+    }
+
+    /* The still keeps its own shape against the right edge, as the live scene does. */
+    img {
+      right: min(0px, (100cqw - var(--core-height) * 2200 / 1263) / 2);
+      left: auto;
+      width: auto;
+      max-width: none;
+      aspect-ratio: 2200 / 1263;
+    }
+  }
+
+  .home-scene-shade {
+    background:
+      radial-gradient(
+        max(33vw, 460px) 160px at calc(100% - 210px) calc(100% - 60px),
+        rgb(0 21 43 / 0.96) 30%,
+        rgb(0 21 43 / 0.86) 62%,
+        rgb(0 21 43 / 0)
+      ),
+      linear-gradient(
+        72deg,
+        rgb(0 21 43 / 0.94) 6%,
+        rgb(0 21 43 / 0.86) 36%,
+        rgb(0 21 43 / 0.62) 46%,
+        rgb(0 21 43 / 0) 53%
+      );
+  }
+}
+
+@media (min-width: 1080px), (min-width: 720px) and (min-aspect-ratio: 95/100) {
+  .home-hero-content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 48px;
+  }
+
+  .home-hero-welcome {
+    margin-top: 28px;
+    font-size: 22px;
+  }
+
+  .home-actions {
+    margin-top: 30px;
+  }
+
+  .home-readout {
+    flex: none;
+    width: 340px;
+  }
+}
+
+/* =================================================================== About */
+
+.home-about {
+  padding-top: clamp(64px, 9vw, 136px);
+}
+
+.home-mission {
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+.home-photo {
+  margin-top: clamp(48px, 7vw, 104px);
+
+  figcaption {
+    padding: 14px var(--site-gutter) 24px;
+  }
+}
+
+.home-photo-frame {
+  position: relative;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  background: var(--color-navy-deep);
+
+  img {
+    object-fit: cover;
+    object-position: 50% 88%;
+  }
+}
+
+/* The label names the section from the name column, or as the photo's caption without one. */
+@media (max-width: 1079.98px) {
+  .home-about .ui-ledger > :first-child {
+    display: none;
+  }
+}
+
+@media (min-width: 1080px) {
+  .home-photo figcaption {
+    display: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .home-photo-frame {
+    aspect-ratio: 2.1;
+
+    img {
+      object-position: 50% 82%;
+    }
+  }
+}
+
+/* ============================================================ Affiliations */
+
+.home-affiliations {
+  padding-block: clamp(48px, 5vw, 80px);
+
+  /*
+    The logo files are painted on the page's navy, so their rows sit on a plate
+    of that navy. The marks themselves are never recolored.
+  */
+  .home-affiliations-plate {
+    background: var(--color-navy);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px clamp(16px, 2.2vw, 32px);
+  }
+
+  img {
+    --h: 35px;
+    flex: none;
+    width: auto;
+    max-width: none;
+    /* The files carry different padding; these heights equalize the block Ms. */
+    height: calc(var(--h) * 425 / 300);
+    margin-left: calc(var(--h) * -28 / 300);
+  }
+
+  li:last-child img {
+    height: calc(var(--h) * 326 / 228);
+    margin-left: calc(var(--h) * -42 / 228);
+  }
+
+  svg {
+    flex: none;
+    color: var(--color-navy-soft);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
+@media (min-width: 720px) {
+  .home-affiliations img {
+    --h: 46px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-affiliations a:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* ========================================================== Research focus */
+
+.home-research-head {
+  padding-block: clamp(64px, 8vw, 120px) clamp(40px, 5vw, 80px);
+}
+
+.home-tabs,
+.home-stage-schematic {
+  display: none;
+}
+
+.home-group {
+  padding-block: 44px 36px;
+  border-top: 1px solid var(--color-navy-line);
+  scroll-margin-top: var(--site-bar);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.home-group-line {
+  margin-top: 12px;
+  color: var(--color-navy-soft);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.home-group-schematic {
+  margin-top: 28px;
+
+  .home-mechanism {
+    height: min(112vw, 520px);
+  }
+
+  .home-schematic-caption {
+    margin-top: 16px;
+  }
+}
+
+.home-schematic-caption {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+
+  span {
+    opacity: 0.8;
+  }
+}
+
+.home-mechanism {
+  display: block;
+  width: 100%;
+}
+
+.home-group-figure {
+  margin-top: 28px;
+
+  .ui-link {
+    margin-top: 12px;
+  }
+}
+
+.home-figure {
+  aspect-ratio: 1.838;
+
+  /* Data figures are shown whole, on the black they were plotted on. */
+  &:has([data-figure="data"]) {
+    background: #000;
+  }
+
+  [data-figure="data"] {
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 720px) {
+  /* The unpinned stack on wide screens: words and picture beside the schematic. */
+  .home-group {
+    display: grid;
+    grid-template-columns: 5fr 8fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(28px, 4vw, 64px);
+    padding-block: 64px;
+  }
+
+  .home-group > * {
+    grid-column: 1;
+  }
+
+  .home-group .home-group-schematic {
+    grid-area: 1 / 2 / -1 / 3;
+    margin-top: 0;
+  }
+
+  .home-group-schematic .home-mechanism {
+    height: clamp(420px, 48vw, 620px);
+  }
+}
+
+/*
+  Pinned: the stage holds still while the track scrolls past behind the header.
+  One viewport of scrolling per group. Keep the query in step with
+  ResearchFocus.tsx.
+*/
+@media (min-width: 1080px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .home-track {
+    --stage: calc(100svh - var(--site-bar));
+    height: calc(var(--stage) + 4 * 100svh);
+  }
+
+  .home-stage {
+    position: sticky;
+    top: var(--site-bar);
+    display: flex;
+    flex-direction: column;
+    height: var(--stage);
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  .home-tabs {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--color-navy-line);
+
+    button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 64px;
+      padding-inline: 20px;
+      border-left: 1px solid var(--color-navy-line);
+      color: var(--color-navy-soft);
+      font-size: 15.5px;
+      font-weight: 520;
+      white-space: nowrap;
+      transition: color var(--time-quick) ease;
+
+      &:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      &:focus-visible {
+        outline-offset: -5px;
+      }
+
+      /* How much of this group's stop has been scrolled. */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: var(--color-maize);
+        transform: scaleX(var(--seen, 0));
+        transform-origin: left;
+      }
+
+      &[aria-current] {
+        color: var(--color-white);
+
+        svg {
+          color: var(--color-maize);
+        }
+      }
+    }
+  }
+
+  .home-stage-body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 5fr 8fr;
+    min-height: 0;
+  }
+
+  .home-groups {
+    position: relative;
+  }
+
+  .home-group {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px clamp(28px, 3.4vw, 56px) 28px 0;
+    border-top: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition:
+      opacity 140ms ease,
+      transform 0s 140ms;
+
+    &[data-active] {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+      transition:
+        opacity var(--time-settle) ease 120ms,
+        transform 420ms var(--ease-settle) 120ms;
+    }
+  }
+
+  .home-group-schematic {
+    display: none;
+  }
+
+  .home-group-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+
+    .home-figure {
+      width: 100%;
+      min-height: 120px;
+    }
+
+    .ui-link {
+      flex: none;
+    }
+  }
+
+  .home-stage-schematic {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 36px 0 26px clamp(28px, 3.4vw, 56px);
+    border-left: 1px solid var(--color-navy-line);
+
+    /* The words arrive with their diagram; the delay is in step with MechanismCanvas.tsx. */
+    .home-schematic-caption {
+      animation: home-caption 250ms ease 350ms backwards;
+    }
+  }
+
+  .home-stage-canvas {
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 20px;
+
+    .home-mechanism {
+      height: 100%;
+    }
+  }
+}
+
+@keyframes home-caption {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-tabs button:hover {
+    color: var(--color-white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-section *,
+  .ui-section *::before,
+  .ui-section *::after {
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Mona_Sans, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
+import "@/components/site/site.css";
 import { ThemeProvider } from "./provider";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
 import { Analytics } from "@vercel/analytics/next"
 import { siteConfig, organizationJsonLd } from "@/lib/seo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// The site chrome and the redesigned pages. Its width axis separates display
+// type from text.
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Variables and equations inside the schematics.
+const stix = STIX_Two_Text({
+  variable: "--font-stix",
+  subsets: ["latin", "greek"],
+  style: ["normal", "italic"],
+  weight: "400",
+  preload: false,
 });
 
 const HOME_TITLE =
@@ -92,7 +100,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${mona.variable} ${stix.variable} antialiased`}
       >
         <script
           type="application/ld+json"
@@ -100,7 +108,7 @@ export default function RootLayout({
             __html: JSON.stringify(organizationJsonLd()),
           }}
         />
-        <Navbar />
+        <Header />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -108,7 +116,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Analytics />
-          {children}
+          <div id="content" tabIndex={-1} className="outline-none">
+            {children}
+          </div>
         </ThemeProvider>
         <Footer />
       </body>

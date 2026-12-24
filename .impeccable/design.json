@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T00:57:16Z",
+  "title": "Design System: AIMS Lab",
+  "extensions": {
+    "colorMeta": {
+      "navy-abyss": {
+        "role": "neutral-ground",
+        "displayName": "Navy Abyss",
+        "canonical": "#00152b",
+        "tonalRamp": [
+          "#020c18",
+          "#112539",
+          "#2b455e",
+          "#4b6681",
+          "#6e89a6",
+          "#91aecc",
+          "#bcd0e6",
+          "#e5f0fb"
+        ]
+      },
+      "navy-deep": {
+        "role": "neutral-ground",
+        "displayName": "Navy Deep",
+        "canonical": "#001a35",
+        "tonalRamp": [
+          "#010c1a",
+          "#0e253d",
+          "#284463",
+          "#486686",
+          "#6a89ab",
+          "#8eaed2",
+          "#b9d0ea",
+          "#e4f0fd"
+        ]
+      },
+      "navy": {
+        "role": "neutral-ground",
+        "displayName": "Navy",
+        "canonical": "#00274c",
+        "tonalRamp": [
+          "#000b1e",
+          "#052544",
+          "#1e446b",
+          "#406690",
+          "#6289b5",
+          "#86afdc",
+          "#b4d1f2",
+          "#e3f0ff"
+        ]
+      },
+      "navy-raised": {
+        "role": "neutral-raised",
+        "displayName": "Navy Raised",
+        "canonical": "#0a3a6c",
+        "tonalRamp": [
+          "#000a22",
+          "#00234b",
+          "#154376",
+          "#38659b",
+          "#5a89c1",
+          "#7eaee9",
+          "#afd1fb",
+          "#e4f0fe"
+        ]
+      },
+      "navy-line": {
+        "role": "neutral-line",
+        "displayName": "Navy Line",
+        "canonical": "#1d4a7a",
+        "tonalRamp": [
+          "#000b21",
+          "#002449",
+          "#164373",
+          "#396698",
+          "#5b89be",
+          "#7fafe5",
+          "#afd1f9",
+          "#e4f0fe"
+        ]
+      },
+      "navy-line-strong": {
+        "role": "neutral-line",
+        "displayName": "Navy Line Strong",
+        "canonical": "#4577ad",
+        "tonalRamp": [
+          "#000b20",
+          "#002449",
+          "#0f4375",
+          "#34669a",
+          "#578ac1",
+          "#7bafe9",
+          "#add2fb",
+          "#e4f0fe"
+        ]
+      },
+      "navy-soft": {
+        "role": "neutral-text",
+        "displayName": "Navy Soft",
+        "canonical": "#c3d7ec",
+        "tonalRamp": [
+          "#050c14",
+          "#182532",
+          "#344455",
+          "#546578",
+          "#76889c",
+          "#9aadc1",
+          "#c2d0de",
+          "#e8eff7"
+        ]
+      },
+      "maize": {
+        "role": "primary",
+        "displayName": "Maize",
+        "canonical": "#ffcb05",
+        "tonalRamp": [
+          "#110a00",
+          "#2e2200",
+          "#534000",
+          "#7a6001",
+          "#a48104",
+          "#d0a509",
+          "#edca69",
+          "#ffedc0"
+        ]
+      },
+      "maize-bright": {
+        "role": "primary-hover",
+        "displayName": "Maize Bright",
+        "canonical": "#ffd94a",
+        "tonalRamp": [
+          "#100a00",
+          "#2d2300",
+          "#504101",
+          "#776103",
+          "#a08400",
+          "#cba802",
+          "#e6cd75",
+          "#fbefc5"
+        ]
+      },
+      "white": {
+        "role": "neutral-text",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#cecece",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page title, once per page, from 1080px or from 720px in landscape."
+      },
+      "display-stacked": {
+        "displayName": "Display Stacked",
+        "purpose": "The page title on narrow and portrait screens."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "A section's h2 across the page or in a SectionHead."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A section's h2 in the narrow name column, and large h3s."
+      },
+      "subheading": {
+        "displayName": "Subheading",
+        "purpose": "h3 for a story, paper, or list."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening statement of a section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Section intros and descriptions."
+      },
+      "base": {
+        "displayName": "Base",
+        "purpose": "Default text inside a section."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section name in the name column, or the name under a photo."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Schematic captions, hints and counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "submenu",
+        "value": "0 24px 48px -12px rgb(0 8 18 / 0.7)",
+        "purpose": "The Research menu in the header, the only surface that floats over content."
+      },
+      {
+        "name": "active-edge",
+        "value": "inset 0 -2px 0 var(--color-maize)",
+        "purpose": "Current header link and active switch view; a mark, not depth."
+      }
+    ],
+    "motion": [
+      {
+        "name": "time-quick",
+        "value": "160ms",
+        "purpose": "Hover and state color changes."
+      },
+      {
+        "name": "time-settle",
+        "value": "280ms",
+        "purpose": "Content fades and picture tint."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Anything that moves."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small",
+        "value": "720px"
+      },
+      {
+        "name": "halves",
+        "value": "900px"
+      },
+      {
+        "name": "ledger",
+        "value": "1080px"
+      },
+      {
+        "name": "wide-sponsors",
+        "value": "1200px"
+      },
+      {
+        "name": "wide-people",
+        "value": "1360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a view (ButtonLink primary).",
+      "html": "<button class=\"ds-btn-primary\">See the research</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 1px solid; border-radius: 3px; border-color: var(--color-maize); background: var(--color-maize); color: var(--color-navy); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 16px; font-weight: 580; line-height: 1.55; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-primary:hover { border-color: var(--color-maize-bright); background: var(--color-maize-bright); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action (ButtonLink).",
+      "html": "<button class=\"ds-btn-secondary\">Meet the members</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 1px solid; border-radius: 3px; border-color: var(--color-navy-line-strong); background: rgb(0 21 43 / 0.72); color: var(--color-white); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 16px; font-weight: 580; line-height: 1.55; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-secondary:hover { border-color: var(--color-white); background: var(--color-navy); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; } .ds-btn-secondary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Underlined link with a maize arrow (TextLink).",
+      "html": "<a class=\"ds-link\" href=\"#\"><span>Read more</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--color-white); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 17px; font-weight: 560; text-decoration: none; } .ds-link span { text-decoration: underline; text-decoration-color: var(--color-navy-line-strong); text-decoration-thickness: 1px; text-underline-offset: 7px; transition: text-decoration-color 160ms ease; } .ds-link svg { color: var(--color-maize); transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-link:hover span, .ds-link:active span { text-decoration-color: var(--color-maize); } .ds-link:hover svg { transform: translateX(4px); } .ds-link:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Fixed 72px abyss bar; the current page has a maize bottom edge.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Home</a><a class=\"ds-nav-link\" href=\"#\">Culture</a><a class=\"ds-nav-link\" href=\"#\">News</a><a class=\"ds-nav-link\" href=\"#\">Members</a></nav>",
+      "css": ".ds-nav { display: flex; height: 71px; border-bottom: 1px solid var(--color-navy-line); background: var(--color-navy-abyss); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; } .ds-nav-link { display: flex; align-items: center; padding: 0 16px; color: var(--color-navy-soft); font-size: 15.5px; font-weight: 480; text-decoration: none; transition: color 160ms ease; } .ds-nav-link:hover, .ds-nav-link:active { color: var(--color-white); } .ds-nav-link[aria-current=page] { color: var(--color-white); box-shadow: inset 0 -2px 0 var(--color-maize); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-maize); outline-offset: -6px; }"
+    },
+    {
+      "name": "View Switch",
+      "kind": "custom",
+      "refersTo": "view-switch-active",
+      "description": "Two views of the same content (.people-switch).",
+      "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Arrange people\"><button class=\"ds-switch-item\" aria-pressed=\"true\">View By Status</button><button class=\"ds-switch-item\" aria-pressed=\"false\">View By Group</button></div>",
+      "css": ".ds-switch { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-navy-line-strong); border-radius: 3px; } .ds-switch-item { min-height: 48px; padding: 0 22px; border: 0; background: transparent; color: var(--color-navy-soft); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 16px; font-weight: 560; white-space: nowrap; cursor: pointer; transition: color 160ms ease; } .ds-switch-item:hover, .ds-switch-item:active { color: var(--color-white); } .ds-switch-item[aria-pressed=true] { background: var(--color-navy-raised); color: var(--color-white); box-shadow: inset 0 -2px 0 var(--color-maize); } .ds-switch-item:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "choice-chip",
+      "description": "Radio choice in the join form.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input class=\"ds-chip-input\" type=\"radio\" name=\"ds-status\" checked>PhD student</label><label class=\"ds-chip\"><input class=\"ds-chip-input\" type=\"radio\" name=\"ds-status\">MS student</label></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--color-navy-line-strong); border-radius: 3px; color: var(--color-white); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 15.5px; font-weight: 520; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; } .ds-chip-input { position: absolute; opacity: 0; pointer-events: none; } .ds-chip:hover, .ds-chip:active { border-color: var(--color-white); } .ds-chip:has(:checked) { border-color: var(--color-maize); background: var(--color-navy-raised); } .ds-chip:has(:focus-visible) { outline: 2px solid var(--color-maize); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "description": "Bare field on a rule that turns maize on focus (.join-name).",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your name</span><input class=\"ds-field-input\" type=\"text\"></label>",
+      "css": ".ds-field { display: grid; max-width: 420px; font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; } .ds-field-label { color: var(--color-navy-soft); font-size: 14px; line-height: 1.3; } .ds-field-input { width: 100%; height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--color-navy-line-strong); border-radius: 0; background: transparent; color: var(--color-white); caret-color: var(--color-maize); font: inherit; font-size: 22px; font-weight: 560; letter-spacing: -0.012em; } .ds-field-input:focus, .ds-field-input:focus-visible { outline: none; border-bottom-color: var(--color-maize); box-shadow: 0 1px 0 var(--color-maize); }"
+    },
+    {
+      "name": "Ruled Rows",
+      "kind": "custom",
+      "description": "Links or facts between hairlines, in place of cards (.ui-rows).",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\"><a class=\"ds-row-link\" href=\"#\">Nuclear Power Reactors</a></li><li class=\"ds-row\"><a class=\"ds-row-link\" href=\"#\">Nuclear Reactor Safety</a></li></ul>",
+      "css": ".ds-rows { margin: 0; padding: 0; list-style: none; font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; } .ds-row { border-top: 1px solid var(--color-navy-line); } .ds-row:last-child { border-bottom: 1px solid var(--color-navy-line); } .ds-row-link { display: flex; align-items: center; min-height: 50px; color: var(--color-white); font-size: 17px; text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color 160ms ease; } .ds-row-link:hover, .ds-row-link:active { text-decoration-color: var(--color-maize); } .ds-row-link:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tinted Frame",
+      "kind": "custom",
+      "description": "Stock art, cooled at rest and in true color on hover or focus (Frame tint). Never for people, logos, or data figures.",
+      "html": "<div class=\"ds-frame\" tabindex=\"0\" role=\"img\" aria-label=\"Sample artwork\"><div class=\"ds-frame-art\"></div></div>",
+      "css": ".ds-frame { position: relative; max-width: 420px; aspect-ratio: 1.838; overflow: hidden; border: 1px solid var(--color-navy-line); } .ds-frame-art { position: absolute; inset: 0; background: linear-gradient(120deg, #e8eef5, #8fb8a0 55%, #d9a441); filter: saturate(0.88); transition: filter 280ms ease; } .ds-frame::after { content: ''; position: absolute; inset: 0; background: #cfe1f5; mix-blend-mode: multiply; pointer-events: none; transition: opacity 280ms ease; } .ds-frame:hover .ds-frame-art, .ds-frame:focus-visible .ds-frame-art, .ds-frame:active .ds-frame-art { filter: none; } .ds-frame:hover::after, .ds-frame:focus-visible::after, .ds-frame:active::after { opacity: 0; } .ds-frame:focus-visible { outline: 2px solid var(--color-maize); outline-offset: 3px; }"
+    },
+    {
+      "name": "Relative Power Legend",
+      "kind": "custom",
+      "description": "The shared data ramp, always with its Illustrative label when the data is modelled (.home-legend).",
+      "html": "<div class=\"ds-legend\"><strong class=\"ds-legend-name\">Relative power</strong><span>Low</span><i class=\"ds-legend-ramp\"></i><span>High</span><span class=\"ds-legend-note\">Illustrative</span></div>",
+      "css": ".ds-legend { display: flex; align-items: center; gap: 8px; max-width: 340px; padding-top: 14px; border-top: 1px solid var(--color-navy-line); color: var(--color-navy-soft); font-family: var(--font-mona), sans-serif; -webkit-font-smoothing: antialiased; font-size: 13px; } .ds-legend-name { margin-right: 6px; color: var(--color-white); font-weight: 560; } .ds-legend-ramp { width: 72px; height: 8px; background: linear-gradient(to right, rgb(9 48 92), rgb(14 84 158), rgb(47 134 219), rgb(150 203 250), rgb(255 255 255)); } .ds-legend-note { margin-left: auto; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Deep Navy Cinematic",
+    "overview": "The page is a dark Michigan navy field where the lab's own subject matter is the picture: a reactor core the visitor can operate, schematics of real methods, a globe of where members come from, and photos of the people.\nEverything around those pictures stays quiet: white and blue-tinted text, one-pixel rules, square-edged pictures, and very little maize.\n\nThe home page (`app/page.tsx`) and the site header and footer (`components/site/`) are built this way.\nThe inner pages (`/culture`, `/news`, `/research`, `/members`, `/teaching`, `/gallery`) still use the old white design and are to be rebuilt on this system.\n\nIt refuses the pale lab template of centered headings on white.",
+    "keyCharacteristics": [
+      "Full-width navy bands that alternate between two grounds, separated by hairlines.",
+      "Left-aligned headings in one wide-set sans family, with the page title always the largest.",
+      "A narrow name column beside wide content, or a heading and its intro split at the middle of the page.",
+      "Maize only where something is active, chosen, or to be pressed.",
+      "Visuals drawn from the science, labelled \"Illustrative\" unless they show real data.",
+      "Flat surfaces: depth comes from ground color, not shadow."
+    ],
+    "rules": [
+      {
+        "name": "The Rationed Maize Rule",
+        "body": "Maize marks one primary action per view, the active or selected state, and the absorber and selection markers in the schematics and globe. The other standing uses are the focus ring, text selection, hover and progress highlights (link underlines, portrait borders, the lit path in the people tree, the line under the Research Focus tabs), small arrows and icons, the slider thumb, the skip link, the video play key, and the open place and prompt in the join form. It is never a section ground, a heading color, or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Alternating Grounds Rule",
+        "body": "Consecutive sections switch between `ground=\"navy\"` and `ground=\"deep\"`; navy abyss is kept for the hero, the header and the footer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Title Is Largest Rule",
+        "body": "No h2 is larger than `.ui-display` at any width: use `.ui-heading` across the page and `.ui-title` in the name column, and add no other h2 size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lab's Own Words Rule",
+        "body": "Headings and paragraphs on the home page are the principal investigator's wording and stay verbatim; only short functional labels (buttons, alt text, captions, filter names) may be added.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do build new pages from `Section`, `SectionHead`, `Ledger`, `TextLink`, `ButtonLink` and `Frame` before writing new classes.",
+      "Do keep every existing image when a page is rebuilt.",
+      "Do show photos of people in true color at all times.",
+      "Do tint stock art and diagrams at rest, and show their true color on hover or focus.",
+      "Do show logos, and figures whose colors are data, untinted on a light plate, or on their own dark ground when the file was made on one.",
+      "Do make every scientific visual accurate, and label each schematic \"Illustrative\" unless it shows real data.",
+      "Do link stored images as `/media/<path>`, using `toMediaUrl` from `lib/images/media.ts`.",
+      "Do use the logo through `components/site/Logo.tsx` on navy.",
+      "Do give every interactive element a visible maize focus ring, and aim for targets of at least 44px.",
+      "Do give every animated or WebGL visual a still, reduced-motion state."
+    ],
+    "donts": [
+      "Don't redraw, recolor or retype the logo; the reversed cuts come from the original paths.",
+      "Don't put more than one maize primary button in a view.",
+      "Don't rewrite the principal investigator's headings or paragraphs.",
+      "Don't stack a small label above a heading; put it in the name column, or use it as the caption of a photo.",
+      "Don't link an image by its Supabase URL; ESLint rejects `getPublicUrl` and the build fails.",
+      "Don't wrap content in shadowed or rounded cards; use hairline rows and columns.",
+      "Don't use STIX Two outside mathematics.",
+      "Don't place two sections with the same ground next to each other."
+    ]
+  }
+}

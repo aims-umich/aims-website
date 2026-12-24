@@ -19,9 +19,9 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 ## Layout
 
 - `app/` - App Router routes: `research/` (`computing`, `controls`, `reactors`, `software-datasets`), `members/[slug]`, `news/[slug]`, `gallery/` (with `ui/`), `culture/`, `teaching/`, and `auth/` (`callback`, `auth-code-error`).
-- `components/` - React components, including `admin/`, `research/`, and `ui/` subfolders.
+- `components/` - React components: `site/` (header, footer, logo, shared by every page), `home/` (the home page sections, each with its own stylesheet, built on the primitives in `home/ui.tsx` and `home/home.css`), `admin/`, `research/`, and `ui/`.
 - `data/` - typed content sources: `members.ts`, `news.ts`, `research.ts`, `software-datasets.ts`.
-- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `getImages.ts`, `seo.ts`, `utils.ts`.
+- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `seo.ts`, `utils.ts`.
 - `proxy.ts` - Supabase session refresh on each request (Next 16's name for `middleware.ts`).
 - `app/globals.css` - Tailwind 4 theme and config; there is no `tailwind.config.ts`.
 - `app/hero.mjs` - registers the HeroUI 2 theme with Tailwind.

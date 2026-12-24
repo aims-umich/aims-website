@@ -20,6 +20,32 @@ export async function getGalleryItems(homepageOnly: boolean = false) {
   return data;
 }
 
+// How many photos the home page shows when none are flagged for it.
+const HOMEPAGE_GALLERY_FALLBACK_COUNT = 8;
+
+/**
+ * Photos for the home page gallery: the ones an admin flagged "show on
+ * homepage". If none are flagged, the newest photos from the full gallery are
+ * shown instead, so the section is never empty.
+ */
+export async function getHomepageGalleryItems() {
+  const flagged = await getGalleryItems(true);
+  if (flagged.length > 0) return flagged;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gallery_items")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(HOMEPAGE_GALLERY_FALLBACK_COUNT);
+
+  if (error) {
+    console.error("Error fetching fallback gallery items:", error);
+    return [];
+  }
+  return data;
+}
+
 export async function upsertGalleryItem(item: any) {
   const supabase = await createClient();
 

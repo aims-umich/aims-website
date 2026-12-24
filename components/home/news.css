@@ -1,0 +1,214 @@
+/* Recently in AIMS: one lead story, then a dated list. */
+
+.news {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+/* The shared admin button is drawn for white pages; on navy it would vanish. */
+.news-head button {
+  flex: none;
+  border-color: var(--color-navy-line-strong);
+  background: transparent;
+  color: var(--color-white);
+}
+
+.news-empty {
+  margin-top: 28px;
+}
+
+.news-photo {
+  background: var(--color-navy);
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.news-category::first-letter {
+  text-transform: uppercase;
+}
+
+/* Lead story */
+
+.news-lead {
+  display: grid;
+  gap: 22px;
+  margin-top: clamp(32px, 4.5vw, 72px);
+
+  .news-photo {
+    aspect-ratio: 16 / 9;
+
+    img {
+      object-position: 50% 30%;
+    }
+  }
+}
+
+.news-lead-text {
+  h3,
+  .ui-subheading {
+    margin-top: 10px;
+    font-size: clamp(1.7rem, 2.75vw, 2.75rem);
+  }
+
+  .ui-body {
+    margin-top: 16px;
+  }
+
+  .ui-link {
+    margin-top: 12px;
+  }
+}
+
+/* Dated list */
+
+.news-rows {
+  margin-top: clamp(40px, 5vw, 80px);
+}
+
+.news-row {
+  display: grid;
+  grid-template-columns: 1fr 126px;
+  column-gap: 18px;
+  padding-block: 20px 12px;
+
+  > * {
+    grid-column: 1;
+  }
+
+  .news-photo {
+    grid-area: 1 / 2 / span 3;
+    align-self: start;
+    aspect-ratio: 3 / 2;
+  }
+
+  h3 {
+    font-size: clamp(1.1rem, 1.55vw, 1.4rem);
+    font-stretch: 106%;
+    font-weight: 560;
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .news-row-text {
+    margin-top: 6px;
+
+    p {
+      margin-top: 8px;
+      color: var(--color-navy-soft);
+      font-size: 16px;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+  }
+
+  .ui-link {
+    justify-self: start;
+    margin-top: 4px;
+    font-size: 16px;
+  }
+}
+
+.news-foot {
+  margin-top: 36px;
+}
+
+/* On phones the words set the height, so hold room for a typical story. */
+@media (max-width: 899.98px) {
+  .news-lead[data-loading] .news-lead-text {
+    min-height: 266px;
+  }
+
+  .news-row[data-loading] .news-row-text {
+    min-height: 198px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .news-row[data-loading] .news-row-text {
+    min-height: 106px;
+  }
+}
+
+@media (min-width: 900px) {
+  .news-empty {
+    margin-left: calc((100% - 32px) / 4 + 32px);
+  }
+
+  .news-lead {
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+  }
+
+  .news-lead-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    h3,
+    .ui-subheading {
+      margin-top: 14px;
+    }
+
+    .ui-link {
+      margin-top: auto;
+    }
+  }
+
+  /* Column 2 starts where a ledger's content does, and column 3 where the lead's words do. */
+  .news-row,
+  .news-foot {
+    grid-template-columns: calc((100% - 32px) / 4) calc((100% - 32px) * 5 / 12 - 32px) 1fr 1fr;
+  }
+
+  .news-row {
+    column-gap: 32px;
+    padding-block: 24px;
+
+    > * {
+      grid-column: auto;
+    }
+
+    .news-photo {
+      grid-area: 1 / 4;
+    }
+
+    .news-meta {
+      display: block;
+
+      span {
+        display: block;
+      }
+
+      span:first-child {
+        color: var(--color-white);
+      }
+    }
+
+    .news-row-text {
+      margin-top: -3px;
+    }
+
+    .ui-link {
+      align-self: start;
+      margin-top: -11px;
+    }
+  }
+
+  .news-foot {
+    display: grid;
+    column-gap: 32px;
+    margin-top: 48px;
+
+    a {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+}
