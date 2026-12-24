@@ -302,21 +302,6 @@ html:has(.home) {
   }
 }
 
-/*
-  The old back-to-top button crosses both white and navy ground. This keeps its
-  word readable on either until the button is redesigned.
-*/
-.home-to-top button span {
-  margin-top: 4px;
-  background: var(--color-navy-abyss);
-  color: var(--color-white);
-  font-family: var(--font-mona), sans-serif;
-  font-size: 13px;
-  font-weight: 560;
-  line-height: 20px;
-  text-align: center;
-}
-
 /* ==================================================================== Hero */
 
 .home-hero {
