@@ -144,7 +144,7 @@ export const orgData: OrgTreeData = {
               imageUrl: "/people/almulhim.png",
               bio: "",
               keywords: [
-                "Monte Carlo Mathods",
+                "Monte Carlo Methods",
                 "Multiphysics simulations",
                 "Machine Learning",
               ],
@@ -251,7 +251,7 @@ export const orgData: OrgTreeData = {
               imageUrl: "/people/hsiencc.jpg",
               bio: "",
               keywords: [
-                "Reactor Design and Simuation",
+                "Reactor Design and Simulation",
                 "Systems Thermal Analysis",
                 "Fluid Mechanics",
                 "Process Automation",

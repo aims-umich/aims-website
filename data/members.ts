@@ -636,7 +636,7 @@ export const teamMembers: TeamMember[] = [
     heroImageUrl: "",
     bio: "With a strong foundation in Physics and Engineering, I am a Ph.D. student in Nuclear Engineering and Radiological Sciences (NERS), focused on advancing nuclear reactor physics through computational methods and machine learning. I hold undergraduate degrees in Physics and Mechanical Engineering and completed a competitive research internship at the Korea Atomic Energy Research Institute (KAERI), gaining direct experience in nuclear power innovation.",
     interests: [
-      "Monte Carlo Mathods",
+      "Monte Carlo Methods",
       "Multiphysics simulations",
       "Machine Learning",
     ],
@@ -802,7 +802,7 @@ export const teamMembers: TeamMember[] = [
     heroImageUrl: "",
     bio: "Hello! This is Andrew Chou, an undergraduate student studying mechanical engineering with a minor in computer science. Along with other project teams and research projects, I’m also currently a member of the computational fluid dynamics analysis team at the Artificial Intelligence and Multiphysics Simulations (AIMS) lab. I have a strong interest in fluid mechanics, heat transfer, and process automation, and I have had the privilege of applying my skillset in these fields to the research group led by Professor Majdi Radaideh. I’m also part of the aerodynamics division of the UofM solar car team, as well as the thermal systems designer in my research team with the UofM EV Center. Apart from schoolwork, I enjoy music performance, photography, and volleyball. You may also catch me running on Sunday mornings, in corners of Ann Arbor I don’t even know exist right now!",
     interests: [
-      "Reactor Design and Simuation",
+      "Reactor Design and Simulation",
       "Systems Thermal Analysis",
       "Fluid Mechanics",
       "Process Automation",
