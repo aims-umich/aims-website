@@ -1,25 +1,14 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/supabase/admin";
 import { MEDIA_CACHE_SECONDS, mediaPathFromUrl, toMediaUrl } from "@/lib/images/media";
 import { optimizeImage, replaceExtension } from "@/lib/images/optimize";
 
 export async function uploadImage(formData: FormData): Promise<string | null> {
   const supabase = await createClient();
 
-  // Admin check
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Unauthorized");
-
-  const { data: admin } = await supabase
-    .from("admins")
-    .select("email")
-    .eq("email", user.email)
-    .single();
-
-  if (!admin) throw new Error("Unauthorized");
+  await requireAdmin(supabase);
 
   const file = formData.get("file") as File;
   const requestedPath = formData.get("path") as string;
@@ -79,18 +68,7 @@ export async function deleteImage(url: string | null | undefined): Promise<void>
 
   const supabase = await createClient();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Unauthorized");
-
-  const { data: admin } = await supabase
-    .from("admins")
-    .select("email")
-    .eq("email", user.email)
-    .single();
-
-  if (!admin) throw new Error("Unauthorized");
+  await requireAdmin(supabase);
 
   const { error } = await supabase.storage.from("media").remove([path]);
 

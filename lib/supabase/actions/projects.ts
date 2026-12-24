@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
 
 export async function getProjectsByGroup(group: string) {
@@ -21,6 +22,7 @@ export async function getProjectsByGroup(group: string) {
 
 export async function upsertProject(project: any) {
   const supabase = await createClient();
+  await requireAdmin(supabase);
   
   // Extract id from project and remove it from payload if it's empty to allow Supabase to generate one
   const { id, ...projectData } = project;
@@ -43,6 +45,7 @@ export async function upsertProject(project: any) {
 
 export async function deleteProject(id: string) {
   const supabase = await createClient();
+  await requireAdmin(supabase);
   const { error } = await supabase.from("projects").delete().eq("id", id);
 
   if (error) {
