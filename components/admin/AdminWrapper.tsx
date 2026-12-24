@@ -11,7 +11,12 @@ interface AdminWrapperProps {
   label?: string
   className?: string
   variant?: "edit" | "add"
-  position?: "top-right" | "header" | "inline"
+  /**
+   * `header`: on a line of its own under a heading. `top-right`: over a large picture.
+   * `row`: after the words of a row, whose picture is too small to cover. `inline`:
+   * among other buttons.
+   */
+  position?: "top-right" | "header" | "row" | "inline"
 }
 
 /** Asked once for all the wrappers that appear together, then again for later ones. */
@@ -63,7 +68,7 @@ export default function AdminWrapper({
   if (children === undefined) return button
 
   return (
-    <div className={`${position === "header" ? "flex items-center" : "relative"} ${className}`}>
+    <div className={`${position === "header" ? "ui-admin-heading" : "relative"} ${className}`}>
       {children}
       {button}
     </div>

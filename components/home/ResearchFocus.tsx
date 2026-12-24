@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GroupGlyph } from "@/components/site/Glyphs";
-import { research } from "./content";
-import MechanismCanvas from "./MechanismCanvas";
+import { researchGroups as groups } from "@/components/research/groups";
+import MechanismCanvas, {
+  SchematicCaption,
+} from "@/components/research/schematics/MechanismCanvas";
 import { Frame, Section, SectionHead, TextLink } from "@/components/ui/primitives";
+import { research } from "./content";
 
-const groups = research.groups;
 const TINT = { data: false, art: true, diagram: "light" } as const;
 
 /** Must match the query around the pinned layout in home.css. */
@@ -114,10 +116,7 @@ export default function ResearchFocus() {
                   <p className="home-group-line">{group.line}</p>
                   <div className="home-group-schematic">
                     <MechanismCanvas scene={group.id} label={group.caption} />
-                    <p className="ui-caption home-schematic-caption">
-                      {group.caption}
-                      <span>Illustrative</span>
-                    </p>
+                    <SchematicCaption>{group.caption}</SchematicCaption>
                   </div>
                   <div className="ui-reveal home-group-figure">
                     <Frame tint={TINT[group.figure]} className="home-figure">
@@ -141,10 +140,7 @@ export default function ResearchFocus() {
               <div className="home-stage-canvas">
                 <MechanismCanvas scene={groups[active].id} label={groups[active].caption} />
               </div>
-              <p key={groups[active].id} className="ui-caption home-schematic-caption">
-                {groups[active].caption}
-                <span>Illustrative</span>
-              </p>
+              <SchematicCaption key={groups[active].id}>{groups[active].caption}</SchematicCaption>
             </div>
           </div>
         </div>

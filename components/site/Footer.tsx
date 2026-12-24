@@ -4,7 +4,7 @@ import LabApps from "./LabApps";
 import Logo from "./Logo";
 import { contact, navLinks } from "./nav";
 
-const NewTab = () => <span className="sr-only">(opens in a new tab)</span>;
+const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
 export default function Footer() {
   return (

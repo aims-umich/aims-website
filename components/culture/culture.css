@@ -125,111 +125,18 @@
   }
 
   .life-wheel {
-    /* Rim radius. Names sit 24 degrees apart on it. */
     --rim: min(28vw, 500px, 56svh);
     --index: calc(var(--site-gutter) + var(--rim) * 0.24);
+    --name: clamp(2.8rem, 5vw, 5.4rem);
     position: sticky;
     top: var(--site-bar);
     /* Level with the photo that opens the value, as on the home page. */
     height: min(var(--rim) * 1.74, 100svh - var(--site-bar));
   }
-
-  .life-rim,
-  .life-index,
-  .life-slot {
-    position: absolute;
-    top: 50%;
-    left: calc(var(--index) - var(--rim));
-  }
-
-  .life-rim,
-  .life-index {
-    width: calc(var(--rim) * 2.08);
-    max-width: none;
-    margin: calc(var(--rim) * -1.04);
-    fill: none;
-
-    path,
-    circle {
-      vector-effect: non-scaling-stroke;
-    }
-  }
-
-  .life-rim {
-    stroke: var(--color-navy-line-strong);
-    stroke-width: 1;
-    transform: rotate(calc(var(--turn) * 1deg));
-    transition: transform 520ms var(--ease-settle);
-  }
-
-  .life-rim-long {
-    stroke: var(--color-navy-soft);
-  }
-
-  .life-index {
-    stroke: var(--color-maize);
-    stroke-width: 4;
-  }
-
-  .life-slot {
-    --scale: 0.44;
-    transform: rotate(calc(var(--angle) * 1deg)) translateX(calc(var(--rim) * 1.034 + 18px))
-      rotate(calc(var(--angle) * -1deg)) scale(var(--scale));
-    opacity: 0;
-    transition:
-      transform 520ms var(--ease-settle),
-      opacity 520ms var(--ease-settle);
-
-    &[data-distance] {
-      pointer-events: auto;
-    }
-
-    &[data-distance="0"] {
-      --scale: 1;
-      opacity: 1;
-    }
-
-    &[data-distance="1"] {
-      --scale: 0.54;
-      opacity: 0.86;
-    }
-
-    &[data-distance="2"] {
-      opacity: 0.66;
-    }
-
-    > * {
-      position: absolute;
-      left: 0;
-      display: block;
-      /* Tall enough that the smallest name is still a 44px target. */
-      padding: 0.53em 0.4em 0.57em 0;
-      color: var(--color-navy-soft);
-      font-size: clamp(2.8rem, 5vw, 5.4rem);
-      font-stretch: 114%;
-      font-weight: 560;
-      letter-spacing: -0.035em;
-      line-height: 1;
-      white-space: nowrap;
-      transform: translateY(-50%);
-      transition: color var(--time-quick) ease;
-    }
-
-    [aria-current] {
-      color: var(--color-white);
-    }
-
-    /* The ring is drawn inside a scaled box, so it is thickened to match. */
-    :focus-visible {
-      outline-width: calc(2px / var(--scale));
-      outline-offset: 0;
-    }
-  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .life-strip a:hover,
-  .life-slot a:hover {
+  .life-strip a:hover {
     color: var(--color-white);
   }
 }

@@ -16,7 +16,7 @@ interface ResearchFormProps extends FormProps {
 }
 
 const TYPES = { publication: "Publication", project: "Project" };
-const GROUPS = { reactors: "Reactors", controls: "Controls", computing: "Computing" };
+const GROUPS = { reactors: "Reactors", computing: "Computing", controls: "Controls" };
 const STATUSES = { Completed: "Completed", Ongoing: "Ongoing" };
 
 export default function ResearchForm({ initialData = {}, onChange }: ResearchFormProps) {

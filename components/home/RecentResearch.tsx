@@ -14,7 +14,7 @@ import {
 } from "@/lib/supabase/actions/homepage";
 import Bone from "@/components/ui/Bone";
 import { Fact, Facts } from "@/components/ui/parts";
-import { ButtonLink, Section, SectionHead } from "@/components/ui/primitives";
+import { ButtonLink, Section, SectionHead, TextButton } from "@/components/ui/primitives";
 import "./recent-research.css";
 
 type Paper = {
@@ -190,15 +190,13 @@ function Abstract({ text }: { text: string }) {
         <p id="paper-abstract" data-open={open || undefined}>
           {text}
         </p>
-        <button
-          type="button"
-          className="ui-link"
+        <TextButton
           aria-expanded={open}
           aria-controls="paper-abstract"
           onClick={() => setOpen(!open)}
         >
-          <span>{open ? "Show less" : "Show full abstract"}</span>
-        </button>
+          {open ? "Show less" : "Show full abstract"}
+        </TextButton>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Fact, Facts } from "@/components/ui/parts";
 import { ButtonLink, Ledger, Page, Section, SmartLink } from "@/components/ui/primitives";
 import { Prose } from "@/components/ui/Prose";
@@ -83,7 +83,9 @@ export default function MemberProfile({ member }: { member: Member }) {
             <Fact name="Joined">{member.joined_date}</Fact>
             {contacts.map(({ kind, label, href }) => (
               <Fact key={kind} name={label}>
-                <SmartLink href={href}>{addressOf(href)}</SmartLink>
+                <SmartLink href={href}>
+                  <Address href={href} />
+                </SmartLink>
               </Fact>
             ))}
           </Facts>
@@ -109,6 +111,16 @@ export default function MemberProfile({ member }: { member: Member }) {
   );
 }
 
-/** What a link says when it is written out: no protocol, no query. */
-const addressOf = (href: string) =>
-  href.replace(/^(mailto:|https?:\/\/(www\.)?)/, "").replace(/(\?.*|\/)$/, "");
+/** A link written out: no protocol and no query. It may break after a slash or a dot. */
+function Address({ href }: { href: string }) {
+  return href
+    .replace(/^(mailto:|https?:\/\/(www\.)?)/, "")
+    .replace(/(\?.*|\/)$/, "")
+    .split(/(?<=[/.])/)
+    .map((part, i) => (
+      <Fragment key={i}>
+        {i > 0 && <wbr />}
+        {part}
+      </Fragment>
+    ));
+}

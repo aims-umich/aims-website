@@ -99,16 +99,16 @@ export default function Article({ story, stories }: { story: Story; stories: Sto
         <div className="ui-wrap newsroom-steps">
           {older && <Step story={older} label="Older" />}
           {newer && <Step story={newer} label="Newer" />}
-        </div>
-        <div className="ui-wrap newsroom-back">
-          <BackLink href="/news">Back to News</BackLink>
+          <div className="newsroom-back">
+            <BackLink href="/news">Back to News</BackLink>
+          </div>
         </div>
       </Section>
 
       {related.length > 0 && (
         <Section labelledBy="newsroom-related" ground={hasBody ? "navy" : "deep"} pad>
           <div className="ui-wrap newsroom-related">
-            <h2 id="newsroom-related" className="ui-title">
+            <h2 id="newsroom-related" className="ui-heading">
               Related Articles
             </h2>
             <Records view="grid" shape="figure">

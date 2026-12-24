@@ -11,10 +11,8 @@
     margin-top: 10px;
   }
 
-  > :last-child {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  > .ui-actions {
+    margin-top: 0;
   }
 }
 
@@ -165,68 +163,6 @@
   margin-block: -11px;
 }
 
-.directory-year + .directory-year {
-  margin-top: 44px;
-}
-
-.directory-year-name {
-  padding-bottom: 14px;
-
-  > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 14px;
-  }
-}
-
-/*
-  The year takes the first column of the rows, which they leave empty. It covers
-  their hairlines there, all but the first, and stays while its items pass.
-*/
-@media (min-width: 900px) {
-  .directory-year {
-    display: grid;
-    grid-template-columns: calc((100% - 32px) / 4 + 32px) minmax(0, 1fr);
-
-    > * {
-      grid-row: 1;
-    }
-
-    > :last-child {
-      grid-column: 1 / -1;
-    }
-
-    & + & {
-      margin-top: -1px;
-    }
-  }
-
-  .directory-year-name {
-    z-index: 1;
-    grid-column: 1;
-    margin-block: 1px;
-    padding-block: 24px;
-    background: var(--ground);
-
-    > div {
-      display: block;
-    }
-
-    p {
-      margin-top: 8px;
-    }
-  }
-}
-
-@media (min-width: 900px) and (min-height: 560px) {
-  .directory-year-name > div {
-    position: sticky;
-    /* Under the header and the toolbar. */
-    top: 165px;
-  }
-}
-
 /* A line above the record that was reached from the chart. */
 .directory-title[data-found]::before {
   content: "";
@@ -262,56 +198,11 @@
   flex-wrap: wrap;
   align-items: center;
   column-gap: 20px;
-}
 
-.directory-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-block: -10px;
-  color: var(--color-white);
-
-  svg {
-    color: var(--color-navy-soft);
+  /* Taller target without a taller line. */
+  a {
+    margin-block: -10px;
   }
-
-  > :nth-child(2) {
-    text-decoration: underline;
-    text-decoration-color: var(--color-navy-line-strong);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
-    transition: text-decoration-color var(--time-quick) ease;
-  }
-}
-
-/* A quiet control beside a button: it opens the abstract, or drops a filter. */
-.directory-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 10px;
-  color: var(--color-white);
-  font-size: 15px;
-  font-weight: 560;
-
-  svg {
-    color: var(--color-maize);
-    transition: transform 200ms var(--ease-settle);
-  }
-
-  &[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
-
-.directory-count .directory-toggle {
-  padding-inline: 0;
-  text-decoration: underline;
-  text-decoration-color: var(--color-navy-line-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
 }
 
 .directory-doi {
@@ -341,7 +232,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.directory-doi a, .directory-group > :nth-child(2), .directory-count .directory-toggle):hover {
+  .directory-doi a:hover {
     text-decoration-color: var(--color-maize);
   }
 }

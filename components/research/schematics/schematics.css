@@ -1,0 +1,17 @@
+/* The canvas of a schematic and the line under it. The page sets the height. */
+
+.schematic {
+  display: block;
+  width: 100%;
+}
+
+.schematic-caption {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin-top: 16px;
+
+  span {
+    opacity: 0.8;
+  }
+}

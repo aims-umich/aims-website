@@ -32,16 +32,58 @@ export function Fact({ name, children }: { name: string; children: ReactNode }) 
   );
 }
 
-/** Text that opens in place, such as an abstract. Works without scripts. */
-export function More({ label, children }: { label: string; children: ReactNode }) {
+/**
+ * Text that opens in place, such as an abstract. Works without scripts. `about` finishes
+ * the name for screen readers, when several share the same label.
+ */
+export function More({
+  label,
+  about,
+  children,
+}: {
+  label: string;
+  about?: string;
+  children: ReactNode;
+}) {
   return (
     <details className="ui-more">
       <summary>
         {label}
+        {about && <span className="sr-only"> {about}</span>}
         <ChevronDown size={18} strokeWidth={1.75} aria-hidden />
       </summary>
       <div>{children}</div>
     </details>
+  );
+}
+
+/** The label of a More by itself, for text that opens somewhere else than right under it. */
+export function Disclosure({
+  label,
+  about,
+  open,
+  panel,
+  onToggle,
+}: {
+  label: string;
+  about?: string;
+  open: boolean;
+  /** The id of what it opens. */
+  panel: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="ui-disclosure"
+      aria-expanded={open}
+      aria-controls={panel}
+      onClick={onToggle}
+    >
+      {label}
+      {about && <span className="sr-only"> {about}</span>}
+      <ChevronDown size={18} strokeWidth={1.75} aria-hidden />
+    </button>
   );
 }
 
@@ -55,21 +97,35 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
   );
 }
 
-/** A square button that is only an icon. `label` is its name and its tooltip. */
+type IconLook = {
+  /** Its name, and its tooltip. */
+  label: string;
+  /** Finishes the name for screen readers, for example "of Leo Tunkle". */
+  about?: string;
+  /** 44px instead of 48px. */
+  small?: boolean;
+  /** 44px without a border, for a list where a bordered one on every record would shout. */
+  quiet?: boolean;
+};
+
+/** A square button that is only an icon. */
 export function IconButton({
   label,
+  about,
   small = false,
+  quiet = false,
   className = "",
   children,
   ...props
-}: Omit<ComponentProps<"button">, "aria-label" | "title"> & { label: string; small?: boolean }) {
+}: Omit<ComponentProps<"button">, "aria-label" | "title"> & IconLook) {
   return (
     <button
       type="button"
       {...props}
       className={`ui-icon-button ${className}`}
       data-small={small || undefined}
-      aria-label={label}
+      data-quiet={quiet || undefined}
+      aria-label={about ? `${label} ${about}` : label}
       title={label}
     >
       {children}
@@ -81,21 +137,20 @@ export function IconButton({
 export function IconLink({
   href,
   label,
+  about,
   small = false,
+  quiet = false,
   children,
-}: {
-  href: string;
-  label: string;
-  small?: boolean;
-  children: ReactNode;
-}) {
+}: IconLook & { href: string; children: ReactNode }) {
   const away = /^https?:/.test(href);
+  const name = about ? `${label} ${about}` : label;
   return (
     <a
       href={href}
       className="ui-icon-button"
       data-small={small || undefined}
-      aria-label={away ? `${label} (opens in a new tab)` : label}
+      data-quiet={quiet || undefined}
+      aria-label={away ? `${name} (opens in a new tab)` : name}
       title={label}
       {...(away && { target: "_blank", rel: "noopener noreferrer" })}
     >

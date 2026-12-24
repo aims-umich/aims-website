@@ -14,7 +14,7 @@ import { useMemberEditor } from "./useMemberEditor";
 /**
  * The top of a profile. The member's cover photo fills the right half and the
  * portrait stands under the name. Without a cover, the portrait takes its place,
- * over the university's name like the photo on a badge.
+ * beside the university's name like the photo on a badge.
  */
 export default function MemberHead({ member }: { member: Member }) {
   const router = useRouter();
@@ -36,6 +36,9 @@ export default function MemberHead({ member }: { member: Member }) {
     <>
       <PageHead
         title={member.name}
+        admin={
+          <AdminWrapper onEdit={() => edit(member)} label="Edit Member Profile" position="header" />
+        }
         back={<BackLink href="/members">Back to Team</BackLink>}
         intro={
           <div className="members-intro">
@@ -55,37 +58,38 @@ export default function MemberHead({ member }: { member: Member }) {
                     {label}
                   </ButtonLink>
                 ))}
-                <AdminWrapper onEdit={() => edit(member)} label="Edit Member Profile" position="inline" />
               </div>
             </div>
           </div>
         }
+        photo={
+          cover && (
+            <Image
+              key={cover}
+              // It may have failed before this code ran, and then onError stays silent.
+              ref={(image) => {
+                if (image?.complete && image.naturalWidth === 0) fail();
+              }}
+              onError={fail}
+              src={cover}
+              alt={`Cover photo of ${member.name}`}
+              fill
+              priority
+              sizes="(min-width: 900px) 50vw, 100vw"
+            />
+          )
+        }
         visual={
-          cover ? (
-            <div className="members-stage">
-              <div className="members-cover">
-                <Image
-                  key={cover}
-                  // It may have failed before this code ran, and then onError stays silent.
-                  ref={(image) => {
-                    if (image?.complete && image.naturalWidth === 0) fail();
-                  }}
-                  onError={fail}
-                  src={cover}
-                  alt={`Cover photo of ${member.name}`}
-                  fill
-                  priority
-                  sizes="(min-width: 900px) 50vw, 100vw"
-                />
-              </div>
-            </div>
-          ) : (
+          !cover && (
             <div className="members-badge">
-              <Portrait member={member} alt={member.name} priority sizes="(min-width: 900px) 420px, 100vw" />
+              <Portrait
+                member={member}
+                alt={member.name}
+                priority
+                sizes="(min-width: 900px) 24vw, 50vw"
+              />
               <Plate>
-                <div>
-                  <Image src="/default.webp" alt="University of Michigan" fill sizes="420px" />
-                </div>
+                <Image src="/default.webp" alt="University of Michigan" fill sizes="24vw" />
               </Plate>
             </div>
           )

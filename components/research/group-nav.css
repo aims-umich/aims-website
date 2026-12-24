@@ -1,0 +1,131 @@
+/* The ways between the research groups: the tabs under a page head and the rows at its end. */
+
+/* ============================================================ Group tabs */
+
+.groups-tabs {
+  border-block: 1px solid var(--color-navy-line);
+  background: var(--color-navy-abyss);
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    color: var(--color-navy-soft);
+    font-size: 15.5px;
+    font-weight: 520;
+    line-height: 1.3;
+    transition: color var(--time-quick) ease;
+
+    &:focus-visible {
+      outline-offset: -5px;
+    }
+
+    &[aria-current] {
+      color: var(--color-white);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: var(--color-maize);
+      }
+
+      svg {
+        color: var(--color-maize);
+      }
+    }
+  }
+
+  svg {
+    flex: none;
+  }
+
+  li:nth-child(odd) a {
+    padding-left: 0;
+  }
+
+  li:nth-child(even) {
+    border-left: 1px solid var(--color-navy-line);
+  }
+
+  li:nth-child(n + 3) {
+    border-top: 1px solid var(--color-navy-line);
+  }
+}
+
+@media (min-width: 720px) {
+  .groups-tabs {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    a,
+    li:nth-child(odd) a {
+      padding-inline: 20px;
+    }
+
+    li:first-child a {
+      padding-left: 0;
+    }
+
+    li:nth-child(n + 2) {
+      border-top: 0;
+      border-left: 1px solid var(--color-navy-line);
+    }
+  }
+}
+
+/* ============================================================ Other groups */
+
+.groups-others {
+  li + li {
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 18px;
+    min-height: 96px;
+    padding-block: 22px;
+  }
+
+  svg {
+    color: var(--color-maize);
+
+    &:last-child {
+      grid-area: 1 / 3 / span 2;
+      transition: transform 220ms var(--ease-settle);
+    }
+  }
+
+  a > svg:first-child {
+    grid-row: 1 / span 2;
+  }
+}
+
+.groups-others-line {
+  grid-column: 2;
+  color: var(--color-navy-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .groups-tabs a:hover {
+    color: var(--color-white);
+  }
+
+  .groups-others a:hover svg:last-child {
+    transform: translateX(4px);
+  }
+}

@@ -1,22 +1,25 @@
 "use client";
 
-import { Maximize2 } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type CSSProperties, Fragment, Suspense, use, useEffect, useRef, useState } from "react";
 import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import GalleryForm from "@/components/admin/forms/GalleryForm";
-import type { Photo } from "@/components/home/Gallery";
 import Bone from "@/components/ui/Bone";
 import PageHead from "@/components/ui/PageHead";
 import { EmptyState } from "@/components/ui/parts";
 import { Button, Section, TextLink } from "@/components/ui/primitives";
 import { deleteGalleryItem, upsertGalleryItem } from "@/lib/supabase/actions/media";
-import { type GalleryItem, type GalleryPhoto, rowEnds, type Size, TYPICAL } from "./photos";
+import PhotoButton from "./PhotoButton";
+import {
+  type GalleryItem,
+  type GalleryPhoto,
+  type Photo,
+  rowEnds,
+  type Size,
+  TYPICAL,
+} from "./photos";
 import PhotoViewer from "./PhotoViewer";
-// The viewer and the button on a photo are the home page's.
-import "@/components/home/gallery.css";
 import "./gallery.css";
 
 /** What the form edits: a stored photo, or the start of a new one. */
@@ -129,7 +132,6 @@ function Wall({
       caption,
       alt: caption || "Photo from the lab gallery",
       url: item.url,
-      item,
       ...(size ?? measured[item.src] ?? TYPICAL),
     };
   });
@@ -150,33 +152,20 @@ function Wall({
           <Fragment key={photo.id}>
             <figure style={shape(photo)}>
               <AdminWrapper onEdit={() => onEdit(stored[i].item)} label="Edit Image">
-                <button
+                <PhotoButton
                   ref={(element) => {
                     opens.current[i] = element;
                   }}
-                  type="button"
-                  className="gallery-open"
-                  aria-haspopup="dialog"
-                  onClick={() => setViewing(i)}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    sizes="(min-width: 620px) 50vw, 100vw"
-                    loading={i < 3 ? "eager" : undefined}
-                    onLoad={({ currentTarget: { naturalWidth: width, naturalHeight: height } }) => {
-                      if (height)
-                        setMeasured((now) =>
-                          now[photo.src] ? now : { ...now, [photo.src]: { width, height } },
-                        );
-                    }}
-                  />
-                  <span className="gallery-open-mark" aria-hidden>
-                    <Maximize2 size={17} strokeWidth={1.75} />
-                  </span>
-                </button>
+                  photo={photo}
+                  onOpen={() => setViewing(i)}
+                  loading={i < 3 ? "eager" : undefined}
+                  onLoad={({ currentTarget: { naturalWidth: width, naturalHeight: height } }) => {
+                    if (height)
+                      setMeasured((now) =>
+                        now[photo.src] ? now : { ...now, [photo.src]: { width, height } },
+                      );
+                  }}
+                />
               </AdminWrapper>
               {(photo.caption || photo.url) && (
                 <figcaption>

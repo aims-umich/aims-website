@@ -1,4 +1,4 @@
-import { type TeamMember, orgData } from "./people-data";
+import { type TeamMember, orgData } from "@/components/members/people-data";
 import PeoplePerson from "./PeoplePerson";
 
 /** A team with more nodes than this hangs from two rails side by side. */

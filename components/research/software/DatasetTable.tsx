@@ -1,7 +1,7 @@
 import { Book, Download, FileText } from "lucide-react";
 import type { CSSProperties } from "react";
 import { More } from "@/components/ui/parts";
-import { ButtonLink } from "@/components/ui/primitives";
+import { ButtonLink, GlyphLink } from "@/components/ui/primitives";
 import Art from "./Art";
 import { type Dataset, filesOf, sizeAt } from "./resources";
 
@@ -63,7 +63,9 @@ export default function DatasetTable({
                     )}
                   </p>
                 )}
-                <More label="Learn More">{item.longDescription}</More>
+                <More label="Learn More" about={`about ${item.title}`}>
+                  {item.longDescription}
+                </More>
               </div>
               <dl>
                 <div>
@@ -89,26 +91,32 @@ export default function DatasetTable({
                 </div>
               </dl>
               <div className="software-files">
-                {filesOf(item).map(({ label, href }) => (
-                  <ButtonLink key={label} small href={href} about={item.title}>
-                    <Download size={17} strokeWidth={1.75} aria-hidden />
-                    {label}
-                  </ButtonLink>
-                ))}
-                <div>
+                <div className="software-downloads">
+                  {filesOf(item).map(({ label, href }) => (
+                    <ButtonLink key={label} small href={href} about={item.title}>
+                      <Download size={17} strokeWidth={1.75} aria-hidden />
+                      {label}
+                    </ButtonLink>
+                  ))}
+                </div>
+                <div className="software-reading">
                   {item.paperUrl && (
-                    <a href={item.paperUrl} target="_blank" rel="noopener noreferrer">
-                      <FileText size={17} strokeWidth={1.75} aria-hidden />
-                      <span>Paper</span>
-                      <span className="sr-only">{item.title} (opens in a new tab)</span>
-                    </a>
+                    <GlyphLink
+                      href={item.paperUrl}
+                      icon={<FileText size={17} strokeWidth={1.75} aria-hidden />}
+                      about={item.title}
+                    >
+                      Paper
+                    </GlyphLink>
                   )}
                   {item.documentationUrl && (
-                    <a href={item.documentationUrl} target="_blank" rel="noopener noreferrer">
-                      <Book size={17} strokeWidth={1.75} aria-hidden />
-                      <span>Docs</span>
-                      <span className="sr-only">{item.title} (opens in a new tab)</span>
-                    </a>
+                    <GlyphLink
+                      href={item.documentationUrl}
+                      icon={<Book size={17} strokeWidth={1.75} aria-hidden />}
+                      about={item.title}
+                    >
+                      Docs
+                    </GlyphLink>
                   )}
                 </div>
               </div>

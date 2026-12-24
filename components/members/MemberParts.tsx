@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Globe, Mail } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
+import { IconLink } from "@/components/ui/parts";
 import { Frame } from "@/components/ui/primitives";
 import { type Contact, contactsOf, educationOf, type Member, portraitOf } from "./member";
 
@@ -33,23 +34,13 @@ const ICONS: Record<Contact["kind"], ReactNode> = {
   website: <Globe size={19} strokeWidth={1.75} aria-hidden />,
 };
 
-/** Quiet icons for a list of many people, where a row of bordered ones would shout. */
+/** The ways to reach a member, as quiet icons. */
 export function ContactIcons({ member }: { member: Member }) {
-  return contactsOf(member).map(({ kind, label, href }) => {
-    const away = kind !== "email";
-    return (
-      <a
-        key={kind}
-        href={href}
-        className="members-icon"
-        title={label}
-        aria-label={`${label}, ${member.name}${away ? " (opens in a new tab)" : ""}`}
-        {...(away && { target: "_blank", rel: "noopener noreferrer" })}
-      >
-        {ICONS[kind]}
-      </a>
-    );
-  });
+  return contactsOf(member).map(({ kind, label, href }) => (
+    <IconLink key={kind} quiet href={href} label={label} about={`of ${member.name}`}>
+      {ICONS[kind]}
+    </IconLink>
+  ));
 }
 
 /** Interests and education, as they stand in the list and in the quick view. */

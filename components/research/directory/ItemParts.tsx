@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { FileText } from "lucide-react";
 import { GroupGlyph } from "@/components/site/Glyphs";
-import { ButtonLink, Plate } from "@/components/ui/primitives";
+import { ButtonLink, GlyphLink, Plate } from "@/components/ui/primitives";
 import { GROUP_NAMES, groupOf, isProject, readingOf, type ResearchItem } from "./items";
 
 // The parts of a research item that its row, its card and its dialog share.
@@ -58,11 +57,13 @@ export function GroupLink({ item }: { item: ResearchItem }) {
   const group = groupOf(item);
   if (!group) return null;
   return (
-    <Link href={`/research/${group}`} className="directory-group">
-      <GroupGlyph id={group} width={18} height={18} />
-      <span>{GROUP_NAMES[group]}</span>
-      <span className="sr-only">group</span>
-    </Link>
+    <GlyphLink
+      href={`/research/${group}`}
+      icon={<GroupGlyph id={group} width={18} height={18} />}
+      about="group"
+    >
+      {GROUP_NAMES[group]}
+    </GlyphLink>
   );
 }
 

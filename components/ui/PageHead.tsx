@@ -14,6 +14,7 @@ export default function PageHead({
   actions,
   meta,
   visual,
+  photo,
   behind,
 }: {
   title: ReactNode;
@@ -21,7 +22,7 @@ export default function PageHead({
   id?: string;
   /** The title is a sentence, such as a news headline, so it is set smaller. */
   long?: boolean;
-  /** Beside the title: `<AdminWrapper position="header" variant="add" ... />`. */
+  /** Under the title: `<AdminWrapper position="header" variant="add" ... />`. */
   admin?: ReactNode;
   /** A BackLink. It sits above the title without moving it. */
   back?: ReactNode;
@@ -33,6 +34,11 @@ export default function PageHead({
   meta?: ReactNode;
   /** A Frame or Plate in the right half. */
   visual?: ReactNode;
+  /**
+   * A photo in the right half that runs to the edges of the head and of the window (an
+   * Image with `fill`, in true color); below the words on phones. Instead of `visual`.
+   */
+  photo?: ReactNode;
   /** A wide picture behind the words (an Image with `fill`); below them on phones. */
   behind?: ReactNode;
 }) {
@@ -40,7 +46,7 @@ export default function PageHead({
   return (
     <header
       className="ui-page-head"
-      data-visual={visual ? true : undefined}
+      data-visual={visual || photo ? true : undefined}
       data-behind={behind ? true : undefined}
     >
       <div className="ui-wrap">
@@ -61,6 +67,11 @@ export default function PageHead({
           </div>
         )}
         {visual && <div className="ui-page-head-visual">{visual}</div>}
+        {photo && (
+          <div className="ui-page-head-photo">
+            <div>{photo}</div>
+          </div>
+        )}
       </div>
       {behind && <div className="ui-page-head-behind">{behind}</div>}
     </header>

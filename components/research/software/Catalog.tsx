@@ -25,12 +25,12 @@ const KINDS = [
 const CATEGORIES = [
   { value: "all", label: "All Categories" },
   { value: "reactors", label: "Reactors", icon: <GroupGlyph id="reactors" width={18} height={18} /> },
-  { value: "controls", label: "Controls", icon: <GroupGlyph id="controls" width={18} height={18} /> },
   {
     value: "computing",
     label: "Computing",
     icon: <GroupGlyph id="computing" width={18} height={18} />,
   },
+  { value: "controls", label: "Controls", icon: <GroupGlyph id="controls" width={18} height={18} /> },
 ] as const;
 
 const NO_FILTERS: Filters = { kind: "all", category: "all", query: "" };
@@ -81,7 +81,7 @@ export default function Catalog() {
       {total === 0 && (
         <EmptyState
           title="No resources found"
-          action={<Button onClick={() => setFilters(NO_FILTERS)}>Reset Filters</Button>}
+          action={<Button onClick={() => setFilters(NO_FILTERS)}>Reset filters</Button>}
         >
           We couldn&apos;t find any resources matching your current filters.
         </EmptyState>
@@ -89,7 +89,7 @@ export default function Catalog() {
 
       {tools.length > 0 && (
         <section className="software-part" aria-labelledby="software">
-          <h2 id="software" className="ui-title">
+          <h2 id="software" className="ui-heading">
             Software
           </h2>
           <ToolList tools={tools} />
@@ -98,7 +98,7 @@ export default function Catalog() {
 
       {datasets.length + pymaise.length > 0 && (
         <section className="software-part" aria-labelledby="datasets">
-          <h2 id="datasets" className="ui-title">
+          <h2 id="datasets" className="ui-heading">
             Datasets
           </h2>
           {datasets.length > 0 && <DatasetTable datasets={datasets} labelledBy="datasets" />}

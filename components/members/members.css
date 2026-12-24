@@ -11,135 +11,19 @@
   }
 }
 
-/*
-  The photo of a page head: the lab on the directory, the member's own on a
-  profile. It keeps its true colors, so it stands beside the words, not behind
-  them, and runs to the edges of the window.
-*/
-.members-cover {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  /* Down to the end of the head, through the space the kit leaves there. */
-  margin: 0 calc(var(--site-gutter) * -1) calc(clamp(44px, 5vw, 80px) * -1);
-  overflow: hidden;
-  background: var(--color-navy-deep);
-
-  img {
-    object-fit: cover;
-  }
-
-  &[data-group] img {
-    object-position: 50% 70%;
-  }
-}
-
-@media (min-width: 900px) {
-  /* Not positioned: the photo fills the right half of the whole head. */
-  .members-stage {
-    /* What is left of a 4:3 photo, the shape of most covers, after the head's own space. */
-    min-height: min(
-      (50vw - 16px) * 0.75 - clamp(76px, 8vw, 120px) - clamp(44px, 5vw, 80px),
-      600px
-    );
-  }
-
-  .members-cover {
-    position: absolute;
-    inset: 0 0 0 calc(50% + 16px);
-    aspect-ratio: auto;
-    margin: 0;
-  }
-}
-
 /* =============================================================== Directory */
-
-.members-add:not(:empty) {
-  margin-top: 24px;
-}
-
-.members-group {
-  padding-block: 28px 0;
-  border-top: 1px solid var(--color-navy-line);
-
-  > :first-child span {
-    margin-left: 4px;
-    color: var(--color-navy-soft);
-    font-weight: 480;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* The rows bring their own lines. */
-  &[data-view="rows"] {
-    padding-block: 28px clamp(40px, 4.4vw, 64px);
-  }
-
-  &[data-view="more"] {
-    align-items: center;
-    padding-block: 28px;
-    border-bottom: 1px solid var(--color-navy-line);
-  }
-}
-
-@media (min-width: 1080px) {
-  /* Stays beside its people while a long list scrolls past, under the toolbar. */
-  .members-group > :first-child {
-    position: sticky;
-    top: calc(var(--site-bar) + 96px);
-    align-self: start;
-  }
-
-  .members-group[data-view="more"] > :first-child {
-    position: static;
-    align-self: center;
-  }
-
-  /* The first row's line is the group's own. */
-  .members-group[data-view="rows"] {
-    padding-top: 0;
-
-    > :first-child {
-      padding-top: 22px;
-    }
-
-    > :last-child {
-      margin-top: -1px;
-    }
-  }
-}
-
-/* Here the filters take two lines, so the toolbar is one line taller. */
-@media (min-width: 1200px) and (max-width: 1309.98px) {
-  .members-group > :first-child {
-    top: calc(var(--site-bar) + 148px);
-  }
-}
 
 /* The icons start at the edge of the photo, not at the edge of their target. */
 .members-icons {
   display: flex;
   margin-left: -12px;
-}
 
-/* The end of a row: what opens under it, and the contacts across from that. */
-.members-foot {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-
-  .members-icons {
-    margin: 0 -12px 0 auto;
+  /* In a row they end at the edge of the page instead. */
+  .ui-records[data-view="rows"] & {
+    @media (min-width: 900px) {
+      margin: 0 -12px 0 0;
+    }
   }
-}
-
-.members-icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 3px;
-  color: var(--color-navy-soft);
-  transition: color var(--time-quick) ease;
 }
 
 /* Under the role, as on the home page: smaller than it. */
@@ -217,21 +101,10 @@
   color: var(--color-navy-soft);
 }
 
-/* No cover photo: the portrait over the university's name, like a badge. */
+/* No cover photo: the portrait beside the university's name, like a badge. */
 .members-badge {
-  width: min(100%, 420px);
-
-  /* The file has the logo in the middle third of an empty 16:9 sheet. */
-  > :last-child {
-    aspect-ratio: 3.1;
-
-    > div {
-      position: absolute;
-      inset: 50% 0 auto;
-      aspect-ratio: 16 / 9;
-      transform: translateY(-50%);
-    }
-  }
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .members-studies {
@@ -281,10 +154,4 @@
 /* Keeps its place until it is known whether the visitor is signed in. */
 .members-access {
   min-height: 44px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .members-icon:hover {
-    color: var(--color-white);
-  }
 }

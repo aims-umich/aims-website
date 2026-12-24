@@ -4,7 +4,7 @@
 
 .life-compare {
   margin-top: clamp(32px, 4vw, 56px);
-  border-block: 1px solid var(--color-navy-line);
+  border-top: 1px solid var(--color-navy-line);
 
   > li {
     display: grid;
@@ -82,10 +82,25 @@
 /* ================================================================ In full */
 
 .life-course {
-  display: grid;
-  gap: 32px;
+  position: relative;
+  row-gap: 32px;
+  margin-top: clamp(56px, 6.4vw, 96px);
+  padding-top: clamp(32px, 3.4vw, 48px);
   scroll-margin-top: var(--site-bar);
-  padding-top: clamp(56px, 6.4vw, 96px);
+
+  /* A hairline that keeps to the gutters. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--site-gutter) auto;
+    height: 1px;
+    background: var(--color-navy-line);
+  }
+
+  /* The first one's hairline also ends the comparison. */
+  :not(.life-course) + & {
+    margin-top: 0;
+  }
 }
 
 .life-course-title {
@@ -97,8 +112,6 @@
 
 .life-figure {
   min-width: 0;
-  /* To the edge of the page, where every pixel helps. */
-  margin-inline: calc(var(--site-gutter) * -1);
 
   > div {
     display: grid;
@@ -112,18 +125,19 @@
   }
 }
 
-.life-full-size {
+:is(.life-figure, .life-approach) > .ui-link {
   margin-top: 6px;
-  font-size: 15px;
 }
 
-.life-figure .life-full-size {
-  margin-left: var(--site-gutter);
+/* Phones: a figure runs to the edges of the screen, where every pixel helps. */
+@media (max-width: 719.98px) {
+  .life-figure > div {
+    margin-inline: calc(var(--site-gutter) * -1);
+  }
 }
 
 @media (min-width: 900px) {
   .life-course {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
 
@@ -131,17 +145,6 @@
   .life-figure {
     position: sticky;
     top: calc(var(--site-bar) + 32px);
-    margin-left: 0;
-  }
-
-  .life-figure .life-full-size {
-    margin-left: 0;
-  }
-}
-
-@media (min-width: 1080px) {
-  .life-course {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 

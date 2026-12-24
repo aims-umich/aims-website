@@ -1,14 +1,20 @@
 import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import BackToTop from "@/components/site/BackToTop";
 import JumpLink from "./JumpLink";
 
-// Building blocks for the navy pages. Each one is a thin wrapper over a class in
+// Building blocks for every page. Each one is a thin wrapper over a class in
 // ui.css, so a page can use the class directly when it needs other markup.
 
-/** The <main> of every navy page: ground, text color, font, focus ring, header offset. */
-export function Page({ className = "", ...props }: ComponentProps<"main">) {
-  return <main {...props} className={`ui-page ${className}`} />;
+/** The <main> of every page: ground, text color, font, focus ring, header offset, way up. */
+export function Page({ className = "", children, ...props }: ComponentProps<"main">) {
+  return (
+    <main {...props} className={`ui-page ${className}`}>
+      {children}
+      <BackToTop />
+    </main>
+  );
 }
 
 type SectionProps = Omit<ComponentProps<"section">, "aria-labelledby"> & {
@@ -79,24 +85,26 @@ const isInPage = (href: string): href is `#${string}` => href.startsWith("#");
 
 type SmartLinkProps = {
   href: string;
+  /** For a file on this site, which is not a page: the router must leave it alone. */
+  file?: boolean;
   className?: string;
   children: ReactNode;
   "data-small"?: boolean;
 };
 
-/** Picks the right kind of link: in this page, on this site, or elsewhere in a new tab. */
-export function SmartLink({ href, children, ...props }: SmartLinkProps) {
+/** Picks the right kind of link: in this page, on this site, or in a new tab. */
+export function SmartLink({ href, file = false, children, ...props }: SmartLinkProps) {
   if (isInPage(href))
     return (
       <JumpLink href={href} {...props}>
         {children}
       </JumpLink>
     );
-  if (isExternal(href))
+  if (file || isExternal(href))
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
-        <span className="sr-only">(opens in a new tab)</span>
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
   return (
@@ -106,24 +114,69 @@ export function SmartLink({ href, children, ...props }: SmartLinkProps) {
   );
 }
 
-/** Underlined text link with an arrow. `about` finishes the name for screen readers. */
+/**
+ * Underlined text link with an arrow. `about` finishes the name for screen readers.
+ * `file` opens a file of this site, such as a full-size figure, in a new tab.
+ */
 export function TextLink({
   href,
   about,
+  file = false,
+  small = false,
   children,
 }: {
   href: string;
   about?: string;
+  file?: boolean;
+  /** 15px, for a link that belongs to a picture or a record. */
+  small?: boolean;
   children: ReactNode;
 }) {
-  const Arrow = isExternal(href) ? ArrowUpRight : ArrowRight;
+  const Arrow = file || isExternal(href) ? ArrowUpRight : ArrowRight;
   return (
-    <SmartLink href={href} className="ui-link">
+    <SmartLink href={href} file={file} className="ui-link" data-small={small || undefined}>
       <span>
         {children}
         {about && <span className="sr-only"> {about}</span>}
       </span>
       <Arrow size={18} strokeWidth={1.75} aria-hidden />
+    </SmartLink>
+  );
+}
+
+/** Looks like a TextLink without its arrow, for something that happens on this page. */
+export function TextButton({
+  small = false,
+  children,
+  ...props
+}: { small?: boolean } & Omit<ComponentProps<"button">, "className">) {
+  return (
+    <button type="button" {...props} className="ui-link" data-small={small || undefined}>
+      <span>{children}</span>
+    </button>
+  );
+}
+
+/**
+ * A quiet link that an icon or a group's glyph begins, for a row that already has its
+ * buttons. It takes the type of the text it stands in.
+ */
+export function GlyphLink({
+  href,
+  icon,
+  about,
+  children,
+}: {
+  href: string;
+  icon: ReactNode;
+  about?: string;
+  children: ReactNode;
+}) {
+  return (
+    <SmartLink href={href} className="ui-glyph-link">
+      {icon}
+      <span>{children}</span>
+      {about && <span className="sr-only"> {about}</span>}
     </SmartLink>
   );
 }
@@ -153,7 +206,7 @@ export function ButtonLink({
   return (
     <SmartLink href={href} className={buttonClass(primary)} data-small={small || undefined}>
       {children}
-      {about && <span className="sr-only">{about}</span>}
+      {about && <span className="sr-only"> {about}</span>}
     </SmartLink>
   );
 }

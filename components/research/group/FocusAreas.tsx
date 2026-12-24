@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { Frame, Plate, Section } from "@/components/ui/primitives";
+import { Frame, Plate, Section, TextLink } from "@/components/ui/primitives";
 import type { FocusArea } from "./content";
 
 /** The anchor of one area, which the index in the page head jumps to. */
@@ -43,18 +42,9 @@ function Figure({ area }: { area: FocusArea }) {
           sizes="(min-width: 1080px) 72vw, 100vw"
         />
       </Sheet>
-      {/* A file, not a page, so it is not a TextLink: the router must leave it alone. */}
-      <a
-        href={`${area.image}.${area.original}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="ui-link"
-      >
-        <span>
-          Open full size<span className="sr-only">: {area.title} (opens in a new tab)</span>
-        </span>
-        <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden />
-      </a>
+      <TextLink file small href={`${area.image}.${area.original}`} about={`for ${area.title}`}>
+        Open full size
+      </TextLink>
     </div>
   );
 }

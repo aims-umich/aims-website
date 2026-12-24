@@ -1,5 +1,8 @@
 import { FaGithub } from "react-icons/fa6";
-import MechanismCanvas from "@/components/home/MechanismCanvas";
+import { GroupTabs, OtherGroups } from "@/components/research/GroupNav";
+import MechanismCanvas, {
+  SchematicCaption,
+} from "@/components/research/schematics/MechanismCanvas";
 import Catalog from "@/components/research/software/Catalog";
 import PageHead from "@/components/ui/PageHead";
 import { ButtonLink, Page, Section } from "@/components/ui/primitives";
@@ -18,21 +21,20 @@ export default function SoftwareAndDatasetsPage() {
           </ButtonLink>
         }
         visual={
-          <figure className="software-bench">
+          <div className="software-bench">
             <MechanismCanvas
               scene="software"
               label="Illustration: a board of models scored on benchmark datasets, sorted from best to worst"
             />
-            <figcaption className="ui-caption">
-              <span>Models are scored on benchmark datasets, then ranked</span>
-              <span>Illustrative</span>
-            </figcaption>
-          </figure>
+            <SchematicCaption>Models are scored on benchmark datasets, then ranked</SchematicCaption>
+          </div>
         }
       />
+      <GroupTabs current="software" />
       <Section labelledBy="page-title">
         <Catalog />
       </Section>
+      <OtherGroups current="software" />
     </Page>
   );
 }
