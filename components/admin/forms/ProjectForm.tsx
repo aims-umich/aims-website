@@ -1,76 +1,48 @@
 "use client";
 
-import React, { useState } from "react";
-import { Input, Checkbox, Button } from "@heroui/react";
+import { CheckboxField, FieldStack, TextField } from "@/components/ui/Fields";
+import { type FormProps, useFields, useRequired } from "./shared";
 
-interface ProjectFormProps {
-  initialData?: any;
-  onChange: (data: any) => void;
-}
-
-export default function ProjectForm({
-  initialData = {},
-  onChange,
-}: ProjectFormProps) {
-  const [formData, setFormData] = useState({
-    id: initialData.id || "",
-    title: initialData.title || "",
-    link: initialData.link || "",
-    group_name: initialData.group_name || "reactors",
-    is_wip: initialData.is_wip ?? false,
-  });
-
-  const handleChange = (key: string, value: any) => {
-    const newData = { ...formData, [key]: value };
-    setFormData(newData);
-    onChange(newData);
-  };
-
-  const Label = ({ children }: { children: React.ReactNode }) => (
-    <span className="block text-sm font-semibold text-gray-700 mb-1.5">
-      {children}
-    </span>
+export default function ProjectForm({ initialData = {}, onChange }: FormProps) {
+  const [data, change] = useFields(
+    () => ({
+      id: initialData.id || "",
+      title: initialData.title || "",
+      link: initialData.link || "",
+      group_name: initialData.group_name || "reactors",
+      is_wip: initialData.is_wip ?? false,
+    }),
+    onChange,
   );
+  const required = useRequired(data);
 
   return (
-    <div className="flex flex-col gap-6 w-full pb-6">
-      <div className="w-full flex flex-col gap-2">
-        <Label>Project Title *</Label>
-        <Input
-          placeholder="e.g., Machine Learning for Nuclear Reactors"
-          value={formData.title}
-          onValueChange={(v) => handleChange("title", v)}
-          variant="bordered"
-          aria-label="Project Title"
-          isRequired
-        />
-      </div>
-
-      <div className="w-full flex flex-col gap-2">
-        <Label>Link / Further Read</Label>
-        <Input
-          placeholder="https://... (Leave empty if WIP)"
-          value={formData.link}
-          onValueChange={(v) => handleChange("link", v)}
-          variant="bordered"
-          aria-label="Link"
-        />
-      </div>
-
-      <div className="flex items-center gap-6">
-        <Checkbox
-          isSelected={formData.is_wip}
-          onValueChange={(v) => handleChange("is_wip", v)}
-        >
-          Work in Progress
-        </Checkbox>
-      </div>
-
+    <FieldStack>
+      <TextField
+        label="Project Title"
+        placeholder="e.g., Machine Learning for Nuclear Reactors"
+        value={data.title}
+        onChange={(event) => change("title", event.target.value)}
+        {...required("title", "Enter the title of the project.")}
+      />
+      <TextField
+        label="Link / Further Read"
+        hint="Leave it empty if the work is in progress."
+        placeholder="https://..."
+        inputMode="url"
+        value={data.link}
+        onChange={(event) => change("link", event.target.value)}
+      />
+      <CheckboxField
+        label="Work in Progress"
+        checked={data.is_wip}
+        onChange={(event) => change("is_wip", event.target.checked)}
+      />
       {!initialData.group_name && (
-        <div className="text-xs text-gray-500 italic mt-2">
+        <p className="ui-field-hint">
           Note: This project will be added to the current research group.
-        </div>
+        </p>
       )}
-    </div>
+    </FieldStack>
   );
 }

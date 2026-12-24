@@ -1,111 +1,90 @@
-"use client"
+"use client";
 
-import React, { useState } from "react"
-import { Input, Divider } from "@heroui/react"
+import { useState } from "react";
+import { FieldGroup, FieldPair, FieldStack, TextField } from "@/components/ui/Fields";
+import { type FormProps, useFields } from "./shared";
 
-interface MapConnectionFormProps {
-  initialData?: any
-  onChange: (data: any) => void
+interface Place {
+  lat: number;
+  lng: number;
+  country: string;
 }
 
-export default function MapConnectionForm({ initialData = {}, onChange }: MapConnectionFormProps) {
-  const [formData, setFormData] = useState({
-    start: initialData.start || { lat: 0, lng: 0, country: "" },
-    end: initialData.end || { lat: 0, lng: 0, country: "" },
-  })
+const nowhere = (): Place => ({ lat: 0, lng: 0, country: "" });
 
-  const handleChange = (section: 'start' | 'end', key: string, value: any) => {
-    const newData = {
-      ...formData,
-      [section]: { ...formData[section], [key]: value }
-    }
-    setFormData(newData)
-    onChange(newData)
-  }
-
-  const Label = ({ children }: { children: React.ReactNode }) => (
-    <span className="block text-sm font-semibold text-gray-700 mb-1.5">{children}</span>
-  )
+export default function MapConnectionForm({ initialData = {}, onChange }: FormProps) {
+  const [data, change] = useFields<{ start: Place; end: Place }>(
+    () => ({ start: initialData.start || nowhere(), end: initialData.end || nowhere() }),
+    onChange,
+  );
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-5">
-        <h3 className="font-semibold text-blue-michigan text-lg">Start Location</h3>
-        <div>
-          <Label>Country / City Name</Label>
-          <Input
-            placeholder="Ann Arbor, MI, USA"
-            value={formData.start.country}
-            onValueChange={(v) => handleChange('start', 'country', v)}
-            variant="bordered"
-            aria-label="Start Country"
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <Label>Latitude</Label>
-            <Input
-              type="number"
-              step="any"
-              value={formData.start.lat}
-              onValueChange={(v) => handleChange('start', 'lat', parseFloat(v))}
-              variant="bordered"
-              aria-label="Start Latitude"
-            />
-          </div>
-          <div>
-            <Label>Longitude</Label>
-            <Input
-              type="number"
-              step="any"
-              value={formData.start.lng}
-              onValueChange={(v) => handleChange('start', 'lng', parseFloat(v))}
-              variant="bordered"
-              aria-label="Start Longitude"
-            />
-          </div>
-        </div>
-      </div>
+    <FieldStack>
+      <PlaceFields
+        title="Start Location"
+        example="Dubai, UAE"
+        place={data.start}
+        onPlace={(fields) => change("start", (place) => ({ ...place, ...fields }))}
+      />
+      <PlaceFields
+        title="End Location"
+        example="Ann Arbor, MI, USA"
+        place={data.end}
+        onPlace={(fields) => change("end", (place) => ({ ...place, ...fields }))}
+      />
+    </FieldStack>
+  );
+}
 
-      <Divider />
+function PlaceFields({
+  title,
+  example,
+  place,
+  onPlace,
+}: {
+  title: string;
+  example: string;
+  place: Place;
+  onPlace: (fields: Partial<Place>) => void;
+}) {
+  return (
+    <FieldGroup title={title}>
+      <TextField
+        label="Country / City Name"
+        placeholder={example}
+        value={place.country}
+        onChange={(event) => onPlace({ country: event.target.value })}
+      />
+      <FieldPair short>
+        <DegreesField label="Latitude" value={place.lat} onValue={(lat) => onPlace({ lat })} />
+        <DegreesField label="Longitude" value={place.lng} onValue={(lng) => onPlace({ lng })} />
+      </FieldPair>
+    </FieldGroup>
+  );
+}
 
-      <div className="space-y-5">
-        <h3 className="font-semibold text-blue-michigan text-lg">End Location</h3>
-        <div>
-          <Label>Country / City Name</Label>
-          <Input
-            placeholder="Dubai, UAE"
-            value={formData.end.country}
-            onValueChange={(v) => handleChange('end', 'country', v)}
-            variant="bordered"
-            aria-label="End Country"
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <Label>Latitude</Label>
-            <Input
-              type="number"
-              step="any"
-              value={formData.end.lat}
-              onValueChange={(v) => handleChange('end', 'lat', parseFloat(v))}
-              variant="bordered"
-              aria-label="End Latitude"
-            />
-          </div>
-          <div>
-            <Label>Longitude</Label>
-            <Input
-              type="number"
-              step="any"
-              value={formData.end.lng}
-              onValueChange={(v) => handleChange('end', 'lng', parseFloat(v))}
-              variant="bordered"
-              aria-label="End Longitude"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+/** Keeps what is typed as text: "-" and "." are no numbers yet, but lead to one. */
+function DegreesField({
+  label,
+  value,
+  onValue,
+}: {
+  label: string;
+  value: number;
+  onValue: (value: number) => void;
+}) {
+  const [text, setText] = useState(String(value));
+  return (
+    <TextField
+      label={label}
+      type="number"
+      step="any"
+      value={text}
+      error={Number.isNaN(value) ? "Enter a number." : undefined}
+      onChange={(event) => {
+        setText(event.target.value);
+        onValue(parseFloat(event.target.value));
+      }}
+    />
+  );
 }
