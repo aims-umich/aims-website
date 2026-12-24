@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Mona_Sans, STIX_Two_Text } from "next/font/google";
+import { Mona_Sans, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 import "@/components/site/site.css";
 import { ThemeProvider } from "./provider";
@@ -7,16 +7,6 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import { Analytics } from "@vercel/analytics/next"
 import { siteConfig, organizationJsonLd } from "@/lib/seo";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 // The site chrome and the redesigned pages. Its width axis separates display
 // type from text.
@@ -110,7 +100,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${mona.variable} ${stix.variable} antialiased`}
+        className={`${mona.variable} ${stix.variable} antialiased`}
       >
         <script
           type="application/ld+json"
