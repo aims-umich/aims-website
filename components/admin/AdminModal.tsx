@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { UNSAFE_PortalProvider } from "@react-aria/overlays";
+import React, { useState } from "react";
 import { Trash2 } from "lucide-react";
 import Dialog from "@/components/ui/Dialog";
 import { Button } from "@/components/ui/primitives";
@@ -58,7 +57,7 @@ export default function AdminModal({
           </>
         }
       >
-        <HeroUiSheet>{children}</HeroUiSheet>
+        {children}
       </Dialog>
 
       <Dialog
@@ -78,22 +77,5 @@ export default function AdminModal({
         <p>{deleteConfirmMessage}</p>
       </Dialog>
     </>
-  );
-}
-
-/**
- * Temporary, until the forms are rebuilt on components/ui/Fields.tsx: then replace
- * it with its children and delete `.ui-admin-sheet`. The HeroUI forms are drawn for
- * white, and their menus must open inside the dialog, since the page behind a modal
- * dialog cannot be pressed.
- */
-function HeroUiSheet({ children }: { children: React.ReactNode }) {
-  const sheet = useRef<HTMLDivElement>(null);
-  return (
-    <UNSAFE_PortalProvider getContainer={() => sheet.current?.closest("dialog") ?? null}>
-      <div ref={sheet} className="ui-admin-sheet">
-        {children}
-      </div>
-    </UNSAFE_PortalProvider>
   );
 }

@@ -6,6 +6,15 @@ import { datasetItems, pyMAISEItems, softwareItems } from "@/data/software-datas
 import { teamMembers } from "@/data/members";
 import { AdminButton } from "@/components/admin/AdminWrapper";
 import Bone from "@/components/ui/Bone";
+import {
+  FieldGroup,
+  FieldPair,
+  FieldStack,
+  ImageField,
+  TextArea,
+  TextField,
+  UploadButton,
+} from "@/components/ui/Fields";
 import PageHead from "@/components/ui/PageHead";
 import {
   BackLink,
@@ -450,6 +459,35 @@ export default function KitPage() {
       <Section labelledBy="kit-fields" pad>
         <Ledger name={<Name id="kit-fields">Form fields</Name>}>
           <FieldsDemo />
+          <Note>Laid out as an admin form: groups, pairs, and text that grows</Note>
+          <div className="kit-stack kit-fields">
+            <FieldStack>
+              <FieldGroup title="Paper or project">
+                <TextArea label="Title" grow rows={1} required defaultValue={datasets[0].title} />
+                <FieldPair>
+                  <TextField label="Journal" defaultValue="Energy and AI" />
+                  <TextField label="Department" defaultValue="NERS" />
+                </FieldPair>
+                <FieldPair short>
+                  <TextField label="Latitude" defaultValue="42.2808" />
+                  <TextField label="Longitude" defaultValue="-83.743" />
+                </FieldPair>
+              </FieldGroup>
+              <FieldGroup title="Pictures">
+                <ImageField label="Cover Image" required value="/group_photo.jpg" />
+                <ImageField label="Hero Image" value="" hint="Shown behind the name." />
+                <ImageField label="Body Image 1" value="" busy />
+                <ImageField
+                  label="Body Image 2"
+                  value=""
+                  error="The image was not uploaded. Please try again."
+                />
+                <p>
+                  <UploadButton>Add Body Image</UploadButton>
+                </p>
+              </FieldGroup>
+            </FieldStack>
+          </div>
         </Ledger>
       </Section>
 
