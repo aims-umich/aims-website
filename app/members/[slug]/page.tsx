@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { getMemberBySlug } from "@/lib/supabase/actions/members";
 import { notFound } from "next/navigation";
 import { pageMetadata, toDescription } from "@/lib/seo";
-import MemberPageClient from "./MemberPageClient";
+import type { Member } from "@/components/members/member";
+import MemberProfile from "@/components/members/MemberProfile";
+
+/** Asked for by the metadata and by the page, fetched once. */
+const getMember = cache((slug: string): Promise<Member | null> => getMemberBySlug(slug));
 
 interface MemberPageProps {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 export async function generateMetadata({
   params,
 }: MemberPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const member = await getMemberBySlug(slug);
+  const member = await getMember(slug);
 
   if (!member) {
     return {
@@ -22,10 +26,9 @@ export async function generateMetadata({
     };
   }
 
-  const role: string | undefined = member.role ?? member.status;
-  const image: string | undefined =
-    member.imageUrl ?? member.image_url ?? member.heroImageUrl ?? member.hero_image_url;
-  const bio: string = (member.bio ?? "").toString();
+  const role = member.role ?? member.status;
+  const image = member.image_url ?? member.hero_image_url;
+  const bio = member.bio ?? "";
   const description = bio.trim()
     ? toDescription(bio)
     : `${member.name}${role ? `, ${role},` : ""} at the AIMS Lab at the University of Michigan.`;
@@ -40,12 +43,9 @@ export async function generateMetadata({
 
 export default async function MemberPage({ params }: MemberPageProps) {
   const { slug } = await params;
-  const member = await getMemberBySlug(slug);
+  const member = await getMember(slug);
 
-  if (!member) {
-    notFound();
-    return null;
-  }
+  if (!member) notFound();
 
-  return <MemberPageClient member={member} />;
+  return <MemberProfile member={member} />;
 }
