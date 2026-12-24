@@ -3,17 +3,45 @@
   Each figure grows by the ratio of its photo, so a row fills the width at any size.
 */
 
-.life-gallery {
-  padding-block: clamp(32px, 3.4vw, 48px) clamp(64px, 8vw, 120px);
+/* =============================================================== The head */
+
+/* The title and its line in one row, close above the photos. */
+.life-gallery-head {
+  padding-block: clamp(36px, 4.4vw, 64px) clamp(22px, 2.4vw, 34px);
+  background: var(--color-navy-abyss);
+
+  > div {
+    row-gap: 12px;
+  }
+
+  > div > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 20px;
+  }
 }
 
+/* =============================================================== The wall */
+
+.life-gallery {
+  padding-block: clamp(22px, 2.4vw, 34px) clamp(64px, 8vw, 120px);
+  border-top: 1px solid var(--color-navy-line);
+}
+
+/*
+  Phones: one photo to a row, as wide as the screen. Only a photo that would be taller
+  than any phone is held to a height, and is centered then.
+*/
 .life-wall {
   display: grid;
+  justify-items: center;
   gap: 32px;
 
   figure {
     width: 100%;
-    max-width: calc(var(--ratio) * 480px);
+    max-width: calc(var(--ratio) * 800px);
   }
 
   figcaption {
@@ -35,11 +63,14 @@
   flex: 0 0 100%;
 }
 
+/* From here on the windows of WALLS in photos.ts, which rows.test.ts compares. */
 @media (min-width: 620px) {
   .life-wall {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
+    /* Only a gallery too small to fill one row leaves any room to center in. */
+    justify-content: center;
     /* The line that ends a row has this gap on both sides. */
     gap: 18px 20px;
 
@@ -48,6 +79,18 @@
       width: auto;
       min-width: 0;
       max-width: calc(var(--ratio) * 620px);
+    }
+
+    /*
+      A long caption under a slim photo would hold the whole row open. No caption so far
+      is cut in any window, and the viewer always has all of the words.
+    */
+    figcaption p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 9;
+      line-clamp: 9;
     }
   }
 }
