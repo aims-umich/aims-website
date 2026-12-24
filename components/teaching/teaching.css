@@ -1,0 +1,169 @@
+/* Teaching: three courses side by side to compare, then each of them in full. */
+
+/* ============================================================= Comparison */
+
+.life-compare {
+  margin-top: clamp(32px, 4vw, 56px);
+  border-block: 1px solid var(--color-navy-line);
+
+  > li {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+    padding-block: 24px 32px;
+
+    + li {
+      border-top: 1px solid var(--color-navy-line);
+    }
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  svg {
+    color: var(--color-maize);
+    transition: transform 220ms var(--ease-settle);
+  }
+}
+
+.life-glance {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.life-compare-title {
+  grid-column: 1 / -1;
+  font-size: clamp(1.06rem, 1.3vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.life-topics {
+  display: grid;
+  gap: 5px;
+}
+
+@media (min-width: 720px) {
+  .life-compare {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Name, tools and topics start on the same line in all three. */
+    grid-template-rows: repeat(3, auto);
+
+    > li {
+      grid-row: 1 / 4;
+      grid-template-rows: subgrid;
+      padding-inline: clamp(18px, 2vw, 32px);
+
+      + li {
+        border-top: 0;
+        border-left: 1px solid var(--color-navy-line);
+      }
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      &:last-child {
+        padding-right: 0;
+      }
+    }
+
+    a {
+      align-content: start;
+    }
+  }
+}
+
+/* ================================================================ In full */
+
+.life-course {
+  display: grid;
+  gap: 32px;
+  scroll-margin-top: var(--site-bar);
+  padding-top: clamp(56px, 6.4vw, 96px);
+}
+
+.life-course-title {
+  margin-block: 8px 24px;
+  font-size: clamp(1.2rem, 1.75vw, 1.65rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.life-figure {
+  min-width: 0;
+  /* To the edge of the page, where every pixel helps. */
+  margin-inline: calc(var(--site-gutter) * -1);
+
+  > div {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.life-full-size {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.life-figure .life-full-size {
+  margin-left: var(--site-gutter);
+}
+
+@media (min-width: 900px) {
+  .life-course {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* Stays beside the text while that is read. */
+  .life-figure {
+    position: sticky;
+    top: calc(var(--site-bar) + 32px);
+    margin-left: 0;
+  }
+
+  .life-figure .life-full-size {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1080px) {
+  .life-course {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* =============================================================== Approach */
+
+.life-approach {
+  margin-top: clamp(32px, 4vw, 56px);
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .life-approach > :first-child {
+    margin-inline: calc(var(--site-gutter) * -1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-compare a:hover svg {
+    transform: translateY(4px);
+  }
+}

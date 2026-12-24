@@ -1,0 +1,235 @@
+/*
+  Core Values. Five sections in full, with the lab's wheel held beside them: the
+  name on its index is the section being read.
+*/
+
+.life-values {
+  position: relative;
+}
+
+/* ============================================================ Small screens */
+
+.life-strip {
+  position: sticky;
+  z-index: 2;
+  top: var(--site-bar);
+  border-block: 1px solid var(--color-navy-line);
+  background: var(--color-navy-abyss);
+
+  ul {
+    display: flex;
+    justify-content: space-between;
+    max-width: 560px;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 52px;
+    color: var(--color-navy-soft);
+    font-size: clamp(14px, 4vw, 17px);
+    font-weight: 560;
+    transition: color var(--time-quick) ease;
+
+    &[aria-current] {
+      box-shadow: inset 0 -2px 0 var(--color-maize);
+      color: var(--color-white);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+}
+
+.life-track {
+  display: none;
+}
+
+/* ================================================================= A value */
+
+.life-value {
+  scroll-margin-top: calc(var(--site-bar) + 53px);
+  padding-bottom: clamp(56px, 6.4vw, 96px);
+}
+
+.life-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The photos keep their own shape, so nobody is cut off, and run to the page edge. */
+.life-first,
+.life-second {
+  width: calc(100% + var(--site-gutter) * 2);
+  max-width: none;
+  height: auto;
+  margin-inline: calc(var(--site-gutter) * -1);
+}
+
+.life-name {
+  margin-block: 28px -6px;
+}
+
+.life-story > :is(.life-name + *, .life-name + * ~ *) {
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.life-voices {
+  display: grid;
+  gap: clamp(32px, 3vw, 44px);
+
+  h3 {
+    margin-bottom: calc(clamp(32px, 3vw, 44px) * -1 + 24px);
+  }
+}
+
+/* ============================================================= The wheel */
+
+@media (min-width: 900px) {
+  .life-strip {
+    display: none;
+  }
+
+  .life-value {
+    scroll-margin-top: var(--site-bar);
+  }
+
+  .life-story {
+    grid-column: 2;
+  }
+
+  .life-first,
+  .life-second {
+    width: calc(100% + var(--site-gutter));
+    margin-left: 0;
+  }
+
+  /* The wheel shows the name, large. The heading stays for everyone who cannot see it. */
+  .life-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .life-track {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    display: block;
+    width: 50%;
+    pointer-events: none;
+  }
+
+  .life-wheel {
+    /* Rim radius. Names sit 24 degrees apart on it. */
+    --rim: min(28vw, 500px, 56svh);
+    --index: calc(var(--site-gutter) + var(--rim) * 0.24);
+    position: sticky;
+    top: var(--site-bar);
+    /* Level with the photo that opens the value, as on the home page. */
+    height: min(var(--rim) * 1.74, 100svh - var(--site-bar));
+  }
+
+  .life-rim,
+  .life-index,
+  .life-slot {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--index) - var(--rim));
+  }
+
+  .life-rim,
+  .life-index {
+    width: calc(var(--rim) * 2.08);
+    max-width: none;
+    margin: calc(var(--rim) * -1.04);
+    fill: none;
+
+    path,
+    circle {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .life-rim {
+    stroke: var(--color-navy-line-strong);
+    stroke-width: 1;
+    transform: rotate(calc(var(--turn) * 1deg));
+    transition: transform 520ms var(--ease-settle);
+  }
+
+  .life-rim-long {
+    stroke: var(--color-navy-soft);
+  }
+
+  .life-index {
+    stroke: var(--color-maize);
+    stroke-width: 4;
+  }
+
+  .life-slot {
+    --scale: 0.44;
+    transform: rotate(calc(var(--angle) * 1deg)) translateX(calc(var(--rim) * 1.034 + 18px))
+      rotate(calc(var(--angle) * -1deg)) scale(var(--scale));
+    opacity: 0;
+    transition:
+      transform 520ms var(--ease-settle),
+      opacity 520ms var(--ease-settle);
+
+    &[data-distance] {
+      pointer-events: auto;
+    }
+
+    &[data-distance="0"] {
+      --scale: 1;
+      opacity: 1;
+    }
+
+    &[data-distance="1"] {
+      --scale: 0.54;
+      opacity: 0.86;
+    }
+
+    &[data-distance="2"] {
+      opacity: 0.66;
+    }
+
+    > * {
+      position: absolute;
+      left: 0;
+      display: block;
+      /* Tall enough that the smallest name is still a 44px target. */
+      padding: 0.53em 0.4em 0.57em 0;
+      color: var(--color-navy-soft);
+      font-size: clamp(2.8rem, 5vw, 5.4rem);
+      font-stretch: 114%;
+      font-weight: 560;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      white-space: nowrap;
+      transform: translateY(-50%);
+      transition: color var(--time-quick) ease;
+    }
+
+    [aria-current] {
+      color: var(--color-white);
+    }
+
+    /* The ring is drawn inside a scaled box, so it is thickened to match. */
+    :focus-visible {
+      outline-width: calc(2px / var(--scale));
+      outline-offset: 0;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-strip a:hover,
+  .life-slot a:hover {
+    color: var(--color-white);
+  }
+}
