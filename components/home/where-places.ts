@@ -77,10 +77,11 @@ export function buildAtlas(connections: Connection[]): Atlas {
     links.push({ from, to });
   }
 
-  const sorted = [...places.values()].sort((a, b) => a.label.localeCompare(b.label));
+  // In one language, because the server and the browser both sort and have to agree.
+  const sorted = [...places.values()].sort((a, b) => a.label.localeCompare(b.label, "en"));
   const groups = new Map<string, Place[]>();
   for (const place of sorted) {
-    place.linked.sort((a, b) => a.localeCompare(b));
+    place.linked.sort((a, b) => a.localeCompare(b, "en"));
     groups.set(place.group, [...(groups.get(place.group) ?? []), place]);
   }
   return {
@@ -88,7 +89,7 @@ export function buildAtlas(connections: Connection[]): Atlas {
     links,
     groups: [...groups]
       .map(([name, members]) => ({ name, places: members }))
-      .sort((a, b) => b.places.length - a.places.length || a.name.localeCompare(b.name)),
+      .sort((a, b) => b.places.length - a.places.length || a.name.localeCompare(b.name, "en")),
   };
 }
 

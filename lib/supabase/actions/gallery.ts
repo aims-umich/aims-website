@@ -1,9 +1,9 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { revalidatePath } from "next/cache";
 import { toMediaUrl } from "@/lib/images/media";
 import { type Change, changeWithTrail, recordAdminChange } from "../audit";
+import { refreshContent } from "../content";
 import { whoAmI } from "../identity";
 import { readPicture, refuseTooMany, storePicture } from "../picture";
 import {
@@ -87,11 +87,6 @@ async function findPhoto(by: Caller, id: unknown): Promise<{ ok: true; photo: Ph
   return data ? { ok: true, photo: data } : gone;
 }
 
-function refresh() {
-  revalidatePath("/");
-  revalidatePath("/gallery");
-}
-
 /**
  * Adds a photo. The picture comes with its fields in one call, so no path or link from the
  * browser is ever stored.
@@ -139,7 +134,7 @@ export async function addGalleryPhoto(formData: FormData): Promise<Result<{ id: 
     },
   );
   if (refusal) return refusal;
-  refresh();
+  refreshContent("gallery_items");
   return { ok: true, id };
 }
 
@@ -171,7 +166,7 @@ export async function updateGalleryPhoto(id: string, input: GalleryInput): Promi
       ),
   );
   if (refusal) return refusal;
-  refresh();
+  refreshContent("gallery_items");
   return { ok: true };
 }
 
@@ -197,6 +192,6 @@ export async function removeGalleryPhoto(id: string): Promise<Result> {
       notOne(await by.client.from("gallery_items").delete().eq("id", photo.id).select("id")),
   );
   if (refusal) return refusal;
-  refresh();
+  refreshContent("gallery_items");
   return { ok: true };
 }

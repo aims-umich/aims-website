@@ -27,11 +27,6 @@
     padding: clamp(14px, 2vw, 32px);
     object-fit: contain;
   }
-
-  &[data-loading] {
-    background: var(--color-navy-raised);
-    opacity: 0.55;
-  }
 }
 
 .paper-record {
@@ -63,11 +58,6 @@
   span::first-letter {
     text-transform: uppercase;
   }
-}
-
-.paper-record-loading {
-  height: 460px;
-  margin-top: 28px;
 }
 
 .paper-abstract {
@@ -102,10 +92,6 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 8;
   }
-
-  .paper-abstract-loading {
-    padding-bottom: 50px;
-  }
 }
 
 @media (min-width: 720px) {
@@ -119,10 +105,6 @@
       column-gap: 32px;
     }
   }
-
-  .paper-abstract-loading {
-    min-height: 23.25em;
-  }
 }
 
 @media (min-width: 900px) {
@@ -131,18 +113,8 @@
     align-self: start;
   }
 
-  .paper-record-loading {
-    height: 360px;
-  }
-
   .paper-foot {
     margin-top: 44px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .paper-record-loading {
-    height: 320px;
   }
 }
 

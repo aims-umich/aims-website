@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FileText } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import ResearchForm from "@/components/admin/forms/ResearchForm";
@@ -12,7 +12,6 @@ import {
   getHomepageRecentResearch,
   upsertHomepageRecentResearch,
 } from "@/lib/supabase/actions/homepage";
-import Bone from "@/components/ui/Bone";
 import { Fact, Facts } from "@/components/ui/parts";
 import { ButtonLink, Section, SectionHead, TextButton } from "@/components/ui/primitives";
 import "./recent-research.css";
@@ -39,22 +38,14 @@ const parseDoi = (text: string) =>
     .replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, "")
     .match(/^10\.\d{4,9}\/\S+$/)?.[0] ?? null;
 
-export default function RecentResearch() {
-  const [paper, setPaper] = useState<Paper | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+/** The paper, read on the server, then read again here after an admin's change. */
+export default function RecentResearch({ initial }: { initial: Paper | null }) {
+  const [paper, setPaper] = useState(initial);
   const [draft, setDraft] = useState<Partial<Paper>>({});
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    getHomepageRecentResearch()
-      .then(setPaper, () => {})
-      .finally(() => setIsLoading(false));
-  }, []);
-
   const handleEdit = () => {
-    // Before the paper arrives the form would be blank, and saving it would add a second record.
-    if (isLoading) return;
     setDraft(paper ?? {});
     setIsModalOpen(true);
   };
@@ -74,7 +65,7 @@ export default function RecentResearch() {
   };
 
   return (
-    <Section labelledBy="recent-research-title" className="paper" aria-busy={isLoading}>
+    <Section labelledBy="recent-research-title" className="paper">
       <SectionHead
         heading={
           <AdminWrapper onEdit={handleEdit} label="Edit" position="header">
@@ -92,8 +83,6 @@ export default function RecentResearch() {
 
       {paper ? (
         <Record paper={paper} />
-      ) : isLoading ? (
-        <Loading />
       ) : (
         <p className="ui-wrap ui-lead paper-empty">No paper is featured right now.</p>
       )}
@@ -199,33 +188,5 @@ function Abstract({ text }: { text: string }) {
         </TextButton>
       </div>
     </div>
-  );
-}
-
-/** The same boxes as a loaded paper, so nothing moves when it arrives. */
-function Loading() {
-  return (
-    <>
-      <p role="status" className="sr-only">
-        Loading the paper
-      </p>
-      <div className="ui-wrap ui-halves paper-body">
-        <div className="paper-plate" data-loading />
-        <div className="paper-record">
-          <p className="ui-subheading">
-            <Bone lines={4} />
-          </p>
-          <div className="paper-record-loading">
-            <Bone />
-          </div>
-        </div>
-      </div>
-      <div className="ui-wrap paper-abstract">
-        <p className="ui-label">Abstract</p>
-        <div className="paper-abstract-loading">
-          <Bone lines={8} />
-        </div>
-      </div>
-    </>
   );
 }

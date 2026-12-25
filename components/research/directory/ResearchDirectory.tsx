@@ -426,7 +426,6 @@ function List({
   const all = useItems(source);
   const items = select(all, filters);
 
-  // The read action also answers with an empty list when the database cannot be reached.
   if (all.length === 0)
     return (
       <EmptyState

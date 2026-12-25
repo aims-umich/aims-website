@@ -2,23 +2,11 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/admin";
-import { revalidatePath } from "next/cache";
+import { readContent, refreshContent } from "@/lib/supabase/content";
 
 export async function getHomepageRecentResearch() {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("recent_research")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .single();
-
-  if (error) {
-    console.error("Error fetching homepage research:", error);
-    return null;
-  }
-
-  return data;
+  const [newest] = await readContent("recent_research");
+  return newest ?? null;
 }
 
 export async function upsertHomepageRecentResearch(item: any) {
@@ -53,6 +41,6 @@ export async function upsertHomepageRecentResearch(item: any) {
     throw new Error(error.message);
   }
 
-  revalidatePath("/");
+  refreshContent("recent_research");
   return data;
 }

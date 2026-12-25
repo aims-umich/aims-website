@@ -2,22 +2,11 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/admin";
-import { revalidatePath } from "next/cache";
+import { readContent, refreshContent } from "@/lib/supabase/content";
+import { inGroup } from "@/lib/supabase/rows";
 
 export async function getProjectsByGroup(group: string) {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("projects")
-    .select("*")
-    .eq("group_name", group)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Error fetching projects:", error);
-    return [];
-  }
-
-  return data || [];
+  return inGroup(await readContent("projects"), group);
 }
 
 export async function upsertProject(project: any) {
@@ -39,7 +28,7 @@ export async function upsertProject(project: any) {
     throw new Error(error.message);
   }
 
-  revalidatePath("/research/[category]", "page");
+  refreshContent("projects");
   return data;
 }
 
@@ -53,6 +42,6 @@ export async function deleteProject(id: string) {
     throw new Error(error.message);
   }
 
-  revalidatePath("/research/[category]", "page");
+  refreshContent("projects");
   return true;
 }

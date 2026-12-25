@@ -3,37 +3,15 @@
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/admin'
 import { orderOf } from '@/lib/news-order'
-import { revalidatePath } from 'next/cache'
+import { readContent, refreshContent } from '@/lib/supabase/content'
+import { bySlug } from '@/lib/supabase/rows'
 
 export async function getNews() {
-  const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('news')
-    .select('*')
-    .order('timestamp', { ascending: false })
-
-  if (error) {
-    console.error('Error fetching news:', error)
-    return []
-  }
-
-  return data
+  return readContent('news')
 }
 
 export async function getNewsItemBySlug(slug: string) {
-  const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('news')
-    .select('*')
-    .eq('slug', slug)
-    .single()
-
-  if (error) {
-    console.error('Error fetching news item:', error)
-    return null
-  }
-
-  return data
+  return bySlug(await readContent('news'), slug)
 }
 
 async function generateUniqueSlug(dateString: string, id?: string) {
@@ -104,8 +82,7 @@ export async function upsertNewsItem(item: any) {
     throw error
   }
 
-  revalidatePath('/')
-  revalidatePath('/news')
+  refreshContent('news')
   return data
 }
 
@@ -131,6 +108,7 @@ export async function deleteNewsItem(id: string) {
     console.error('Error deleting news item:', error)
     throw error
   }
+  refreshContent('news')
 
   // Delete images from storage if they exist
   if (item) {
@@ -141,7 +119,4 @@ export async function deleteNewsItem(id: string) {
       }
     }
   }
-
-  revalidatePath('/')
-  revalidatePath('/news')
 }

@@ -1,8 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { mediaPathFromUrl, toMediaUrl } from "@/lib/images/media";
 import { changeWithTrail } from "../audit";
+import { refreshContent } from "../content";
 import { whoAmI } from "../identity";
 import { isStored, readPicture, refuseTooMany, storePicture } from "../picture";
 import {
@@ -97,9 +97,7 @@ export async function saveOwnProfile(
   );
   if (refusal) return refusal;
 
-  revalidatePath("/");
-  revalidatePath("/members");
-  revalidatePath(`/members/${row.slug}`);
+  refreshContent("members");
   return { ok: true, saved, unavailable };
 }
 

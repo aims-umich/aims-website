@@ -205,16 +205,6 @@
   }
 }
 
-/* Ruled lines where the rows will be, at about the height they will need. */
-.where-loading {
-  height: 900px;
-  margin-top: 20px;
-  background: repeating-linear-gradient(
-    var(--color-navy-line) 0 1px,
-    transparent 1px 45px
-  );
-}
-
 .where-empty {
   margin-top: 20px;
 }
@@ -313,10 +303,6 @@
     [data-wide] {
       grid-column: 1 / -1;
     }
-  }
-
-  .where-loading {
-    height: 560px;
   }
 }
 
