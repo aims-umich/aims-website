@@ -28,6 +28,13 @@ typography:
     lineHeight: 0.98
     letterSpacing: "-0.035em"
     fontVariation: "'wdth' 114"
+  display-name:
+    fontFamily: "Mona Sans, sans-serif"
+    fontSize: "min(clamp(5.4rem, 9.4vw, 10.5rem), calc(100cqi / var(--ems)))"
+    fontWeight: 560
+    lineHeight: 0.92
+    letterSpacing: "-0.04em"
+    fontVariation: "'wdth' 114"
   heading:
     fontFamily: "Mona Sans, sans-serif"
     fontSize: "clamp(2.05rem, 4.7vw, 4.5rem)"
@@ -233,9 +240,11 @@ Headings are set slightly wide (`font-stretch` 112% to 114%) with tight tracking
 - **Display** (`.ui-display`, 560, 0.98): the page title, once per page, at most 11.2em wide.
   It takes the `display` size from 1080px, and from 720px in landscape; below that it takes `display-stacked`.
   A title that is a sentence, such as a news headline, takes `data-long` (`display-long`, at most 21em); on that page an h2 is `.ui-title` or smaller.
+- **Name** (`.member-name`, 560, 0.92): the title of a member's profile, and the one title larger than Display.
+  See The Name Is the Picture Rule.
 - **Heading** (`.ui-heading`, 560, 1.02): a section's h2 when it spans the page or heads a `SectionHead`, at most 17em wide.
 - **Title** (`.ui-title`, 560, 1.04): a section's h2 in the narrow name column of a `Ledger`, and large h3s such as research group names and course codes.
-- **Subheading** (`.ui-subheading`, 560, 1.12): h3 for a story, paper, or list.
+- **Subheading** (`.ui-subheading`, 560, 1.12): h3 for a story, paper, or list, and the h2s of a member's profile, where up to four sections stand side by side.
 - **Row title** (`.ui-row-title`, 560, 1.25): the name of one record in a list of many.
 - **Lead** (`.ui-lead`, 400, 1.42): the opening statement of a section, in navy soft, at most 34em wide.
 - **Body** (`.ui-body`, 400, 1.5): section intros and descriptions, in navy soft, at most 36em wide.
@@ -250,6 +259,12 @@ Dates in `Facts` do not, because it gives Mona Sans a slashed zero.
 ### Named Rules
 
 **The Title Is Largest Rule.** No h2 is larger than `.ui-display` at any width: use `.ui-heading` across the page and `.ui-title` in the name column, and add no other h2 size.
+On a member's profile, where several short sections stand side by side, an h2 is `.ui-subheading`, and the one over the interests, under the name, is `.ui-label`.
+
+**The Name Is the Picture Rule.** On a member's profile the name is set far larger than any other title, because it is short and it is what the page is about.
+It is as large as its column allows: at most 7rem on phones, 10.5rem from 960px, and 11.5rem when the member has no cover photo.
+`nameLines` in `components/members/profile/words.ts` breaks it into two lines, or three when it is very long, and says how wide it is.
+No other page uses this size, and nothing else on the profile is larger than `.ui-title`.
 
 **The Lab's Own Words Rule.** Headings and paragraphs on every page are the principal investigator's wording and stay verbatim; only short functional labels (buttons, alt text, captions, filter names) may be added.
 
@@ -327,7 +342,9 @@ The home page's own parts are in `components/home/`, and each inner page has a f
 ### Page head
 
 `PageHead` opens every inner page on navy abyss, with the title at the same height on all of them.
-The gallery is the one exception: its head is a single compact row (`.life-gallery-head`), so that the first screen is mostly photographs.
+There are two exceptions.
+The gallery's head is a single compact row (`.life-gallery-head`), so that the first screen is mostly photographs.
+A member's profile has an opening of its own, described under Member profile.
 A title and an intro are enough; a hairline runs under the title and the intro starts at the middle of the page.
 
 - `actions` go under the intro, and `meta` (`Facts`, a date) under the title on the left.
@@ -393,7 +410,9 @@ The page gives `--rim`, `--index`, `--name` and a height, and decides what each 
 
 - `Tags` are keywords and can never be pressed.
 - `Facts` and `Fact` are label and value rows.
-- `More` is text that opens in place; `Disclosure` is its label alone, in a row of buttons, for text that opens under the whole row.
+- `Folded` is long text that stands in full where there is room, and on a phone is cut after six lines until it is asked for.
+  Use it for a text that is much longer than that.
+- `More` is text that opens in place, and with `wide` it holds the rest of a list; `Disclosure` is its label alone, in a row of buttons, for text that opens under the whole row.
 - `IconButton` and `IconLink` are 48px with a border, 44px when `small`, and 44px without a border when `quiet`, for a list where a bordered one on every record would shout.
 - `BackLink` and `Pagination` lead back and onward.
   `PaginationWithSize` adds the range shown and a per-page chooser; offer sizes that are multiples of the grid's column counts, so a full page never ends in a ragged row.
@@ -503,6 +522,27 @@ Logos are never recolored to match a section.
 - **Photo wall** (`components/gallery/`): photos in rows that always fill the width, in the admins' order, each as wide as its shape asks for, and `PhotoViewer` with keys, swipes and the neighbours loaded ahead.
 
 One such device opens a page, it is made from the page's own content, and the same content is always there as text or as a list.
+
+### Member profile
+
+`MemberProfile` (`components/members/profile/`) sets one member like a feature in a magazine.
+Every row is the same two columns, 8fr and 4fr from 960px: the story on the left, and a rail with the portrait, the facts and the news on the right.
+It renders the `Dossier` it is given and fetches nothing, so an editor can render it from a draft inside a `Page`.
+
+- The cover photo runs from edge to edge and dissolves into navy abyss, where the name begins.
+  The portrait stands on the line that ends the opening, and never covers more than the lower 40% of the cover's height from 960px.
+- Without a cover, or when its file is missing, the portrait takes the corner of the page instead, up to the header.
+- A cover is cropped to a wide strip, so each member has a focus (`cover_focus`), two percentages that become its `object-position`.
+  Read and write it only with `components/members/profile/cover-focus.ts`, which gives the usual part, 50% 42%, for anything that is not two percentages.
+- No portrait or name may cover a face in the cover, and a face stays whole.
+  Only a close selfie whose face is taller than the strip cannot do both; its focus then goes to the scene around it, because the portrait beside it shows the face.
+- The first sentence of a biography or a quote is set larger than the rest, and every word stays in its order.
+- Four publications are one large figure with three beside it, and fewer share the width.
+  A phone shows three publications and two stories, and the rest open in place.
+- In a list of authors, those who are members link to their profiles.
+  The list has 24px lines, or 28px on a touch screen, and each name is a target as tall as its line, so that two never overlap; a tap beside a name does nothing.
+- A section without content is left out, and the grounds still alternate.
+- `ProfileBar`, above the opening, is there only for the owner of the page and for admins.
 
 ### Back to top
 

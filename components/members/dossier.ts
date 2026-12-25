@@ -6,7 +6,7 @@ import type { Story } from "@/components/news/stories";
 import { readingOf, type ResearchItem, yearOf } from "@/components/research/directory/items";
 import { getMembers } from "@/lib/supabase/actions/members";
 import { getResearch } from "@/lib/supabase/actions/research";
-import { authorshipOf, mentionOf } from "./matching";
+import { authorshipOf, authorsOf, mentionOf } from "./matching";
 import type { Member } from "./member";
 import { orgData } from "./people-data";
 import { type Place, placeOf } from "./place";
@@ -14,11 +14,11 @@ import { type Place, placeOf } from "./place";
 /** An item of the Research Directory, without its abstract: the PI wrote nearly all of them. */
 export type DossierPaper = Pick<
   ResearchItem,
-  "id" | "type" | "title" | "authors" | "journal" | "group_name" | "image_url" | "doi"
+  "id" | "type" | "title" | "journal" | "group_name" | "image_url" | "doi"
 > & {
   year: number | null;
-  /** The one of `authors` who is this member, as printed on the paper. */
-  as: string;
+  /** Its authors in their order. Those who are members have a profile to link to. */
+  people: { name: string; slug: string | null }[];
   /** Where it can be read, and what the link says. */
   reading: { href: string; label: string } | null;
 };
@@ -78,20 +78,18 @@ export const dossierOf = cache(async (slug: string): Promise<Dossier | null> => 
 
   const papers = research
     .flatMap((item): DossierPaper[] => {
-      const as = authorshipOf(item.authors, member, roster);
-      if (!as) return [];
+      if (!authorshipOf(item.authors, member, roster)) return [];
       const { id, type, title, authors, journal, group_name, image_url, doi } = item;
       return [
         {
           id,
           type,
           title,
-          authors,
           journal,
           group_name,
           image_url,
           doi,
-          as,
+          people: authorsOf(authors, roster),
           year: yearOf(item),
           reading: readingOf(item),
         },

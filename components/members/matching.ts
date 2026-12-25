@@ -99,6 +99,13 @@ export const authorshipOf = (
   roster: readonly Person[],
 ) => authors?.find((author) => memberNamed(author, roster)?.slug === person.slug) ?? null;
 
+/** Everybody who wrote a paper, in their order and as printed, with the members among them. */
+export const authorsOf = (
+  authors: readonly string[] | null,
+  roster: readonly Person[],
+): { name: string; slug: string | null }[] =>
+  (authors ?? []).map((name) => ({ name, slug: memberNamed(name, roster)?.slug ?? null }));
+
 /* ----------------------------------------------------------------- Stories */
 
 type Word = {

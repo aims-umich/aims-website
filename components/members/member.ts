@@ -25,6 +25,8 @@ export type Member = {
   github?: string | null;
   scholar?: string | null;
   hometown?: string | null;
+  /** Two percentages. Read it with coverPosition in profile/cover-focus.ts. */
+  cover_focus?: string | null;
 };
 
 /* ------------------------------------------------------------- The roster */
@@ -184,4 +186,15 @@ export function educationOf(member: Member) {
     school,
     degrees: i === last ? degrees.slice(i) : degrees.slice(i, i + 1),
   }));
+}
+
+/** The same for a profile: a school that follows itself in the list is named once. */
+export function schoolsOf(member: Member) {
+  const schools: { school: string; degrees: string[] }[] = [];
+  for (const { school, degrees } of educationOf(member)) {
+    const last = schools.at(-1);
+    if (last?.school === school) last.degrees.push(...degrees);
+    else schools.push({ school, degrees: [...degrees] });
+  }
+  return schools;
 }

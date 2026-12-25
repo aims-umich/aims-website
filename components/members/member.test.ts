@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { contactsOf, creditOf, type Member } from "./member.ts";
+import { contactsOf, creditOf, type Member, schoolsOf } from "./member.ts";
 import { orgData } from "./people-data.ts";
 import { placeOf } from "./place.ts";
 
@@ -49,6 +49,20 @@ describe("contactsOf", () => {
     assert.deepEqual(contacts({ github: "github.com/a" }), ["GitHub https://github.com/a"]);
     const archived = "https://web.archive.org/web/2024/https://a.dev";
     assert.deepEqual(contacts({ website: archived }), [`Website ${archived}`]);
+  });
+});
+
+describe("schoolsOf", () => {
+  it("names a school once for the degrees that follow each other there", () => {
+    const member = memberWith({
+      education: ["MIT", "Illinois", "Illinois", "JUST"],
+      degrees: ["Postdoc", "PhD", "M.Sc.", "B.Sc.", "2013", "Minor"],
+    });
+    assert.deepEqual(schoolsOf(member), [
+      { school: "MIT", degrees: ["Postdoc"] },
+      { school: "Illinois", degrees: ["PhD", "M.Sc."] },
+      { school: "JUST", degrees: ["B.Sc., 2013", "Minor"] },
+    ]);
   });
 });
 

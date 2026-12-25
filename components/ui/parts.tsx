@@ -22,10 +22,18 @@ export function Facts({ children }: { children: ReactNode }) {
 }
 
 /** One row of Facts. Left out when there is no value. */
-export function Fact({ name, children }: { name: string; children: ReactNode }) {
+export function Fact({
+  name,
+  className,
+  children,
+}: {
+  name: string;
+  className?: string;
+  children: ReactNode;
+}) {
   if (!children) return null;
   return (
-    <div>
+    <div className={className}>
       <dt>{name}</dt>
       <dd>{children}</dd>
     </div>
@@ -34,19 +42,22 @@ export function Fact({ name, children }: { name: string; children: ReactNode }) 
 
 /**
  * Text that opens in place, such as an abstract. Works without scripts. `about` finishes
- * the name for screen readers, when several share the same label.
+ * the name for screen readers, when several share the same label. `wide` is for the rest
+ * of a list instead, which takes all of the width.
  */
 export function More({
   label,
   about,
+  wide = false,
   children,
 }: {
-  label: string;
+  label: ReactNode;
   about?: string;
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <details className="ui-more">
+    <details className="ui-more" data-wide={wide || undefined}>
       <summary>
         {label}
         {about && <span className="sr-only"> {about}</span>}

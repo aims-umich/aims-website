@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { parseCoverFocus } from "@/components/members/profile/cover-focus";
 import { FieldGroup, FieldPair, FieldStack, TextArea, TextField } from "@/components/ui/Fields";
 import {
   type FormProps,
@@ -24,7 +25,7 @@ const LISTS = { interests: ",", education: "\n", degrees: "\n" } as const;
 const isList = (key: string): key is keyof typeof LISTS => key in LISTS;
 
 /** The columns that supabase/migrations/member_profile_fields.sql adds. */
-const NEW_FIELDS = ["tagline", "hometown", "github", "scholar"] as const;
+const NEW_FIELDS = ["tagline", "hometown", "github", "scholar", "cover_focus"] as const;
 
 export default function MemberForm({ initialData = {}, onChange }: FormProps) {
   // Saving a column that the table does not have fails, and until that SQL has been run it
@@ -61,6 +62,7 @@ export default function MemberForm({ initialData = {}, onChange }: FormProps) {
       hometown: initialData.hometown || "",
       github: initialData.github || "",
       scholar: initialData.scholar || "",
+      cover_focus: initialData.cover_focus || "",
     }),
     (fields, key) => {
       const sent: Partial<typeof fields> = { ...fields };
@@ -72,6 +74,8 @@ export default function MemberForm({ initialData = {}, onChange }: FormProps) {
     },
   );
   const required = useRequired(data);
+  // The photo's focus is checked once it is written, not at every key.
+  const [focusLeft, setFocusLeft] = useState(false);
 
   return (
     <FieldStack>
@@ -164,7 +168,28 @@ export default function MemberForm({ initialData = {}, onChange }: FormProps) {
           label="Hero Image"
           folder="members/hero"
           value={data.hero_image_url}
-          onValue={(url) => change("hero_image_url", url)}
+          onValue={(url) => {
+            change("hero_image_url", url);
+            // The focus was a point of the photo that was here before.
+            change("cover_focus", "");
+          }}
+        />
+        <TextField
+          label="Hero Image Focus"
+          hint="The part that stays in view, from the left and from the top. Empty means 50% 42%."
+          placeholder="e.g. 50% 30%"
+          autoComplete="off"
+          value={data.cover_focus}
+          onChange={(event) => {
+            setFocusLeft(false);
+            change("cover_focus", event.target.value);
+          }}
+          onBlur={() => setFocusLeft(true)}
+          error={
+            focusLeft && data.cover_focus.trim() && !parseCoverFocus(data.cover_focus)
+              ? "Enter two percentages from 0 to 100, such as 50% 30%."
+              : undefined
+          }
         />
       </FieldGroup>
 

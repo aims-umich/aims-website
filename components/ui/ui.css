@@ -1526,11 +1526,35 @@ html:has(.ui-page) {
     max-width: 30em;
     padding-block: 4px 10px;
   }
+
+  &[data-wide] > div {
+    max-width: none;
+  }
 }
 
 /* It stands in a row of buttons, whose words it keeps its distance from. */
 .ui-disclosure {
   padding-inline: 10px;
+}
+
+/* On a phone, long text is cut after a few lines until it is asked for. */
+.ui-folded > .ui-disclosure {
+  display: none;
+}
+
+@media (max-width: 719.98px) {
+  .ui-folded {
+    &:not([data-open]) > :first-child {
+      max-height: 6lh;
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, #000 60%, transparent);
+    }
+
+    > .ui-disclosure {
+      display: inline-flex;
+      padding-inline: 0;
+    }
+  }
 }
 
 .ui-icon-button {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { authorshipOf, memberNamed, mentionOf, nameOf } from "./matching.ts";
+import { authorshipOf, authorsOf, memberNamed, mentionOf, nameOf } from "./matching.ts";
 
 const roster = [
   { slug: "radaideh", name: "Majdi I. Radaideh" },
@@ -92,6 +92,15 @@ describe("the authors of a paper", () => {
     assert.equal(authorshipOf(authors, roster[0], roster), "Majdi I Radaideh");
     assert.equal(authorshipOf(authors, roster[2], roster), null);
     assert.equal(authorshipOf(null, roster[0], roster), null);
+  });
+
+  it("are listed in their order, with the members among them", () => {
+    assert.deepEqual(authorsOf(["Dean Price", "Leo Tunkle", "M. I. Radaideh"], roster), [
+      { name: "Dean Price", slug: null },
+      { name: "Leo Tunkle", slug: "tunkleo" },
+      { name: "M. I. Radaideh", slug: null },
+    ]);
+    assert.deepEqual(authorsOf(null, roster), []);
   });
 });
 

@@ -24,7 +24,7 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
   - `site/` - the header, footer, logo, group glyphs and back-to-top tab, which every page has.
   - `home/` - the home page and nothing else.
     What another page needs too lives in that page's folder.
-  - `research/` (`directory/`, `group/`, `software/`, `schematics/`), `members/`, `news/`, `culture/`, `teaching/`, `gallery/` - one folder per page, each with its own stylesheets.
+  - `research/` (`directory/`, `group/`, `software/`, `schematics/`), `members/` (`profile/` is one member's page), `news/`, `culture/`, `teaching/`, `gallery/` - one folder per page, each with its own stylesheets.
   - `admin/` - the edit buttons, their dialog and the forms.
 - `data/` - typed content sources: `members.ts`, `news.ts`, `research.ts`, `software-datasets.ts`.
 - `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `images/` (`media.ts`, `optimize.ts`), `seo.ts`.
