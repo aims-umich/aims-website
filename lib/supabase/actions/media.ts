@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/admin";
+import { recordAdminDelete, recordAdminSave, rowBefore } from "@/lib/supabase/audit";
 import { revalidatePath } from "next/cache";
 
 // Gallery Actions
@@ -54,6 +55,7 @@ export async function upsertGalleryItem(item: any) {
 
   const { id, ...itemData } = item;
   const payload = id ? { id, ...itemData } : itemData;
+  const before = await rowBefore(supabase, "gallery", id);
 
   const { data, error } = await supabase
     .from("gallery_items")
@@ -63,6 +65,7 @@ export async function upsertGalleryItem(item: any) {
     console.error("Error upserting gallery item:", error);
     throw error;
   }
+  await recordAdminSave(supabase, "gallery", before, payload);
 
   revalidatePath("/");
   revalidatePath("/gallery");
@@ -75,10 +78,10 @@ export async function deleteGalleryItem(id: string) {
   const supabase = await createClient();
   await requireAdmin(supabase);
 
-  // Fetch data to get image URL before deletion
+  // The image URL is needed after the deletion, and the audit trail keeps the whole row
   const { data: item } = await supabase
     .from("gallery_items")
-    .select("src")
+    .select("*")
     .eq("id", id)
     .single();
 
@@ -88,6 +91,7 @@ export async function deleteGalleryItem(id: string) {
     console.error("Error deleting gallery item:", error);
     throw error;
   }
+  await recordAdminDelete("gallery", id, item);
 
   // Delete image from storage if it exists
   if (item?.src) {
