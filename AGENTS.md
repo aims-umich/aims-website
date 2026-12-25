@@ -18,16 +18,17 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 
 ## Layout
 
-- `app/` - App Router routes: `research/` (`computing`, `controls`, `reactors`, `software-datasets`), `members/[slug]`, `news/[slug]`, `gallery/`, `culture/`, `teaching/`, `kit/` (every part of the shared kit, not indexed), `media/` (stored images), and `auth/` (`callback`, `auth-code-error`).
+- `app/` - App Router routes: `research/` (`computing`, `controls`, `reactors`, `software-datasets`), `members/[slug]`, `members/[slug]/edit` (a member's own editor, with its `preview/`), `activity/` (the trail of changes, for admins), `news/[slug]`, `gallery/`, `culture/`, `teaching/`, `kit/` (every part of the shared kit, not indexed), `media/` (stored images), and `auth/` (`callback`, `auth-code-error`).
 - `components/` - React components:
   - `ui/` - the shared kit every page is built from, styled by `ui/ui.css` and shown in full at `/kit`.
   - `site/` - the header, footer, logo, group glyphs and back-to-top tab, which every page has.
   - `home/` - the home page and nothing else.
     What another page needs too lives in that page's folder.
-  - `research/` (`directory/`, `group/`, `software/`, `schematics/`), `members/` (`profile/` is one member's page), `news/`, `culture/`, `teaching/`, `gallery/` - one folder per page, each with its own stylesheets.
-  - `admin/` - the edit buttons, their dialog and the forms.
+  - `research/` (`directory/`, `group/`, `software/`, `schematics/`), `members/` (`profile/` is one member's page, `editor/` is where its owner changes it), `news/`, `culture/`, `teaching/`, `gallery/` - one folder per page, each with its own stylesheets.
+  - `activity/` - the trail of changes.
+  - `admin/` - the edit buttons, their dialog and the forms, and `useIdentity.ts`, which knows in the browser who is signed in.
 - `data/` - typed content sources: `members.ts`, `news.ts`, `research.ts`, `software-datasets.ts`.
-- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `images/` (`media.ts`, `optimize.ts`), `seo.ts`.
+- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `images/` (`media.ts`, `optimize.ts`, and `scale.ts` for the browser), `seo.ts`, `dev-door.ts`.
 - `proxy.ts` - Supabase session refresh on each request (Next 16's name for `middleware.ts`).
 - `app/globals.css` - Tailwind 4 theme and config; there is no `tailwind.config.ts`.
 
@@ -41,6 +42,11 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 
 - Prefer server components; keep client components small and marked with `"use client"`.
 - Supabase access goes through the helpers in `lib/supabase/` (server client for server code, browser client for client code); session handling runs in `proxy.ts`.
+- Who can change what: admins change everything, a member changes the content of their own page, and members who are in the lab today manage the gallery.
+  The rules, the audit trail and the setup steps are in `lib/supabase/README.md`; read it before touching a server action, a form or `/activity`.
+  Whatever the browser hides or shows is only a convenience, because every action checks again.
+- To see the editor or `/activity` without signing in, run `next dev` and add `?door=open` on `http://localhost` (`lib/dev-door.ts`).
+  It opens the page and nothing else: every save, upload and read of the trail still refuses.
 - Stored images are always linked as `/media/<path>`, never by their Supabase URL, because the Free plan allows only 5 GB of cached egress a month and stops the whole site when it is exceeded.
   `app/media/[...path]/route.ts` serves them from the Vercel CDN in production and from `~/.cache/aims-website/media` locally, so image loads in test runs cost no egress after the first one.
   Database reads still reach Supabase, but a page load is only tens of KB.
