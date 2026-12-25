@@ -15,6 +15,7 @@ import {
   TextField,
   UploadButton,
 } from "@/components/ui/Fields";
+import Folded from "@/components/ui/Folded";
 import PageHead from "@/components/ui/PageHead";
 import {
   BackLink,
@@ -545,6 +546,14 @@ export default function KitPage() {
             <More label="Abstract">
               Text that opens in place, without scripts, and that the browser can search.
             </More>
+            <More wide label="3 more publications">
+              With wide, for the rest of a list, which takes all of the width that is there instead
+              of the measure of a text. This is how a profile shows the publications and stories
+              after the first few.
+            </More>
+            <Folded about="of the biography" className="ui-body">
+              <p>{member.bio}</p>
+            </Folded>
             <DisclosureDemo />
             <div className="kit-bones">
               <div>

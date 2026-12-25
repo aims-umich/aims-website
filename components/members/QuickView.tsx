@@ -1,7 +1,7 @@
 import Dialog from "@/components/ui/Dialog";
 import { ButtonLink } from "@/components/ui/primitives";
 import { leadOf, type Member } from "./member";
-import { Background, ContactIcons, Portrait } from "./MemberParts";
+import { Background, ContactIcons, Credit, Portrait } from "./MemberParts";
 
 /** A member at a glance, without leaving the directory. */
 export default function QuickView({
@@ -35,6 +35,7 @@ export default function QuickView({
           <div>
             <p className="ui-row-title">{member.role}</p>
             {leadOf(member) && <p className="members-quick-lead">{leadOf(member)}</p>}
+            <Credit member={member} />
             {member.bio && <p className="members-bio">{member.bio}</p>}
             <Background member={member} level="h3" />
           </div>
