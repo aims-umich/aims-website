@@ -1,0 +1,289 @@
+/* The trail of changes: one hairline row for each, and what it changed opens under it. */
+
+.activity {
+  padding-block: clamp(28px, 3vw, 44px) clamp(64px, 8vw, 120px);
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-navy-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--time-quick) ease;
+  }
+}
+
+.activity-count {
+  margin-bottom: 12px;
+}
+
+.activity-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 16px;
+  padding-block: 4px 8px;
+  line-height: 1.45;
+}
+
+/* The exact time is over the short one, for the pointer and for the keyboard. */
+.activity-when {
+  position: relative;
+  grid-area: 1 / 2;
+  align-self: start;
+  padding-block: 11px;
+  color: var(--color-navy-soft);
+  font-size: 15px;
+  white-space: nowrap;
+
+  > span {
+    position: absolute;
+    bottom: calc(100% - 7px);
+    right: -8px;
+    z-index: 1;
+    padding: 5px 9px;
+    border: 1px solid var(--color-navy-line-strong);
+    background: var(--color-navy-abyss);
+    color: var(--color-white);
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--time-quick) ease;
+  }
+
+  &:focus > span {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.activity-who {
+  grid-area: 1 / 1;
+  /* As tall as a finger, with the time beside it. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 10px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+
+  > a {
+    padding-block: 10px;
+  }
+
+  > :first-child {
+    font-weight: 560;
+  }
+
+  > :last-child {
+    color: var(--color-navy-soft);
+    font-size: 14px;
+  }
+}
+
+.activity-what {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+.activity-failed {
+  color: var(--color-alert);
+  font-size: 15px;
+}
+
+.activity-do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  grid-column: 1 / -1;
+  gap: 4px 8px;
+  margin-left: -10px;
+  white-space: nowrap;
+
+  &[data-restorable] {
+    margin-left: 0;
+  }
+}
+
+/* =============================================================== The change */
+
+.activity-change {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+
+  table {
+    width: 100%;
+    background: var(--color-navy-deep);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  tbody tr {
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--color-navy-line);
+  }
+
+  th {
+    color: var(--color-navy-soft);
+    font-weight: 560;
+  }
+
+  td {
+    overflow-wrap: anywhere;
+
+    &[data-side]::before {
+      content: attr(data-side);
+      display: block;
+      color: var(--color-navy-soft);
+      font-size: 14px;
+    }
+  }
+
+  td + td {
+    margin-top: 6px;
+  }
+
+  td > p {
+    max-width: 40em;
+    white-space: pre-line;
+  }
+}
+
+.activity-nothing {
+  color: var(--color-navy-soft);
+}
+
+.activity-picture {
+  position: relative;
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--color-navy-line);
+  background: var(--color-navy-abyss);
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.activity-restore {
+  display: grid;
+  gap: 14px;
+}
+
+.activity-problem {
+  display: flex;
+  gap: 8px;
+  color: var(--color-alert);
+  font-size: 15px;
+
+  svg {
+    flex: none;
+    margin-top: 4px;
+  }
+}
+
+@media (min-width: 900px) {
+  .activity-entry {
+    grid-template-columns: 7.5em minmax(0, 3fr) minmax(0, 5fr) 256px;
+    align-items: center;
+    column-gap: 24px;
+    min-height: 68px;
+    padding-block: 11px;
+  }
+
+  .activity-when {
+    grid-area: auto;
+    place-self: center start;
+    padding-block: 0;
+
+    > span {
+      right: auto;
+      bottom: calc(100% + 4px);
+      left: -8px;
+    }
+  }
+
+  .activity-who {
+    display: block;
+    grid-area: auto;
+    min-height: 0;
+
+    > a {
+      padding-block: 0;
+    }
+
+    > :last-child {
+      display: block;
+    }
+  }
+
+  .activity-what,
+  .activity-do {
+    grid-column: auto;
+    margin-left: 0;
+  }
+
+  .activity-do {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    margin-right: -10px;
+  }
+
+  .activity-change {
+    margin-bottom: 8px;
+
+    thead {
+      position: static;
+      clip-path: none;
+    }
+
+    table {
+      table-layout: fixed;
+    }
+
+    tbody tr {
+      display: table-row;
+    }
+
+    :is(thead, tbody) tr {
+      border-bottom: 1px solid var(--color-navy-line);
+    }
+
+    :is(th, td) {
+      padding: 11px 12px;
+      vertical-align: top;
+    }
+
+    :is(th, td):first-child {
+      width: 11em;
+      padding-left: 16px;
+    }
+
+    td[data-side]::before {
+      content: none;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .activity a:hover {
+    text-decoration-color: var(--color-maize);
+  }
+
+  .activity-when:hover > span {
+    opacity: 1;
+    visibility: visible;
+  }
+}
