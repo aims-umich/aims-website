@@ -114,7 +114,8 @@ CREATE POLICY "Public Read Access" ON research FOR SELECT USING (true);
 CREATE POLICY "Public Read Access" ON map_locations FOR SELECT USING (true);
 CREATE POLICY "Public Read Access" ON map_connections FOR SELECT USING (true);
 CREATE POLICY "Public Read Access" ON gallery_items FOR SELECT USING (true);
-CREATE POLICY "Allow read for authenticated" ON admins FOR SELECT TO authenticated USING (true);
+-- A signed-in user reads their own row of the list and no other.
+CREATE POLICY "Read own admin row" ON admins FOR SELECT TO authenticated USING (email = (auth.jwt() ->> 'email'));
 
 -- Admin Write Access
 CREATE POLICY "Admin Write Access" ON news FOR ALL USING (auth.jwt() ->> 'email' IN (SELECT email FROM admins));
