@@ -120,6 +120,9 @@ export const publicIdentity = (identity: Identity): PublicIdentity => ({
   canManageGallery: canManageGallery(identity),
 });
 
+/** An admin of whom nothing else is known. See `getIdentity`. */
+export const ADMIN_ALONE: PublicIdentity = { admin: true, member: null, canManageGallery: true };
+
 /* --------------------------------------------------------------- Limits */
 
 /**

@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { isAdmin } from '@/lib/supabase/admin'
 import { whoAmI } from '@/lib/supabase/identity'
 import { RETURN_COOKIE } from '@/lib/supabase/return-cookie'
-import { publicIdentity, returnPath, type PublicIdentity } from '@/lib/supabase/rules'
+import { ADMIN_ALONE, publicIdentity, returnPath, type PublicIdentity } from '@/lib/supabase/rules'
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 
@@ -57,13 +57,15 @@ export async function logout() {
   redirect('/')
 }
 
-export async function getAdminStatus() {
-  const supabase = await createClient()
-  return isAdmin(supabase)
-}
-
-/** Who is signed in, as far as the browser may know. Null when nobody is. */
+/**
+ * Who is signed in, as far as the browser may know. Null when nobody is.
+ *
+ * The admin forms ask `isAdmin` and nothing more, so their buttons must not ask for more
+ * either: an admin whom `whoAmI` does not accept is still shown as an admin, with no page
+ * of their own. This grants nothing, because the admin actions accept that session already.
+ */
 export async function getIdentity(): Promise<PublicIdentity | null> {
   const identity = await whoAmI()
-  return identity && publicIdentity(identity)
+  if (identity) return publicIdentity(identity)
+  return (await isAdmin(await createClient())) ? ADMIN_ALONE : null
 }

@@ -14,6 +14,10 @@ Anyone with a Google account can get a session, so every action asks `whoAmI()` 
 Name, role, status, email, joined date, department and page address belong to the admins.
 Strict means that a change without an entry in the trail is not made.
 
+The admin forms ask only `isAdmin` (`admin.ts`): the address of the account is in `admins`.
+`whoAmI()` asks for more, because a member's rights hang on the address alone: Google itself has to vouch for it.
+`getIdentity()`, which tells the browser what to show, therefore falls back to `isAdmin`, so an admin never loses the admin buttons to the stricter check.
+
 ## Files
 
 - `rules.ts`: the whole policy, pure and tested (`npm test`). The browser may import it.
