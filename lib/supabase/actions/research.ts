@@ -2,70 +2,19 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/admin'
-import { revalidatePath } from 'next/cache'
+import { readContent, refreshContent } from '@/lib/supabase/content'
+import { inGroup } from '@/lib/supabase/rows'
 
 export async function getResearch() {
-  const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('research')
-    .select('*')
-    .order('timestamp', { ascending: false })
-
-  if (error) {
-    console.error('Error fetching research:', error)
-    return []
-  }
-
-  return data
+  return readContent('research')
 }
 
 export async function getResearchByGroup(groupName: string) {
-  const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('research')
-    .select('*')
-    .eq('group_name', groupName)
-    .order('timestamp', { ascending: false })
-
-  if (error) {
-    console.error('Error fetching research by group:', error)
-    return []
-  }
-
-  return data
+  return inGroup(await readContent('research'), groupName)
 }
 
 export async function getRecentResearch(limit: number = 5) {
-  const supabase = await createClient()
-  
-  // First try to get items marked as recent
-  const { data, error } = await supabase
-    .from('research')
-    .select('*')
-    .order('timestamp', { ascending: false })
-    .limit(limit)
-
-  if (error) {
-    console.error('Error fetching recent research:', error)
-    return []
-  }
-
-  // If no items are marked as recent, fall back to most recent by timestamp
-  if (!data || data.length === 0) {
-    const { data: fallbackData, error: fallbackError } = await supabase
-      .from('research')
-      .select('*')
-      .order('timestamp', { ascending: false })
-      .limit(limit)
-    
-    if (fallbackError) {
-      console.error('Error fetching fallback research:', fallbackError)
-      return []
-    }
-    return fallbackData || []
-  }
-
-  return data
+  return (await readContent('research')).slice(0, limit)
 }
 
 export async function upsertResearchItem(item: any) {
@@ -85,11 +34,7 @@ export async function upsertResearchItem(item: any) {
     throw error
   }
 
-  revalidatePath('/')
-  revalidatePath('/research')
-  revalidatePath('/research/reactors')
-  revalidatePath('/research/controls')
-  revalidatePath('/research/computing')
+  refreshContent('research')
   return data
 }
 
@@ -115,12 +60,10 @@ export async function deleteResearchItem(id: string) {
     console.error('Error deleting research item:', error)
     throw error
   }
+  refreshContent('research')
 
   // Delete image from storage if it exists
   if (item?.image_url) {
     await deleteImage(item.image_url)
   }
-
-  revalidatePath('/')
-  revalidatePath('/research')
 }

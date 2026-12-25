@@ -1,9 +1,7 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "@supabase/supabase-js";
 import { siteConfig } from "@/lib/seo";
-
-// Regenerate at most once per day; the lab's content changes infrequently.
-export const revalidate = 86400;
+import { getMembers } from "@/lib/supabase/actions/members";
+import { getNews } from "@/lib/supabase/actions/news";
 
 const BASE = siteConfig.url;
 
@@ -26,41 +24,31 @@ const staticRoutes: Array<{
   { path: "/gallery", priority: 0.4, changeFrequency: "monthly" },
 ];
 
-/** Pull member and news slugs from Supabase for the detail-page URLs. */
+/**
+ * The members and the news, for the URLs of their pages. A read that fails throws, so that
+ * the last whole sitemap stays instead of one without them.
+ */
 async function getDynamicEntries(): Promise<MetadataRoute.Sitemap> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
+  const [members, news] = await Promise.all([getMembers(), getNews()]);
 
-  try {
-    const supabase = createClient(url, key);
-    const [members, news] = await Promise.all([
-      supabase.from("members").select("slug"),
-      supabase.from("news").select("slug, date"),
-    ]);
+  const memberEntries: MetadataRoute.Sitemap = members
+    .filter((m) => Boolean(m?.slug))
+    .map((m) => ({
+      url: `${BASE}/members/${m.slug}`,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    }));
 
-    const memberEntries: MetadataRoute.Sitemap = (members.data ?? [])
-      .filter((m): m is { slug: string } => Boolean(m?.slug))
-      .map((m) => ({
-        url: `${BASE}/members/${m.slug}`,
-        changeFrequency: "yearly",
-        priority: 0.5,
-      }));
+  const newsEntries: MetadataRoute.Sitemap = news
+    .filter((n) => Boolean(n?.slug))
+    .map((n) => ({
+      url: `${BASE}/news/${n.slug}`,
+      lastModified: n.date ? new Date(n.date) : undefined,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    }));
 
-    const newsEntries: MetadataRoute.Sitemap = (news.data ?? [])
-      .filter((n): n is { slug: string; date: string | null } => Boolean(n?.slug))
-      .map((n) => ({
-        url: `${BASE}/news/${n.slug}`,
-        lastModified: n.date ? new Date(n.date) : undefined,
-        changeFrequency: "yearly",
-        priority: 0.5,
-      }));
-
-    return [...memberEntries, ...newsEntries];
-  } catch {
-    // A sitemap without detail pages is still far better than none.
-    return [];
-  }
+  return [...memberEntries, ...newsEntries];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

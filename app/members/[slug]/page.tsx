@@ -7,9 +7,15 @@ import ProfileBar from "@/components/members/profile/ProfileBar";
 import SignInLine from "@/components/members/profile/SignInLine";
 import { Page } from "@/components/ui/primitives";
 import { pageMetadata, toDescription } from "@/lib/seo";
+import { getMembers } from "@/lib/supabase/actions/members";
 
 interface MemberPageProps {
   params: Promise<{ slug: string }>;
+}
+
+/** Every page there is when the site is built. One added later is made on its first visit. */
+export async function generateStaticParams() {
+  return (await getMembers()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({

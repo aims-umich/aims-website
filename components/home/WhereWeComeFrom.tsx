@@ -17,9 +17,9 @@ const WhereGlobe = dynamic(() => import("./WhereGlobe"), { ssr: false });
 /** Longer groups start at this many places, so every part of the world shows at once. */
 const PREVIEW = 6;
 
-export default function WhereWeComeFrom() {
-  // null until the first answer arrives.
-  const [connections, setConnections] = useState<Connection[] | null>(null);
+/** The connections, read on the server, then read again here after an admin's change. */
+export default function WhereWeComeFrom({ initial }: { initial: Connection[] }) {
+  const [connections, setConnections] = useState(initial);
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [full, setFull] = useState(false);
@@ -32,22 +32,6 @@ export default function WhereWeComeFrom() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [formData, setFormData] = useState<any>(null);
-
-  const fetchConnections = useCallback(async () => {
-    const data = await getMapConnections();
-    setConnections(data as unknown as Connection[]);
-  }, []);
-
-  useEffect(() => {
-    let live = true;
-    getMapConnections().then(
-      (data) => live && setConnections(data as unknown as Connection[]),
-      () => live && setConnections([]),
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
 
   // The globe is a heavy download, so it starts when the section is a screen away.
   useEffect(() => {
@@ -76,7 +60,7 @@ export default function WhereWeComeFrom() {
     setIsSaving(true);
     try {
       await addMapConnection(formData.start, formData.end);
-      await fetchConnections();
+      setConnections(await getMapConnections());
       setIsModalOpen(false);
     } catch {
       alert("Error saving map connection");
@@ -85,7 +69,7 @@ export default function WhereWeComeFrom() {
     }
   };
 
-  const atlas = useMemo(() => buildAtlas(connections ?? []), [connections]);
+  const atlas = useMemo(() => buildAtlas(connections), [connections]);
   const chosen = atlas.places.find((place) => place.label === selected);
   const count = atlas.places.length;
   const folds = atlas.groups.some((group) => group.places.length > PREVIEW);
@@ -167,14 +151,10 @@ export default function WhereWeComeFrom() {
           {count > 0 && readout}
         </div>
 
-        <div className="where-list" aria-busy={connections === null}>
+        <div className="where-list">
           <h3 className="ui-subheading">All Member Locations</h3>
 
-          {connections === null ? (
-            <div className="where-loading" role="status">
-              <span className="sr-only">Loading locations</span>
-            </div>
-          ) : count === 0 ? (
+          {count === 0 ? (
             <p className="ui-body where-empty">No locations to show right now.</p>
           ) : (
             <>

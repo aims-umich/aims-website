@@ -111,23 +111,6 @@
   margin-top: 36px;
 }
 
-/* On phones the words set the height, so hold room for a typical story. */
-@media (max-width: 899.98px) {
-  .news-lead[data-loading] .news-lead-text {
-    min-height: 266px;
-  }
-
-  .news-row[data-loading] .news-row-text {
-    min-height: 198px;
-  }
-}
-
-@media (min-width: 900px) and (max-width: 1199.98px) {
-  .news-row[data-loading] .news-row-text {
-    min-height: 106px;
-  }
-}
-
 @media (min-width: 900px) {
   .news-empty {
     margin-left: calc((100% - 32px) / 4 + 32px);

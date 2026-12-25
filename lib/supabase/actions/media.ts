@@ -3,49 +3,17 @@
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { recordAdminDelete, recordAdminSave, rowBefore } from "@/lib/supabase/audit";
-import { revalidatePath } from "next/cache";
+import { readContent, refreshContent } from "@/lib/supabase/content";
+import { flagged, homepagePhotos } from "@/lib/supabase/rows";
 
 // Gallery Actions
 export async function getGalleryItems(homepageOnly: boolean = false) {
-  const supabase = await createClient();
-  let query = supabase.from("gallery_items").select("*");
-
-  if (homepageOnly) {
-    query = query.eq("is_homepage", true);
-  }
-
-  const { data, error } = await query;
-  if (error) {
-    console.error("Error fetching gallery items:", error);
-    return [];
-  }
-  return data;
+  const photos = await readContent("gallery_items");
+  return homepageOnly ? flagged(photos) : photos;
 }
 
-// How many photos the home page shows when none are flagged for it.
-const HOMEPAGE_GALLERY_FALLBACK_COUNT = 8;
-
-/**
- * Photos for the home page gallery: the ones an admin flagged "show on
- * homepage". If none are flagged, the newest photos from the full gallery are
- * shown instead, so the section is never empty.
- */
 export async function getHomepageGalleryItems() {
-  const flagged = await getGalleryItems(true);
-  if (flagged.length > 0) return flagged;
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gallery_items")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(HOMEPAGE_GALLERY_FALLBACK_COUNT);
-
-  if (error) {
-    console.error("Error fetching fallback gallery items:", error);
-    return [];
-  }
-  return data;
+  return homepagePhotos(await readContent("gallery_items"));
 }
 
 export async function upsertGalleryItem(item: any) {
@@ -65,10 +33,9 @@ export async function upsertGalleryItem(item: any) {
     console.error("Error upserting gallery item:", error);
     throw error;
   }
+  refreshContent("gallery_items");
   await recordAdminSave(supabase, "gallery", before, payload);
 
-  revalidatePath("/");
-  revalidatePath("/gallery");
   return data;
 }
 
@@ -91,31 +58,18 @@ export async function deleteGalleryItem(id: string) {
     console.error("Error deleting gallery item:", error);
     throw error;
   }
+  refreshContent("gallery_items");
   await recordAdminDelete("gallery", id, item);
 
   // Delete image from storage if it exists
   if (item?.src) {
     await deleteImage(item.src);
   }
-
-  revalidatePath("/");
-  revalidatePath("/gallery");
 }
 
 // Map Actions
 export async function getMapConnections() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.from("map_connections").select(`
-      id,
-      start:start_location_id(lat, lng, country),
-      end:end_location_id(lat, lng, country)
-    `);
-
-  if (error) {
-    console.error("Error fetching map connections:", error);
-    return [];
-  }
-  return data;
+  return readContent("map_connections");
 }
 
 export async function addMapConnection(start: any, end: any) {
@@ -148,6 +102,6 @@ export async function addMapConnection(start: any, end: any) {
     throw error;
   }
 
-  revalidatePath("/");
+  refreshContent("map_connections");
   return data;
 }

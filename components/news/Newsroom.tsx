@@ -215,7 +215,6 @@ function View({
             </Records>
           )}
 
-          {/* The read action also answers with an empty list when the database cannot be reached. */}
           {stories?.length === 0 && (
             <EmptyState
               title="No news to show right now."

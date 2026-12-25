@@ -22,6 +22,9 @@ export type Category = "all" | "reactors" | "controls" | "computing" | "general"
 export const newestFirst = (stories: readonly Story[]) =>
   [...stories].sort((a, b) => b.timestamp - a.timestamp);
 
+/** What the home page shows of them. */
+export const latest = (stories: readonly Story[]) => newestFirst(stories).slice(0, 5);
+
 /**
  * The year in the date as written, which is the one a reader sees: a story that is
  * entered late has the timestamp of the day it was entered.

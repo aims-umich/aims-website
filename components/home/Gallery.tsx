@@ -47,9 +47,9 @@ function measure(src: string) {
   });
 }
 
-export default function Gallery() {
-  // null until the first answer arrives.
-  const [items, setItems] = useState<Item[] | null>(null);
+/** The photos, read on the server, then read again here after an admin's change. */
+export default function Gallery({ initial }: { initial: Item[] }) {
+  const [items, setItems] = useState(initial);
   const [sizes, setSizes] = useState<Record<string, Size>>({});
   const [near, setNear] = useState(false);
   const [width, setWidth] = useState(0);
@@ -64,17 +64,6 @@ export default function Gallery() {
   const fetchImages = async () => {
     setItems(await getHomepageGalleryItems());
   };
-
-  useEffect(() => {
-    let live = true;
-    getHomepageGalleryItems().then(
-      (data) => live && setItems(data),
-      () => live && setItems([]),
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
 
   useEffect(() => {
     if (!wall.current) return;
@@ -97,7 +86,7 @@ export default function Gallery() {
   }, []);
 
   useEffect(() => {
-    if (!near || !items) return;
+    if (!near) return;
     let live = true;
     const wanted = [...new Set(items.map((item) => item.src))];
     Promise.all(wanted.map(async (src) => [src, await measure(src)] as const)).then(
@@ -108,9 +97,9 @@ export default function Gallery() {
     };
   }, [near, items]);
 
-  /** null while loading; every photo appears at once, already in its place. */
+  /** null until they are measured; every photo appears at once, already in its place. */
   const photos = useMemo<WallPhoto[] | null>(() => {
-    if (!items || items.some((item) => !sizes[item.src])) return null;
+    if (items.some((item) => !sizes[item.src])) return null;
     return items.map((item) => {
       const caption = item.title?.trim() ?? "";
       return {
@@ -169,8 +158,7 @@ export default function Gallery() {
     }
   };
 
-  const shapes: Size[] =
-    photos ?? items?.map((_, i) => TYPICAL[i % TYPICAL.length]) ?? TYPICAL;
+  const shapes: Size[] = photos ?? items.map((_, i) => TYPICAL[i % TYPICAL.length]);
   const ratios = shapes.map((shape) => shape.width / shape.height);
   // Before the wall is measured, split as if it were a desktop and let CSS size it.
   const rules = rulesFor(width || 1340);
@@ -233,7 +221,7 @@ export default function Gallery() {
               >
                 {ratios.slice(start, start + size).map((ratio, i) => (
                   <figure
-                    key={items?.[start + i]?.id ?? i}
+                    key={items[start + i].id}
                     style={width ? { width: ratio * height } : { flex: `${ratio} 1 0` }}
                   >
                     {photos ? (
@@ -242,7 +230,7 @@ export default function Gallery() {
                       <>
                         <div className="gallery-blank" style={{ aspectRatio: ratio }} />
                         {/* The words are known first; they hold their own space. */}
-                        {items?.[start + i]?.title && (
+                        {items[start + i].title && (
                           <figcaption>{items[start + i].title}</figcaption>
                         )}
                       </>

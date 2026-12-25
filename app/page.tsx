@@ -14,10 +14,14 @@ import ResearchFocus from "@/components/home/ResearchFocus";
 import Sponsors from "@/components/home/Sponsors";
 import Teaching from "@/components/home/Teaching";
 import WhereWeComeFrom from "@/components/home/WhereWeComeFrom";
+import { latest } from "@/components/news/stories";
 import { Page } from "@/components/ui/primitives";
 import "@/components/home/home.css";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/seo";
+import { getHomepageRecentResearch } from "@/lib/supabase/actions/homepage";
+import { getHomepageGalleryItems, getMapConnections } from "@/lib/supabase/actions/media";
+import { getNews } from "@/lib/supabase/actions/news";
 
 export const metadata: Metadata = {
   // Absolute so the root layout's "%s | AIMS Lab" template is not appended.
@@ -29,7 +33,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function Home() {
+export default async function Home() {
+  const [news, paper, connections, photos] = await Promise.all([
+    getNews(),
+    getHomepageRecentResearch(),
+    getMapConnections(),
+    getHomepageGalleryItems(),
+  ]);
   return (
     <Page>
       {/* Server-rendered summary so crawlers see what the lab is. */}
@@ -45,16 +55,16 @@ export default function Home() {
       <About />
       <Affiliations />
       <CoreValues />
-      <News />
-      <RecentResearch />
+      <News initial={latest(news)} />
+      <RecentResearch initial={paper} />
       <ResearchFocus />
       <MeetProfessor />
       <People />
       <MeetTeam />
-      <WhereWeComeFrom />
+      <WhereWeComeFrom initial={connections} />
       <Teaching />
       <Sponsors />
-      <Gallery />
+      <Gallery initial={photos} />
       <JoinUs />
     </Page>
   );

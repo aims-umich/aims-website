@@ -1,9 +1,9 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { mediaPathFromUrl } from "@/lib/images/media";
 import { requireAdmin } from "../admin";
 import { recordAdminChange } from "../audit";
+import { refreshContent } from "../content";
 import { isStored } from "../picture";
 import { type Refusal, refuse, type Result } from "../rules";
 import { createClient } from "../server";
@@ -198,6 +198,7 @@ export async function restoreGalleryPhoto(entryId: number): Promise<Result> {
     console.error("Error restoring a photo:", insertError);
     return refuse("failed", "The photo was not restored. Please try again.");
   }
+  refreshContent("gallery_items");
   await recordAdminChange({
     action: "restore",
     entity: "gallery",
@@ -206,8 +207,5 @@ export async function restoreGalleryPhoto(entryId: number): Promise<Result> {
     before: null,
     after: photo,
   });
-
-  revalidatePath("/");
-  revalidatePath("/gallery");
   return { ok: true };
 }

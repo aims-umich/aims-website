@@ -1,50 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { type ReactNode, useEffect, useState } from "react";
+import { useState } from "react";
 import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import NewsForm from "@/components/admin/forms/NewsForm";
 import { deleteNewsItem, getNews, upsertNewsItem } from "@/lib/supabase/actions/news";
-import Bone from "@/components/ui/Bone";
+import { latest, type Story } from "@/components/news/stories";
 import { ButtonLink, Frame, Section, TextLink } from "@/components/ui/primitives";
 import "./news.css";
 
-type NewsItem = {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string | null;
-  category: string | null;
-  /** Written out by the editor, and shown as written. */
-  date: string;
-  timestamp: number;
-  image_url: string | null;
-};
-
 /** What the form edits: a stored item, or the start of a new one. */
-type Draft = Partial<NewsItem> & { author?: string; featured?: boolean };
+type Draft = Partial<Story>;
 
-const SHOWN = 5;
-
-async function loadNews(): Promise<NewsItem[]> {
-  const items: NewsItem[] = await getNews();
-  return [...items].sort((a, b) => b.timestamp - a.timestamp).slice(0, SHOWN);
-}
-
-export default function News() {
-  const [items, setItems] = useState<NewsItem[] | null>(null);
+/** The latest stories, read on the server, then read again here after an admin's change. */
+export default function News({ initial }: { initial: Story[] }) {
+  const [items, setItems] = useState(initial);
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [editing, setEditing] = useState<NewsItem | null>(null);
+  const [editing, setEditing] = useState<Story | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  useEffect(() => {
-    loadNews().then(setItems, () => setItems([]));
-  }, []);
-
-  const handleEdit = (item: NewsItem) => {
+  const handleEdit = (item: Story) => {
     setEditing(item);
     setDraft(item);
     setIsModalOpen(true);
@@ -70,7 +48,7 @@ export default function News() {
     setIsSaving(true);
     try {
       await upsertNewsItem(draft);
-      setItems(await loadNews());
+      setItems(latest(await getNews()));
       setIsModalOpen(false);
     } catch {
       alert("Error saving news");
@@ -84,7 +62,7 @@ export default function News() {
     setIsDeleting(true);
     try {
       await deleteNewsItem(editing.id);
-      setItems(await loadNews());
+      setItems(latest(await getNews()));
       setIsModalOpen(false);
     } catch {
       alert("Error deleting news item");
@@ -93,10 +71,10 @@ export default function News() {
     }
   };
 
-  const [lead, ...rest] = items ?? [];
+  const [lead, ...rest] = items;
 
   return (
-    <Section labelledBy="news-title" ground="deep" className="news" aria-busy={items === null}>
+    <Section labelledBy="news-title" ground="deep" className="news">
       <div className="ui-wrap">
         <div>
           <AdminWrapper onEdit={handleAdd} label="Add" variant="add" position="header">
@@ -106,8 +84,7 @@ export default function News() {
           </AdminWrapper>
         </div>
 
-        {items === null && <Loading />}
-        {items?.length === 0 && <p className="ui-lead news-empty">No news to show right now.</p>}
+        {items.length === 0 && <p className="ui-lead news-empty">No news to show right now.</p>}
 
         {lead && (
           <article className="ui-reveal news-lead">
@@ -161,7 +138,7 @@ export default function News() {
   );
 }
 
-function Photo({ item, sizes }: { item: NewsItem; sizes: string }) {
+function Photo({ item, sizes }: { item: Story; sizes: string }) {
   return (
     <Frame className="news-photo">
       {/* The title beside it already names the story. */}
@@ -170,7 +147,7 @@ function Photo({ item, sizes }: { item: NewsItem; sizes: string }) {
   );
 }
 
-function Meta({ item }: { item: NewsItem }) {
+function Meta({ item }: { item: Story }) {
   return (
     <p className="news-meta">
       <span>{item.date}</span>
@@ -179,54 +156,10 @@ function Meta({ item }: { item: NewsItem }) {
   );
 }
 
-function ReadMore({ item }: { item: NewsItem }) {
+function ReadMore({ item }: { item: Story }) {
   return (
     <TextLink href={`/news/${item.slug}`} about={`about ${item.title}`}>
       Read more
     </TextLink>
-  );
-}
-
-/** The same boxes as the loaded section, so nothing moves when the news arrives. */
-function Loading() {
-  return (
-    <>
-      <p role="status" className="sr-only">
-        Loading news
-      </p>
-      <div className="news-lead" data-loading>
-        <div className="ui-frame news-photo">
-          <Bone />
-        </div>
-        <div className="news-lead-text">
-          <p className="news-meta">
-            <Bone lines={1} />
-          </p>
-          <p className="ui-subheading">
-            <Bone lines={2} />
-          </p>
-          <p className="ui-body">
-            <Bone lines={4} />
-          </p>
-        </div>
-      </div>
-      <ul className="ui-rows news-rows" aria-hidden>
-        {Array.from({ length: SHOWN - 1 }, (_, i) => (
-          <li key={i}>
-            <div className="news-row" data-loading>
-              <p className="news-meta">
-                <Bone lines={1} />
-              </p>
-              <div className="news-row-text">
-                <Bone lines={2} />
-              </div>
-              <div className="ui-frame news-photo">
-                <Bone />
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }

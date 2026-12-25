@@ -3,37 +3,15 @@
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/admin'
 import { recordAdminDelete, recordAdminSave, rowBefore } from '@/lib/supabase/audit'
-import { revalidatePath } from 'next/cache'
+import { readContent, refreshContent } from '@/lib/supabase/content'
+import { bySlug } from '@/lib/supabase/rows'
 
 export async function getMembers() {
-  const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('members')
-    .select('*')
-    .order('name', { ascending: true })
-
-  if (error) {
-    console.error('Error fetching members:', error)
-    return []
-  }
-
-  return data
+  return readContent('members')
 }
 
 export async function getMemberBySlug(slug: string) {
-  const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('members')
-    .select('*')
-    .eq('slug', slug)
-    .single()
-
-  if (error) {
-    console.error('Error fetching member:', error)
-    return null
-  }
-
-  return data
+  return bySlug(await readContent('members'), slug)
 }
 
 export async function upsertMember(member: any) {
@@ -53,11 +31,9 @@ export async function upsertMember(member: any) {
     console.error('Error upserting member:', error)
     throw error
   }
+  refreshContent('members')
   await recordAdminSave(supabase, 'member', before, payload)
 
-  revalidatePath('/')
-  revalidatePath('/members')
-  revalidatePath(`/members/${member.slug}`)
   return data
 }
 
@@ -83,6 +59,7 @@ export async function deleteMember(id: string) {
     console.error('Error deleting member:', error)
     throw error
   }
+  refreshContent('members')
   await recordAdminDelete('member', id, member)
 
   // Delete images from storage if they exist
@@ -90,7 +67,4 @@ export async function deleteMember(id: string) {
     if (member.image_url) await deleteImage(member.image_url)
     if (member.hero_image_url) await deleteImage(member.hero_image_url)
   }
-
-  revalidatePath('/')
-  revalidatePath('/members')
 }
