@@ -32,3 +32,4 @@ The admin forms ask only `isAdmin` (`admin.ts`): the address of the account is i
 3. Set `SUPABASE_SERVICE_ROLE_KEY` in the host's environment, never with a `NEXT_PUBLIC_` name. Without it, members cannot save and nothing is recorded.
 4. In Supabase, Authentication, URL Configuration: the allowed redirect URLs include the site's `/auth/callback`.
 5. In Supabase, Authentication, Providers: Google is the only one that is on. The admin check trusts the address of the account.
+6. Run `supabase/migrations/admins_read_own_row.sql`. Without it, anyone who signs in can read the list of admins.
