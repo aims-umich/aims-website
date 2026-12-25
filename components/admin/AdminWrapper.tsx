@@ -1,8 +1,9 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React from "react"
 import { Pencil, Plus } from "lucide-react"
-import { getAdminStatus } from "@/lib/supabase/actions"
+import type { PublicIdentity } from "@/lib/supabase/rules"
+import { useIdentity } from "./useIdentity"
 
 interface AdminWrapperProps {
   /** What the button belongs to. Leave it out to place the button alone, as in a Record. */
@@ -17,16 +18,13 @@ interface AdminWrapperProps {
    * among other buttons.
    */
   position?: "top-right" | "header" | "row" | "inline"
+  /** Who gets the button. Admins alone, unless this says otherwise. */
+  allow?: (identity: PublicIdentity) => boolean
 }
 
-/** Asked once for all the wrappers that appear together, then again for later ones. */
-let asking: Promise<boolean> | null = null
-const askOnce = () =>
-  (asking ??= getAdminStatus().finally(() => {
-    asking = null
-  }))
+const adminsOnly = ({ admin }: PublicIdentity) => admin
 
-/** Adds an Edit or Add button for signed-in admins. Everyone else gets the children alone. */
+/** Adds an Edit or Add button for those who may use it. Everyone else gets the children alone. */
 export default function AdminWrapper({
   children,
   onEdit,
@@ -34,21 +32,11 @@ export default function AdminWrapper({
   className = "",
   variant = "edit",
   position = "top-right",
+  allow = adminsOnly,
 }: AdminWrapperProps) {
-  const [isAdmin, setIsAdmin] = useState(false)
+  const identity = useIdentity()
 
-  useEffect(() => {
-    let live = true
-    askOnce().then(
-      (admin) => live && setIsAdmin(admin),
-      () => {},
-    )
-    return () => {
-      live = false
-    }
-  }, [])
-
-  if (!isAdmin) {
+  if (!identity || !allow(identity)) {
     return <>{children}</>
   }
 

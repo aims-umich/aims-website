@@ -62,3 +62,6 @@ export const contact = {
 /** A link is current on its own page and on the pages below it. */
 export const isCurrent = (href: string, pathname: string) =>
   pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+
+/** The editor of a member's page and the preview inside it: a window of their own. */
+export const isTool = (pathname: string) => /^\/members\/[^/]+\/edit(\/|$)/.test(pathname);

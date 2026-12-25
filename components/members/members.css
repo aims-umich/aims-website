@@ -152,10 +152,3 @@
     align-items: start;
   }
 }
-
-/* =========================================================== Admin sign-in */
-
-/* Keeps its place until it is known whether the visitor is signed in. */
-.members-access {
-  min-height: 44px;
-}

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import GalleryForm from "@/components/admin/forms/GalleryForm";
-import { getAdminStatus } from "@/lib/supabase/actions";
 import {
   deleteGalleryItem,
   getHomepageGalleryItems,
@@ -57,7 +56,6 @@ export default function Gallery() {
   const [viewing, setViewing] = useState<number | null>(null);
   const wall = useRef<HTMLDivElement>(null);
 
-  const [isAdmin, setIsAdmin] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -72,11 +70,6 @@ export default function Gallery() {
     getHomepageGalleryItems().then(
       (data) => live && setItems(data),
       () => live && setItems([]),
-    );
-    // Asked once here, so visitors do not send one request per photo.
-    getAdminStatus().then(
-      (admin) => live && setIsAdmin(admin),
-      () => {},
     );
     return () => {
       live = false;
@@ -189,16 +182,11 @@ export default function Gallery() {
   });
 
   const renderPhoto = (photo: WallPhoto, index: number) => {
-    const picture = <PhotoButton photo={photo} onOpen={() => setViewing(index)} />;
     return (
       <>
-        {isAdmin ? (
-          <AdminWrapper onEdit={() => handleEdit(photo.item)} label="Edit">
-            {picture}
-          </AdminWrapper>
-        ) : (
-          picture
-        )}
+        <AdminWrapper onEdit={() => handleEdit(photo.item)} label="Edit">
+          <PhotoButton photo={photo} onOpen={() => setViewing(index)} />
+        </AdminWrapper>
         {(photo.caption || photo.url) && (
           <figcaption>
             {photo.caption}

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, ShieldCheck, X } from "lucide-react";
-import { getAdminStatus } from "@/lib/supabase/actions";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { AccountMenu, MobileAccount } from "./Account";
 import { GroupGlyph } from "./Glyphs";
 import LabApps from "./LabApps";
 import Logo from "./Logo";
@@ -35,7 +35,6 @@ function ResearchList({ pathname, onNavigate }: { pathname: string; onNavigate: 
 
 export default function Header() {
   const pathname = usePathname();
-  const [isAdmin, setIsAdmin] = useState(false);
   const [researchOpen, setResearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileResearchOpen, setMobileResearchOpen] = useState(false);
@@ -55,14 +54,6 @@ export default function Header() {
     setShownPath(pathname);
     closeAll();
   }
-
-  useEffect(() => {
-    let live = true;
-    getAdminStatus().then((status) => live && setIsAdmin(status));
-    return () => {
-      live = false;
-    };
-  }, [pathname]);
 
   useEffect(() => {
     if (!researchOpen && !mobileOpen) return;
@@ -106,12 +97,7 @@ export default function Header() {
           <Link href="/" className="site-home" aria-label="AIMS Lab home" onClick={closeAll}>
             <Logo cut="wordmark" alt="" />
           </Link>
-          {isAdmin && (
-            <span className="site-admin">
-              <ShieldCheck size={15} strokeWidth={2} aria-hidden />
-              Admin
-            </span>
-          )}
+          <AccountMenu key={pathname} />
         </div>
 
         <nav className="site-nav" aria-label="Main">
@@ -223,6 +209,7 @@ export default function Header() {
             )}
           </ul>
         </nav>
+        <MobileAccount onNavigate={closeAll} />
         <div className="site-mobile-foot">
           <LabApps />
           <Logo cut="lockup" alt="" className="site-mobile-logo" />

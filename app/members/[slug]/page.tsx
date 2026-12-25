@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AdminAccessButton from "@/components/members/AdminAccessButton";
 import { dossierOf } from "@/components/members/dossier";
 import MemberProfile from "@/components/members/profile/MemberProfile";
 import OwnerBar from "@/components/members/profile/OwnerBar";
@@ -8,9 +7,6 @@ import ProfileBar from "@/components/members/profile/ProfileBar";
 import SignInLine from "@/components/members/profile/SignInLine";
 import { Page } from "@/components/ui/primitives";
 import { pageMetadata, toDescription } from "@/lib/seo";
-
-/** The profiles that carry the site's admin sign-in. */
-const ADMIN_SIGN_IN = ["jeremoon", "radaideh"];
 
 interface MemberPageProps {
   params: Promise<{ slug: string }>;
@@ -54,14 +50,12 @@ export default async function MemberPage({ params }: MemberPageProps) {
   return (
     <Page>
       <ProfileBar member={dossier.member}>
-        {/* Not for anybody yet: members cannot sign in. */}
-        <OwnerBar isOwner={false} editHref={`/members/${slug}/edit`} />
+        <OwnerBar slug={slug} />
       </ProfileBar>
       <MemberProfile dossier={dossier} />
       <div className="member-foot">
         <div className="ui-wrap">
-          <SignInLine isShown={false} />
-          {ADMIN_SIGN_IN.includes(slug) && <AdminAccessButton />}
+          <SignInLine slug={slug} />
         </div>
       </div>
     </Page>

@@ -3,8 +3,10 @@ import { Mona_Sans, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 import "@/components/site/site.css";
 import "@/components/ui/ui.css";
+import { AccountNotice } from "@/components/site/Account";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
+import PageChrome from "@/components/site/PageChrome";
 import { Analytics } from "@vercel/analytics/next"
 import { siteConfig, organizationJsonLd } from "@/lib/seo";
 
@@ -108,12 +110,17 @@ export default function RootLayout({
             __html: JSON.stringify(organizationJsonLd()),
           }}
         />
-        <Header />
+        <PageChrome>
+          <Header />
+          <AccountNotice />
+        </PageChrome>
         <Analytics />
         <div id="content" tabIndex={-1} className="outline-none">
           {children}
         </div>
-        <Footer />
+        <PageChrome>
+          <Footer />
+        </PageChrome>
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { MemberSignIn } from "./Account";
 import LabApps from "./LabApps";
 import Logo from "./Logo";
 import { contact, navLinks } from "./nav";
@@ -64,9 +65,10 @@ export default function Footer() {
         <LabApps />
       </div>
 
-      <p className="site-footer-copyright">
-        Copyright © {new Date().getFullYear()} AIMS Lab at the University of Michigan
-      </p>
+      <div className="site-footer-copyright">
+        <p>Copyright © {new Date().getFullYear()} AIMS Lab at the University of Michigan</p>
+        <MemberSignIn />
+      </div>
     </footer>
   );
 }
