@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/admin'
+import { orderOf } from '@/lib/news-order'
 import { revalidatePath } from 'next/cache'
 
 export async function getNews() {
@@ -90,6 +91,9 @@ export async function upsertNewsItem(item: any) {
   }
 
   if (!payload.id) delete payload.id;
+
+  // The form sends the moment of entry. A story that is entered late belongs on its date.
+  payload.timestamp = orderOf(payload.date, payload.timestamp);
 
   const { data, error } = await supabase
     .from('news')

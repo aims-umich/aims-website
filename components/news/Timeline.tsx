@@ -82,7 +82,8 @@ export default function Timeline({ stories }: { stories: Story[] }) {
           <div className="newsroom-scrub-years" aria-hidden>
             {names.map((name) => (
               <span
-                key={name.year}
+                // Not the year: a story may stand apart from the others of its year.
+                key={name.share}
                 style={at(name.share)}
                 data-end={name.share > 1 - APART || undefined}
               >
