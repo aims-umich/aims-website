@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/admin'
+import { recordAdminDelete, recordAdminSave, rowBefore } from '@/lib/supabase/audit'
 import { revalidatePath } from 'next/cache'
 
 export async function getMembers() {
@@ -42,6 +43,7 @@ export async function upsertMember(member: any) {
 
   const { id, ...memberData } = member;
   const payload = id ? { id, ...memberData } : memberData;
+  const before = await rowBefore(supabase, 'member', id)
 
   const { data, error } = await supabase
     .from('members')
@@ -51,6 +53,7 @@ export async function upsertMember(member: any) {
     console.error('Error upserting member:', error)
     throw error
   }
+  await recordAdminSave(supabase, 'member', before, payload)
 
   revalidatePath('/')
   revalidatePath('/members')
@@ -64,10 +67,10 @@ export async function deleteMember(id: string) {
   const supabase = await createClient()
   await requireAdmin(supabase)
 
-  // Fetch member data to get image URLs before deletion
+  // The image URLs are needed after the deletion, and the audit trail keeps the whole row
   const { data: member } = await supabase
     .from('members')
-    .select('image_url, hero_image_url')
+    .select('*')
     .eq('id', id)
     .single()
   
@@ -80,6 +83,7 @@ export async function deleteMember(id: string) {
     console.error('Error deleting member:', error)
     throw error
   }
+  await recordAdminDelete('member', id, member)
 
   // Delete images from storage if they exist
   if (member) {

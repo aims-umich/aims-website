@@ -1,0 +1,31 @@
+/* The page inside the editor: no header above it, and its own ground to the foot. */
+
+.editor-page {
+  --site-bar: 0px;
+  min-height: 100dvh;
+  background: var(--color-navy);
+}
+
+/* What can be pressed to edit it. */
+@media (hover: hover) and (pointer: fine) {
+  .editor-page
+    :is(
+      .member-tagline,
+      .member-contacts,
+      .member-portrait,
+      .member-lines > :has(> .member-interests),
+      .member-story > :has(> #biography),
+      .member-rail > :has(> :is(#education, #contact))
+    ) {
+    cursor: pointer;
+
+    &:hover {
+      outline: 1px solid var(--color-navy-line-strong);
+      outline-offset: 8px;
+    }
+
+    a {
+      cursor: inherit;
+    }
+  }
+}

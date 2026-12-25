@@ -5,11 +5,14 @@ import { type CSSProperties, Fragment, Suspense, use, useEffect, useRef, useStat
 import AdminModal from "@/components/admin/AdminModal";
 import AdminWrapper from "@/components/admin/AdminWrapper";
 import GalleryForm from "@/components/admin/forms/GalleryForm";
+import { useIdentity } from "@/components/admin/useIdentity";
 import Bone from "@/components/ui/Bone";
 import { EmptyState } from "@/components/ui/parts";
 import { Button, Section, TextLink } from "@/components/ui/primitives";
 import { deleteGalleryItem, upsertGalleryItem } from "@/lib/supabase/actions/media";
+import type { PublicIdentity } from "@/lib/supabase/rules";
 import PhotoButton from "./PhotoButton";
+import PhotoEditor from "./PhotoEditor";
 import {
   type GalleryItem,
   type GalleryPhoto,
@@ -24,9 +27,13 @@ import "./gallery.css";
 /** What the form edits: a stored photo, or the start of a new one. */
 type Draft = Partial<GalleryItem>;
 
+/** Admins, and the members who are in the lab today. */
+const mayManage = ({ canManageGallery }: PublicIdentity) => canManageGallery;
+
 /** The words of the page are there at once; the photos follow. */
 export default function FullGallery({ photos }: { photos: Promise<GalleryPhoto[]> }) {
   const router = useRouter();
+  const isAdmin = useIdentity()?.admin === true;
   const [draft, setDraft] = useState<Draft | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -69,6 +76,7 @@ export default function FullGallery({ photos }: { photos: Promise<GalleryPhoto[]
           <div>
             <p className="ui-lead">Showcasing some of our favorite moments!</p>
             <AdminWrapper
+              allow={mayManage}
               onEdit={() => setDraft({ is_homepage: false })}
               label="Add"
               variant="add"
@@ -87,7 +95,7 @@ export default function FullGallery({ photos }: { photos: Promise<GalleryPhoto[]
       </Section>
 
       <AdminModal
-        isOpen={draft !== null}
+        isOpen={isAdmin && draft !== null}
         onClose={() => setDraft(null)}
         title={draft?.id ? "Edit Gallery Image" : "Add Gallery Image"}
         onSave={save}
@@ -102,6 +110,17 @@ export default function FullGallery({ photos }: { photos: Promise<GalleryPhoto[]
           onChange={(fields: Draft) => setDraft((now) => ({ ...now, ...fields }))}
         />
       </AdminModal>
+
+      {!isAdmin && draft && (
+        <PhotoEditor
+          photo={draft.id ? (draft as GalleryItem) : null}
+          onClose={() => setDraft(null)}
+          onDone={() => {
+            setDraft(null);
+            router.refresh();
+          }}
+        />
+      )}
     </>
   );
 }
@@ -155,7 +174,11 @@ function Wall({
         {photos.map((photo, i) => (
           <Fragment key={photo.id}>
             <figure style={shape(photo)}>
-              <AdminWrapper onEdit={() => onEdit(stored[i].item)} label="Edit Image">
+              <AdminWrapper
+                allow={mayManage}
+                onEdit={() => onEdit(stored[i].item)}
+                label="Edit Image"
+              >
                 <PhotoButton
                   ref={(element) => {
                     opens.current[i] = element;

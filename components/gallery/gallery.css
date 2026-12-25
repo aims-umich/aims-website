@@ -118,3 +118,25 @@
     display: block;
   }
 }
+
+/* =========================================================== A member's form */
+
+.life-chosen {
+  max-width: 100%;
+  max-height: min(320px, 38dvh);
+  justify-self: start;
+}
+
+.life-refusal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-alert);
+  line-height: 1.45;
+
+  > svg {
+    margin-top: 3px;
+    color: var(--color-alert);
+  }
+}

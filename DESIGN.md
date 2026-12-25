@@ -428,6 +428,7 @@ The main button is last, and one that deletes stands apart on the left (`data-st
 ### Admin controls
 
 `AdminWrapper` adds one button, navy abyss with a maize icon.
+Admins see it, and `allow` names who else does: on the gallery, the members of the lab.
 Its `position` says where:
 
 - `header`: always on a line of its own under the heading, so a heading of any length has room.
@@ -441,6 +442,7 @@ In rows it follows the words, or has the top corner of a large picture.
 
 `AdminModal` puts a form in a `Dialog`, on the same navy as the page, with Save Changes, Cancel and a confirmed Delete.
 The forms (`components/admin/forms/`) are built from `Fields.tsx`: a `FieldStack` of fields, a `FieldPair` where two belong side by side, and a `FieldGroup` with a heading where a form has parts.
+A member's form for a photo (`components/gallery/PhotoEditor.tsx`) has the same frame, says what is wrong beside its field, and leaves the choice for the home page to the admins.
 
 ### Buttons
 
@@ -500,6 +502,11 @@ Logos are never recolored to match a section.
 - **Header** (`components/site/Header.tsx`): fixed, 72px, abyss, with a hairline below.
   Links are navy soft at 15.5px, white on hover, and white with a maize bottom edge when current.
   Studio and Dashboard sit apart at the right as `LabApps`, on navy, because they leave the site.
+- **Signed in** (`components/site/Account.tsx`): one small bordered chip beside the logo, with the member's first name or "Admin" and a shield, that opens My page, Activity and Sign out.
+  It is never maize, and it moves no link of the navigation; where the room is short it is only its icon.
+  Somebody whose address is on no profile gets one line under the header that says so, with Sign out.
+  The mobile menu ends with the same choices.
+- **Sign-in** is quiet: a line at the foot of each profile and "Member sign-in" beside the copyright, both gone once somebody is signed in.
 - **Mobile menu:** a full-height panel of 58px rows; the current page is maize.
 - **Footer** (`components/site/Footer.tsx`): abyss, with the large logo, contact facts, page links and `LabApps`.
 - **Logo** (`components/site/Logo.tsx`): `cut="wordmark"` in the header and `cut="lockup"` in the footer and mobile menu.
@@ -543,6 +550,27 @@ It renders the `Dossier` it is given and fetches nothing, so an editor can rende
   The list has 24px lines, or 28px on a touch screen, and each name is a target as tall as its line, so that two never overlap; a tap beside a name does nothing.
 - A section without content is left out, and the grounds still alternate.
 - `ProfileBar`, above the opening, is there only for the owner of the page and for admins.
+
+### Member editor
+
+`/members/[slug]/edit` (`components/members/editor/`) is a tool, so it has no site header or footer and it fills the window.
+The fields are on the left in the order of the page, and the real `MemberProfile` is on the right in an iframe, because its layout follows the width of its window.
+
+- The preview gets the draft in a message after every change, and a press on a part of it brings the fields of that part.
+- Desktop is a 1280px window scaled to the room there is, and Phone is 390px in a frame.
+- Below 900px the fields and the preview take turns, and a bar at the foot holds the switch and Save.
+- Save is the one maize action, and the focal point on the cover photo is the only other maize mark.
+- The bar at the foot always says where things stand: no changes, unsaved changes, uploading, saving or saved.
+- An error is beside its field: too much text at once, a wrong address when its line is left, and a blank line on Save.
+- A refused save says why above the buttons and keeps every word that was typed.
+- What members cannot change is listed at the end as facts, not as disabled fields.
+
+### Activity
+
+`/activity` (`components/activity/`) is the trail of changes, for admins.
+Each change is one hairline row: when, who, what, and Restore where a deleted photo can come back.
+The time is a short one, and the exact one appears over it on hover and focus.
+What changed opens under its row as a table with before and after side by side, or one above the other on a phone, and pictures as thumbnails.
 
 ### Back to top
 

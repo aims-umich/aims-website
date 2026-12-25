@@ -1,13 +1,17 @@
+import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
+import { RETURN_COOKIE } from '@/lib/supabase/return-cookie'
+import { returnPath } from '@/lib/supabase/rules'
 import { createClient } from '@/lib/supabase/server'
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
-  // Only a path on this site may follow sign-in. Without the check,
-  // "?next=@other.example" would send the visitor to another host.
-  const requested = searchParams.get('next') ?? '/'
-  const next = /^\/(?![/\\])/.test(requested) ? requested : '/'
+  // login() leaves the page to return to in a cookie. Only a path on this site may follow
+  // sign-in: without the check, "?next=@other.example" would send the visitor to another host.
+  const cookieStore = await cookies()
+  const next = returnPath(cookieStore.get(RETURN_COOKIE.name)?.value ?? searchParams.get('next'))
+  cookieStore.delete(RETURN_COOKIE)
 
   if (code) {
     const supabase = await createClient()
