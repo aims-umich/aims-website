@@ -23,7 +23,24 @@ The admin forms ask only `isAdmin` (`admin.ts`): the address of the account is i
 - `rules.ts`: the whole policy, pure and tested (`npm test`). The browser may import it.
 - `trail.ts`: what an audit entry says, pure and tested.
 - `identity.ts`, `service.ts`, `audit.ts`, `picture.ts`: marked `server-only`, so a client component that imports one fails the build.
+- `content.ts`: every read of the public pages, see below. Also `server-only`.
+- `rows.ts`: what the pages take out of a whole table, pure and tested.
 - `actions.ts` and `actions/`: public endpoints. Every export of these files can be called by anyone with any argument.
+
+## Public reads and the last known content
+
+`readContent(table)` in `content.ts` reads a whole table as a visitor without a session, and Next keeps the answer for 300 seconds.
+The public `get*` functions derive their rows from it, and the pages made from them are prebuilt.
+After that time the next view still gets the old page, and a new one is made behind it.
+When Supabase refuses or cannot be reached, the refresh fails and the last content stays.
+
+- A read that fails throws. An empty list would be stored like any other and replace the last known content.
+- A slug that is missing from a table that was read is a 404. A failed read with nothing kept is an error, shown by `app/error.tsx`.
+- Each table has its own tag, `content:<table>`. The tables are the keys of `READS`; `map_connections` includes the rows of `map_locations`.
+- Every action that writes to one of these tables calls `refreshContent(table)` right after the write succeeds. It drops what is kept, so the next read and every page made from the table are fresh.
+- A change made in Supabase itself shows after 300 seconds and one more view.
+- What decides rights or a write never goes through here: `whoAmI`, `isAdmin`, the rows before and after a change, and the trail.
+- `npm run build` reads the tables, so a build fails when Supabase cannot be read and nothing is kept from an earlier build.
 
 ## What the owner sets up
 

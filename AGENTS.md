@@ -28,7 +28,7 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
   - `activity/` - the trail of changes.
   - `admin/` - the edit buttons, their dialog and the forms, and `useIdentity.ts`, which knows in the browser who is signed in.
 - `data/` - typed content sources: `members.ts`, `news.ts`, `research.ts`, `software-datasets.ts`.
-- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `actions.ts`, `actions/`), `images/` (`media.ts`, `optimize.ts`, and `scale.ts` for the browser), `seo.ts`, `dev-door.ts`.
+- `lib/` - `supabase/` (`client.ts`, `server.ts`, `proxy.ts`, `content.ts`, `rows.ts`, `actions.ts`, `actions/`), `images/` (`media.ts`, `optimize.ts`, and `scale.ts` for the browser), `seo.ts`, `dev-door.ts`.
 - `proxy.ts` - Supabase session refresh on each request (Next 16's name for `middleware.ts`).
 - `app/globals.css` - Tailwind 4 theme and config; there is no `tailwind.config.ts`.
 
@@ -42,6 +42,11 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
 
 - Prefer server components; keep client components small and marked with `"use client"`.
 - Supabase access goes through the helpers in `lib/supabase/` (server client for server code, browser client for client code); session handling runs in `proxy.ts`.
+- Public content is read only through `readContent` in `lib/supabase/content.ts`, which the `get*` functions in `lib/supabase/actions/` use.
+  It keeps each table whole for 300 seconds under a tag of its own, so the public pages are prebuilt, a page view does not read Supabase, and the site shows its last known content when Supabase refuses.
+  A read that fails throws: never turn it into `[]`, `null` or `notFound()`, because that would be stored or shown as if it were the content.
+  Every action that writes to one of these tables calls `refreshContent` for it right after the write succeeds; there is no `revalidatePath` to add.
+  Do not use the cookie client (`lib/supabase/server.ts`), `cookies()` or `headers()` in a public page: it would make the page dynamic, which the route table of `npm run build` shows as `ƒ`.
 - Who can change what: admins change everything, a member changes the content of their own page, and members who are in the lab today manage the gallery.
   The rules, the audit trail and the setup steps are in `lib/supabase/README.md`; read it before touching a server action, a form or `/activity`.
   Whatever the browser hides or shows is only a convenience, because every action checks again.
@@ -49,7 +54,6 @@ It presents the lab's research, members, news, gallery, and teaching, with an au
   It opens the page and nothing else: every save, upload and read of the trail still refuses.
 - Stored images are always linked as `/media/<path>`, never by their Supabase URL, because the Free plan allows only 5 GB of cached egress a month and stops the whole site when it is exceeded.
   `app/media/[...path]/route.ts` serves them from the Vercel CDN in production and from `~/.cache/aims-website/media` locally, so image loads in test runs cost no egress after the first one.
-  Database reads still reach Supabase, but a page load is only tens of KB.
   ESLint rejects `getPublicUrl`, and `npm run build` runs ESLint first, so a deployment fails on it; use `toMediaUrl` from `lib/images/media.ts`.
 - Uploads go through `optimizeImage` (`lib/images/optimize.ts`).
   Paths are cached for a year, so never overwrite a stored image; give a changed image a new path.
